@@ -2607,37 +2607,23 @@
                 <p id="cust-auth-subheading" class="text-xs text-[#5A626E]">Bienvenido de vuelta a Luthier Arcia</p>
             </div>
 
-            <!-- Inicios rápidos: Google, Outlook/Hotmail, Yahoo, Apple -->
-            <div class="grid grid-cols-4 gap-2">
-                <button type="button" data-quick-provider="Google (Gmail)" class="quick-provider-btn h-11 rounded-xl border border-luthierBorder bg-white hover:border-luthierSlate flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Google / Gmail">
-                    <i class="fa-brands fa-google text-[#EA4335]"></i>
-                    <span class="text-[9px] font-bold text-[#4A525D] mt-0.5">Google</span>
+            <!-- Inicios rápidos: solo Google (Gmail) y Apple -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-quick-provider="Google (Gmail)" class="quick-provider-btn h-11 rounded-xl border border-luthierBorder bg-white hover:border-luthierSlate flex items-center justify-center gap-2 text-xs font-bold text-luthierBlack shadow-sm cursor-pointer transition-all" title="Continuar con Google / Gmail">
+                    <i class="fa-brands fa-google text-[#EA4335] text-base"></i>
+                    <span>Google (Gmail)</span>
                 </button>
-                <button type="button" data-quick-provider="Outlook / Hotmail" class="quick-provider-btn h-11 rounded-xl border border-luthierBorder bg-white hover:border-luthierSlate flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Outlook / Hotmail">
-                    <i class="fa-brands fa-microsoft text-[#0078D4]"></i>
-                    <span class="text-[9px] font-bold text-[#4A525D] mt-0.5">Outlook</span>
-                </button>
-                <button type="button" data-quick-provider="Yahoo" class="quick-provider-btn h-11 rounded-xl border border-luthierBorder bg-white hover:border-luthierSlate flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Yahoo">
-                    <i class="fa-brands fa-yahoo text-[#6001D2]"></i>
-                    <span class="text-[9px] font-bold text-[#4A525D] mt-0.5">Yahoo</span>
-                </button>
-                <button type="button" data-quick-provider="Apple / iCloud" class="quick-provider-btn h-11 rounded-xl border border-luthierBlack bg-[#181D23] hover:bg-luthierSlate text-white flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Apple">
-                    <i class="fa-brands fa-apple"></i>
-                    <span class="text-[9px] font-bold text-white/90 mt-0.5">Apple</span>
+                <button type="button" data-quick-provider="Apple / iCloud" class="quick-provider-btn h-11 rounded-xl border border-luthierBlack bg-[#181D23] hover:bg-luthierSlate text-white flex items-center justify-center gap-2 text-xs font-bold shadow-sm cursor-pointer transition-all" title="Continuar con Apple">
+                    <i class="fa-brands fa-apple text-base"></i>
+                    <span>Apple</span>
                 </button>
             </div>
 
-            <!-- Botón Inicia con código al correo (OTP real de 6 dígitos) -->
-            <button type="button" id="cust-otp-mode-btn" class="w-full py-2.5 px-4 rounded-xl border border-luthierBorder bg-white hover:bg-luthierSoftBg text-luthierBlack font-display font-bold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-                <i class="fa-regular fa-envelope text-luthierSlate text-sm"></i>
-                <span>Inicia con código al correo</span>
-            </button>
-
-            <!-- Caja de Inicio Rápido con Código al Correo (para Gmail, Hotmail, Outlook, Yahoo, iCloud) -->
+            <!-- Caja de acceso rápido para Apple / iCloud -->
             <div id="cust-quick-otp-panel" class="hidden rounded-2xl bg-luthierBlueBg/75 border border-luthierBlueBorder p-3.5 space-y-2.5 animate-slide-up">
-                <p id="cust-quick-otp-label" class="text-xs font-bold text-luthierSlate">Ingresa tu correo para recibir tu código de acceso (15 min):</p>
+                <p id="cust-quick-otp-label" class="text-xs font-bold text-luthierSlate">Acceso con Apple / iCloud — ingresa tu correo para recibir tu código (15 min):</p>
                 <div class="flex gap-1.5">
-                    <input type="email" id="cust-quick-otp-email" placeholder="tucorreo@gmail.com / hotmail.com / yahoo.com" class="flex-1 bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                    <input type="email" id="cust-quick-otp-email" placeholder="tucorreo@icloud.com" class="flex-1 bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
                     <button type="button" id="cust-quick-send-otp-btn" class="px-3.5 py-2 rounded-xl bg-luthierSlate hover:bg-luthierSlateDark text-white font-bold text-xs cursor-pointer shrink-0">Enviar</button>
                 </div>
                 <div id="cust-quick-code-row" class="hidden flex gap-1.5">
@@ -2702,7 +2688,7 @@
                     <input type="text" id="cust-fname" required placeholder="Nombre *" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
                     <input type="text" id="cust-lname" required placeholder="Apellido *" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
                 </div>
-                <input type="email" id="cust-email" required placeholder="Correo electrónico (Gmail, Hotmail, Outlook, Yahoo...) *" class="w-full bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                <input type="email" id="cust-email" required placeholder="Correo electrónico (Gmail o Apple / iCloud) *" class="w-full bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
                 <div class="grid grid-cols-2 gap-2">
                     <input type="tel" id="cust-phone" required placeholder="+507 6000-0000 *" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
                     <select id="cust-prov" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs font-semibold">
