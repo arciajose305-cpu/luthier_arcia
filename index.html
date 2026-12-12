@@ -2652,13 +2652,9 @@
             <form id="customer-login-form" class="space-y-3">
                 <input type="email" id="cust-login-email" required placeholder="Correo electrónico *" class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-luthierSlate">
                 <input type="password" id="cust-login-pass" required placeholder="Contraseña *" class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-luthierSlate">
-                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg text-xs cursor-pointer">
-                    <span class="inline-flex items-center gap-2 font-semibold text-luthierBlack">
-                        <input type="checkbox" id="cust-login-recaptcha" required class="w-4 h-4 rounded text-luthierSlate">
-                        <span>No soy un robot</span>
-                    </span>
-                    <span class="text-[9px] font-display font-bold text-[#5A626E]"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>reCAPTCHA</span>
-                </label>
+                <div class="flex justify-center py-0.5">
+                    <div id="cust-login-recaptcha-box"></div>
+                </div>
                 <p id="cust-login-error" class="hidden text-xs font-bold text-luthierPromo">Correo o contraseña incorrectos.</p>
                 <button type="submit" class="w-full bg-[#122640] hover:bg-luthierSlate text-white font-display font-extrabold text-xs sm:text-sm py-3 rounded-xl shadow-md cursor-pointer">Inicia sesión</button>
                 <div class="text-center pt-0.5">
@@ -2703,13 +2699,9 @@
                     </select>
                 </div>
                 <input type="password" id="cust-pass" required minlength="6" placeholder="Contraseña (mín. 6 caracteres) *" class="w-full bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
-                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg text-xs cursor-pointer">
-                    <span class="inline-flex items-center gap-2 font-semibold text-luthierBlack">
-                        <input type="checkbox" id="cust-reg-recaptcha" required class="w-4 h-4 rounded text-luthierSlate">
-                        <span>No soy un robot</span>
-                    </span>
-                    <span class="text-[9px] font-display font-bold text-[#5A626E]"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>reCAPTCHA</span>
-                </label>
+                <div class="flex justify-center py-0.5">
+                    <div id="cust-reg-recaptcha-box"></div>
+                </div>
                 <label class="flex items-start gap-2 text-[11px] text-[#3C434C] cursor-pointer">
                     <input type="checkbox" id="cust-terms-chk" required class="mt-0.5 rounded text-luthierSlate">
                     <span>Acepto las <button type="button" data-action="nav-view" data-view="legal" onclick="document.getElementById('customer-auth-modal').classList.add('hidden');document.getElementById('customer-auth-modal').classList.remove('flex');" class="text-luthierSlate font-bold underline cursor-pointer">Condiciones del Servicio y Política de Privacidad</button>.</span>
@@ -9036,6 +9028,38 @@
                 if (recInp) recInp.value = buyerProfile.customerEmail;
             }
             if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            ensureAuthRecaptchaWidgets(mode);
+        }
+
+        function ensureAuthRecaptchaWidgets(mode) {
+            const tryRender = (attemptsLeft) => {
+                if (!window.grecaptcha || typeof window.grecaptcha.render !== 'function') {
+                    if (attemptsLeft > 0) setTimeout(() => tryRender(attemptsLeft - 1), 300);
+                    return;
+                }
+                if (mode === 'login') {
+                    const box = document.getElementById('cust-login-recaptcha-box');
+                    if (box && window.__custLoginRecaptchaId === undefined) {
+                        try {
+                            window.__custLoginRecaptchaId = window.grecaptcha.render(box, {
+                                sitekey: CONFIG.RECAPTCHA_SITE_KEY,
+                                theme: 'light'
+                            });
+                        } catch (e) {}
+                    }
+                } else if (mode === 'register') {
+                    const box = document.getElementById('cust-reg-recaptcha-box');
+                    if (box && window.__custRegRecaptchaId === undefined) {
+                        try {
+                            window.__custRegRecaptchaId = window.grecaptcha.render(box, {
+                                sitekey: CONFIG.RECAPTCHA_SITE_KEY,
+                                theme: 'light'
+                            });
+                        } catch (e) {}
+                    }
+                }
+            };
+            tryRender(12);
         }
 
         function logoutCustomerAccount() {
@@ -9441,6 +9465,10 @@
                     showToast('Demasiados intentos fallidos. Espera 60 segundos por seguridad.');
                     return;
                 }
+                if (!window.grecaptcha || window.__custLoginRecaptchaId === undefined || !window.grecaptcha.getResponse(window.__custLoginRecaptchaId)) {
+                    showToast('Completa la verificación oficial de Google reCAPTCHA («No soy un robot»).');
+                    return;
+                }
                 const em = document.getElementById('cust-login-email').value.trim().toLowerCase();
                 const pw = document.getElementById('cust-login-pass').value;
                 const hash = await sha256Hex(`${em}:${pw}`);
@@ -9470,8 +9498,14 @@
                         loginBlockedUntil = Date.now() + 60000;
                         loginFailedAttempts = 0;
                     }
+                    if (window.grecaptcha && window.__custLoginRecaptchaId !== undefined) {
+                        try { window.grecaptcha.reset(window.__custLoginRecaptchaId); } catch (err) {}
+                    }
                     document.getElementById('cust-login-error')?.classList.remove('hidden');
                     return;
+                }
+                if (window.grecaptcha && window.__custLoginRecaptchaId !== undefined) {
+                    try { window.grecaptcha.reset(window.__custLoginRecaptchaId); } catch (err) {}
                 }
                 loginFailedAttempts = 0;
                 buyerProfile.loggedIn = true;
@@ -9488,6 +9522,10 @@
             document.getElementById('customer-register-form')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if ((document.getElementById('cust-hp-trap')?.value || '').trim()) return;
+                if (!window.grecaptcha || window.__custRegRecaptchaId === undefined || !window.grecaptcha.getResponse(window.__custRegRecaptchaId)) {
+                    showToast('Completa la verificación oficial de Google reCAPTCHA («No soy un robot»).');
+                    return;
+                }
                 const fn = document.getElementById('cust-fname').value.trim();
                 const ln = document.getElementById('cust-lname').value.trim();
                 const em = document.getElementById('cust-email').value.trim().toLowerCase();
@@ -9527,6 +9565,9 @@
                 buyerProfile.customerEmail = em;
                 buyerProfile.phone = ph;
                 saveBuyerProfileLocal();
+                if (window.grecaptcha && window.__custRegRecaptchaId !== undefined) {
+                    try { window.grecaptcha.reset(window.__custRegRecaptchaId); } catch (err) {}
+                }
                 authModal?.classList.add('hidden');
                 authModal?.classList.remove('flex');
                 showToast(`✓ Cuenta creada y sincronizada • Bienvenido, ${fn}.`);
