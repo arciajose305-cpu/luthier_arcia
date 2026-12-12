@@ -1,0 +1,36 @@
+{
+  "name": "Luthier Arcia — Taller, Tienda y Subasta en Vivo",
+  "short_name": "Luthier Arcia",
+  "description": "Taller profesional de luthería, venta de guitarras nuevas y seminuevas, accesorios y Subasta en Vivo en Ciudad de Panamá por José Arcia.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#122640",
+  "theme_color": "#122640",
+  "lang": "es-PA",
+  "icons": [
+    {
+      "src": "img/paquete_completo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Subasta en Vivo",
+      "short_name": "Subastas",
+      "url": "./index.html#subastas"
+    },
+    {
+      "name": "Guitarras Nuevas y Usadas",
+      "short_name": "Guitarras",
+      "url": "./index.html#instrumentos"
+    },
+    {
+      "name": "Taller y Tarifas",
+      "short_name": "Taller",
+      "url": "./index.html#taller"
+    }
+  ]
+}

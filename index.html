@@ -6,6 +6,12 @@
     <title>Luthier Arcia | Taller, Guitarras Nuevas y Usadas, y Accesorios en Panamá</title>
     <meta name="description" content="Taller especializado de luthería y tienda de guitarras nuevas, instrumentos de segunda mano y accesorios en Ciudad de Panamá por José Arcia. Calibración desde $15 y delivery gratis desde $15.">
     <meta name="theme-color" content="#122640">
+    <!-- App Móvil PWA (iOS y Android) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luthier Arcia">
+    <link rel="apple-touch-icon" href="img/paquete_completo.jpg">
 
     <!-- Open Graph para vista previa en WhatsApp, Instagram y Facebook -->
     <meta property="og:type" content="website">
@@ -55,6 +61,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <!-- Tesseract.js para validación OCR real de Cédula Panameña -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <!-- Leaflet.js para Mapa Interactivo Real (fijar pin donde vives y guardarlo) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <!-- Google reCAPTCHA v2 Oficial Original -->
+    <script src="https://www.google.com/recaptcha/api.js?hl=es" async defer></script>
+    <!-- Google Identity Services (Acceder con Google — "Elige una cuenta" + foto de perfil real) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <script>
         tailwind.config = {
@@ -396,11 +409,16 @@
                     </div>
                 </div>
 
-                <!-- Acciones Derecha: Insignia privada cuando José inició sesión + Carrito + Menú 3 puntos (⋮) -->
+                <!-- Acciones Derecha: Insignia privada + Mi Actividad + Carrito + Menú 3 puntos (⋮) + Avatar Circular de Cuenta al final -->
                 <div class="flex items-center gap-2 shrink-0 relative">
                     <button type="button" id="header-admin-badge" data-action="nav-view" data-view="admin" class="hidden items-center gap-1.5 text-xs font-bold bg-amber-400 text-luthierBlack px-3 py-2.5 rounded-xl hover:bg-amber-300 shadow-sm transition-colors cursor-pointer" title="Ir a tu Panel Administrador">
                         <i class="fa-solid fa-user-check"></i>
                         <span class="hidden lg:inline">José Arcia</span>
+                    </button>
+
+                    <button type="button" data-action="nav-view" data-view="actividad" aria-label="Ver mi actividad" title="Mi Actividad" class="hidden md:inline-flex items-center gap-1.5 bg-luthierSoftBg hover:bg-luthierBlueBg text-luthierSlate border border-luthierBlueBorder text-xs font-bold px-3 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Mi Actividad</span>
                     </button>
 
                     <button type="button" id="open-cart-header-btn" aria-label="Abrir carrito de pedido" class="relative inline-flex items-center gap-2 bg-luthierSlate hover:bg-luthierSlateDark text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
@@ -409,7 +427,7 @@
                         <span id="header-cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-extrabold bg-amber-400 text-luthierBlack rounded-full">0</span>
                     </button>
 
-                    <!-- BOTÓN DE 3 PUNTOS (⋮) EN LA ESQUINA PARA OTROS CATÁLOGOS (Solo catálogos para clientes) -->
+                    <!-- BOTÓN DE 3 PUNTOS (⋮) EN LA ESQUINA PARA OTROS CATÁLOGOS -->
                     <div class="relative">
                         <button type="button"
                                 id="corner-dots-menu-btn"
@@ -434,7 +452,7 @@
                                     </div>
                                 </button>
                                 <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Nuevo" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center shrink-0"><i class="fa-solid fa-sparkles text-xs"></i></span>
+                                    <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-star text-xs"></i></span>
                                     <div>
                                         <span class="block font-bold">Catálogo de Guitarras Nuevas</span>
                                         <span class="text-[11px] text-[#5A626E] font-normal">Nuevas de paquete + calibradas</span>
@@ -466,6 +484,57 @@
                                     <span class="w-7 h-7 rounded-lg bg-luthierSoftBg text-[#3C434C] flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-fast text-xs"></i></span>
                                     <span>Delivery, Ubicación y Horarios</span>
                                 </button>
+                                <button type="button" data-action="dots-open" data-view="actividad" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
+                                    <span class="w-7 h-7 rounded-lg bg-luthierBlueBg text-luthierSlate flex items-center justify-center shrink-0"><i class="fa-solid fa-clock-rotate-left text-xs"></i></span>
+                                    <span>Mi Actividad y Pedidos</span>
+                                </button>
+                                <button type="button" data-action="dots-open" data-view="legal" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
+                                    <span class="w-7 h-7 rounded-lg bg-luthierBlueBg text-luthierSlate flex items-center justify-center shrink-0"><i class="fa-solid fa-scale-balanced text-xs"></i></span>
+                                    <span>Términos, Privacidad y Políticas</span>
+                                </button>
+                                <button type="button" id="dots-customer-auth-btn" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl bg-luthierBlueBg/80 hover:bg-luthierSlate hover:text-white text-luthierSlate transition-colors cursor-pointer">
+                                    <span class="w-7 h-7 rounded-lg bg-[#122640] text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-user-lock text-xs"></i></span>
+                                    <span>Iniciar Sesión / Crear Cuenta</span>
+                                </button>
+                                <button type="button" id="dots-install-app-btn" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition-colors cursor-pointer">
+                                    <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-mobile-screen-button text-xs"></i></span>
+                                    <span>Instalar App (iOS / Android)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AVATAR CIRCULAR DE CUENTA AL FINAL DEL ENCABEZADO (Silueta clásica sin fondo o Foto Real + Cuadro de Cerrar Sesión) -->
+                    <div class="relative shrink-0">
+                        <button type="button" id="header-customer-auth-btn" aria-label="Iniciar sesión o ver perfil" title="Iniciar sesión / Mi cuenta" class="w-10 h-10 rounded-full border-2 border-luthierBorder hover:border-luthierSlate bg-transparent flex items-center justify-center overflow-hidden transition-all cursor-pointer">
+                            <img id="header-customer-avatar-img" alt="Foto de perfil" class="hidden w-full h-full object-cover">
+                            <svg id="header-customer-default-icon" viewBox="0 0 24 24" class="w-7 h-7 text-[#5A626E]" fill="currentColor" aria-hidden="true">
+                                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Cuadro desplegable de Cuenta Conectada + Cambiar Contraseña + Cerrar Sesión -->
+                        <div id="customer-account-menu" class="hidden absolute right-0 top-full mt-2 w-68 bg-[#FCFBF9] border border-luthierBorder rounded-2xl shadow-2xl p-3 z-50 animate-slide-up space-y-2.5">
+                            <div class="flex items-center gap-2.5 pb-2.5 border-b border-luthierBorder">
+                                <img id="cust-menu-avatar" alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-luthierBlueBorder shrink-0">
+                                <div class="min-w-0">
+                                    <p id="cust-menu-name" class="font-display text-xs font-extrabold text-luthierBlack truncate">Usuario</p>
+                                    <p id="cust-menu-email" class="text-[11px] text-[#5A626E] truncate">correo@ejemplo.com</p>
+                                </div>
+                            </div>
+                            <div class="space-y-1 text-xs font-semibold">
+                                <button type="button" id="cust-menu-activity-btn" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack cursor-pointer">
+                                    <i class="fa-solid fa-clock-rotate-left text-luthierSlate w-4"></i><span>Mi Actividad y Pedidos</span>
+                                </button>
+                                <button type="button" id="cust-menu-profile-btn" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack cursor-pointer">
+                                    <i class="fa-solid fa-credit-card text-luthierSlate w-4"></i><span>Perfil de Compra (Mapa y Tarjeta)</span>
+                                </button>
+                                <button type="button" id="cust-menu-changepass-btn" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack cursor-pointer">
+                                    <i class="fa-solid fa-key text-luthierSlate w-4"></i><span>Cambiar mi contraseña</span>
+                                </button>
+                                <button type="button" id="cust-menu-logout-btn" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-luthierPromo font-bold cursor-pointer">
+                                    <i class="fa-solid fa-right-from-bracket w-4"></i><span>Cerrar sesión</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -494,6 +563,7 @@
                 <button type="button" data-action="nav-view" data-view="accesorios" data-pill-view="accesorios" class="catalog-switch-pill px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Accesorios</button>
                 <button type="button" data-action="nav-view" data-view="subastas" data-pill-view="subastas" class="catalog-switch-pill px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Subastas</button>
                 <button type="button" data-action="nav-view" data-view="seguir-comprando" data-pill-view="seguir-comprando" class="catalog-switch-pill px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Ver Todo</button>
+                <button type="button" id="breadcrumb-customer-auth-btn" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-luthierBlack font-extrabold transition-colors cursor-pointer"><i class="fa-regular fa-user mr-1"></i><span>Cuenta</span></button>
             </div>
         </div>
     </div>
@@ -848,19 +918,63 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label for="auc-precio" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Precio Inicial de Venta ($) *</label>
+                                        <label for="auc-precio" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Precio Inicial de Puja ($) *</label>
                                         <input type="number" id="auc-precio" required min="25" step="5" value="100" class="w-full bg-white border-2 border-luthierSlate rounded-xl px-3.5 py-2 text-sm font-extrabold text-luthierSlate focus:outline-none">
                                     </div>
                                     <div>
-                                        <label for="auc-email" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Tu Correo Personal (Seguimiento) *</label>
-                                        <input type="email" id="auc-email" required placeholder="tucorreo@ejemplo.com" class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate">
+                                        <label for="auc-meta-reserva" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Meta Mínima de Venta / Reserva ($) *</label>
+                                        <input type="number" id="auc-meta-reserva" required min="25" step="5" value="120" class="w-full bg-white border border-luthierBlueBorder rounded-xl px-3.5 py-2 text-sm font-bold text-luthierBlack focus:outline-none focus:border-luthierSlate">
+                                        <p class="text-[10px] text-[#5A626E] mt-0.5">Si al cerrar no alcanza esta meta, se republica automáticamente y se avisa a los postores.</p>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="auc-email" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Tu Correo Electrónico Personal (Verificación Obligatoria por Código — 15 min) *</label>
+                                        <div class="flex flex-col sm:flex-row gap-2">
+                                            <input type="email" id="auc-email" required placeholder="tucorreo@ejemplo.com" class="flex-1 bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate">
+                                            <button type="button" id="auc-send-otp-btn" class="inline-flex items-center justify-center gap-1.5 bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-bold text-xs px-4 py-2 rounded-xl transition-colors cursor-pointer shrink-0">
+                                                <i class="fa-solid fa-key"></i><span>Generar Código</span>
+                                            </button>
+                                        </div>
+                                        <!-- Caja de ingreso de código OTP enviado al correo (expira en 15 min) -->
+                                        <div id="auc-otp-verify-box" class="hidden mt-2 rounded-xl bg-[#122640] text-white p-3 space-y-2">
+                                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                                <span class="font-bold text-amber-300"><i class="fa-solid fa-envelope-circle-check mr-1"></i>Código enviado a tu correo (revisa también Spam)</span>
+                                                <span id="auc-otp-timer" class="font-mono font-extrabold text-emerald-300">Expira en 15:00</span>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <input type="text" id="auc-otp-input" maxlength="6" inputmode="numeric" placeholder="Ingresa el código de 6 dígitos" class="flex-1 bg-white text-luthierBlack font-mono font-extrabold tracking-[0.25em] text-center rounded-lg px-3 py-1.5 text-sm focus:outline-none">
+                                                <button type="button" id="auc-verify-otp-btn" class="bg-emerald-500 hover:bg-emerald-400 text-luthierBlack font-display font-extrabold text-xs px-4 py-1.5 rounded-lg cursor-pointer shrink-0">Verificar</button>
+                                            </div>
+                                        </div>
+                                        <p id="auc-otp-status-msg" class="text-[11px] text-[#5A626E] mt-1">Debes validar tu correo con el código numérico de 6 dígitos (vigencia de 15 minutos) antes de enviar tu solicitud.</p>
+                                    </div>
+                                    <div>
+                                        <label for="auc-provincia" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Provincia de Ubicación *</label>
+                                        <select id="auc-provincia" required class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:border-luthierSlate">
+                                            <option value="Panamá">Panamá</option>
+                                            <option value="Panamá Oeste">Panamá Oeste</option>
+                                            <option value="Colón">Colón</option>
+                                            <option value="Coclé">Coclé</option>
+                                            <option value="Chiriquí">Chiriquí</option>
+                                            <option value="Veraguas">Veraguas</option>
+                                            <option value="Herrera">Herrera</option>
+                                            <option value="Los Santos">Los Santos</option>
+                                            <option value="Bocas del Toro">Bocas del Toro</option>
+                                            <option value="Darién">Darién</option>
+                                        </select>
                                     </div>
                                 </div>
 
-                                <div>
-                                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-luthierBlack cursor-pointer">
-                                        <input type="checkbox" id="auc-card-payment" checked class="rounded text-luthierSlate">
-                                        <span>Permitir pago con tarjeta de crédito (aplica 2.5% – 3.5% de procesamiento)</span>
+                                <div class="rounded-xl bg-luthierBlueBg/75 border border-luthierBlueBorder p-3 space-y-1.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-xs font-display font-extrabold text-luthierSlate"><i class="fa-solid fa-credit-card mr-1"></i>Medio de Pago Exclusivo en Subasta: Solo Tarjeta</span>
+                                        <div class="flex items-center gap-1.5 text-[10px] font-extrabold">
+                                            <span class="bg-[#122640] text-white px-2 py-0.5 rounded">VISA</span>
+                                            <span class="bg-[#C43B44] text-white px-2 py-0.5 rounded">Mastercard</span>
+                                        </div>
+                                    </div>
+                                    <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-luthierBlack cursor-pointer">
+                                        <input type="checkbox" id="auc-card-payment" checked disabled class="rounded text-luthierSlate">
+                                        <span>Por seguridad antifraude, en Subasta en Vivo <strong>solo se acepta Tarjeta de Crédito o Débito (Visa / Mastercard)</strong>. Se aplica el cargo bancario por procesamiento y cobro (2.5 % – 3.5 %). No se acepta Yappy ni efectivo en subastas.</span>
                                     </label>
                                 </div>
 
@@ -1069,9 +1183,13 @@
                                     <p><strong>TERCERA (Penalidad Obligatoria del 25 % y Bloqueo Definitivo de Acceso):</strong> En caso de que EL VENDEDOR incumpla cualquiera de las obligaciones establecidas en este contrato —incluyendo retirar el instrumento tras recibir pujas, negarse a entregarlo al postor ganador, entregar un bien distinto, defectuoso no declarado o falsificado, o entorpecer la transacción—, EL VENDEDOR quedará obligado a pagar de inmediato a <strong>LUTHIER ARCIA</strong> una <strong>penalidad indemnizatoria equivalente al veinticinco por ciento (25 %)</strong> del valor final de la subasta o precio base, en concepto de gastos operativos, perjuicios administrativos y daño reputacional. Adicionalmente, <strong>se le denegará de forma definitiva y permanente el acceso futuro</strong> a la plataforma, subastas y servicios comerciales de Luthier Arcia.</p>
                                     <p><strong>CUARTA (Exoneración y Resguardo a Favor de Luthier Arcia):</strong> LA PLATAFORMA actúa exclusivamente como intermediario comercial y técnico. EL VENDEDOR asume responsabilidad exclusiva, civil y penal, frente al comprador ganador y frente a terceros por cualquier vicio oculto, falsedad o reclamación, obligándose a mantener indemne a LUTHIER ARCIA y reembolsar cualquier gasto legal o administrativo derivado de su incumplimiento.</p>
                                     <p><strong>QUINTA (Responsabilidad Penal — Código Penal de Panamá):</strong> EL VENDEDOR declara conocer que todo engaño, estafa, suplantación de identidad o fraude cometido mediante esta plataforma está tipificado en los <strong>Artículos 220 y 221 del Código Penal de la República de Panamá (Ley 524 de 26 de mayo de 2026)</strong>, sancionado con <strong>prisión de tres (3) a seis (6) años</strong> (aumentable hasta en un tercio por medio cibernético o usurpación de identidad) y de <strong>siete (7) a doce (12) años</strong> en estafa agravada. En caso de fraude, EL VENDEDOR autoriza expresamente a LA PLATAFORMA a remitir este contrato PDF inmutable, sus datos personales, fotografías de cédula, registro biométrico y firma digital al <strong>Ministerio Público de la República de Panamá</strong>.</p>
-                                    <p><strong>SEXTA (Protección de Datos y Biometría — Ley 81 de 2019):</strong> Los datos personales y biométricos son custodiados de manera confidencial por LA PLATAFORMA únicamente para validación de identidad, seguridad contractual y prevención de fraude.</p>
-                                    <p><strong>SÉPTIMA (Validez de Firma Electrónica y Documento PDF Inmutable — Ley 51 de 2008):</strong> Las partes reconocen plena fuerza probatoria a la firma electrónica trazada al pie y al archivo PDF no editable generado con sello criptográfico SHA-256, el cual será remitido automáticamente al correo de EL VENDEDOR y de LA PLATAFORMA.</p>
-                                    <p><strong>OCTAVA (Jurisdicción):</strong> El presente contrato se rige por las leyes de la República de Panamá y cualquier controversia será sometida a los tribunales competentes de la Ciudad de Panamá.</p>
+                                    <p><strong>SEXTA (Protección de Datos y Biometría — Ley 81 de 2019 — ANTAI):</strong> Los datos personales, fotografías de cédula y captura biométrica facial son custodiados de manera confidencial por LA PLATAFORMA bajo los lineamientos de la Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI) exclusivamente para validación de identidad, seguridad contractual y prevención de fraude.</p>
+                                    <p><strong>SÉPTIMA (Validez de Firma Electrónica y Documento PDF Inmutable — Ley 51 de 2008 — MICI):</strong> Conforme a la Dirección Nacional de Comercio Electrónico del Ministerio de Comercio e Industrias (MICI), las partes reconocen plena fuerza probatoria a la firma electrónica trazada al pie y al archivo PDF rasterizado no editable generado con sello criptográfico SHA-256. <strong>Si la firma trazada no coincide con la firma impresa en la cédula de identidad capturada, la solicitud será devuelta y rechazada automáticamente.</strong></p>
+                                    <p><strong>OCTAVA (Medio de Pago Exclusivo y Retención de Seguridad):</strong> En las Subastas en Vivo únicamente se aceptan pagos electrónicos trazables mediante <strong>Tarjeta de Crédito o Débito (Visa / Mastercard)</strong>, aplicándose el cargo bancario por vinculación/procesamiento (2.5 % – 3.5 %). Queda excluido Yappy y efectivo en subastas. El desembolso neto al vendedor se realiza únicamente tras la entrega verificada al comprador ganador.</p>
+                                    <p><strong>NOVENA (Derechos del Consumidor — Ley 45 de 2007 — ACODECO):</strong> Las operaciones comerciales respetan las disposiciones de protección al consumidor de la República de Panamá; cualquier vicio oculto o tergiversación atribuible al Vendedor faculta a LA PLATAFORMA a anular la subasta, reembolsar al comprador y ejecutar la penalidad del 25 % sobre el Vendedor.</p>
+                                    <p><strong>DÉCIMA (Prohibición de Artículos Ilícitos o Falsificados):</strong> Queda prohibido subastar instrumentos robados, réplicas no declaradas o bienes de procedencia dudosa. LA PLATAFORMA se reserva el derecho absoluto de rechazar, suspender o retirar cualquier publicación sin responsabilidad alguna.</p>
+                                    <p><strong>UNDÉCIMA (Modificación y Fuerza Mayor):</strong> LA PLATAFORMA no responde por interrupciones temporales de red, pasarelas bancarias o causas de fuerza mayor, pudiendo extender el tiempo de cierre para proteger la equidad de las pujas.</p>
+                                    <p><strong>DUODÉCIMA (Jurisdicción Competente):</strong> El presente contrato se rige íntegramente por las leyes de la República de Panamá y cualquier controversia será sometida a los tribunales competentes de la Ciudad de Panamá.</p>
                                 </div>
 
                                 <!-- Pad de firma digital -->
@@ -1091,45 +1209,10 @@
                                     </div>
                                 </div>
 
-                                <!-- ESCUDO PROFESIONAL DE VERIFICACIÓN HUMANA (TIPO RECAPTCHA / TURNSTILE CON ANÁLISIS DE SEGURIDAD) -->
-                                <div class="rounded-xl border-2 border-[#D4DCE6] bg-[#F8FAFC] p-3.5 space-y-3 shadow-sm">
-                                    <div class="flex items-center justify-between gap-3">
-                                        <div class="flex items-center gap-3">
-                                            <button type="button" id="auc-human-shield-btn" aria-label="Iniciar verificación humana de seguridad" class="w-7 h-7 rounded-md border-2 border-[#8D9DB0] bg-white hover:border-luthierSlate flex items-center justify-center transition-all cursor-pointer shrink-0">
-                                                <i id="auc-human-shield-icon" class="fa-solid fa-check text-transparent text-sm"></i>
-                                            </button>
-                                            <div>
-                                                <p id="auc-human-shield-title" class="text-xs font-bold text-luthierBlack">No soy un robot (Demuestra que eres humano)</p>
-                                                <p id="auc-human-shield-sub" class="text-[10px] text-[#5A626E]">Verificación anti-bot, anti-script y protección de integridad</p>
-                                            </div>
-                                        </div>
-                                        <div class="text-right shrink-0">
-                                            <span class="inline-flex items-center gap-1 text-[10px] font-display font-extrabold text-luthierSlate">
-                                                <i class="fa-solid fa-shield-halved text-emerald-600"></i> ArciaShield
-                                            </span>
-                                            <span id="auc-bot-status-badge" class="block text-[9px] font-bold text-[#5A626E]">Pendiente</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Barra de escaneo de seguridad -->
-                                    <div id="auc-shield-scan-box" class="hidden rounded-lg bg-[#122640] text-white p-2.5 space-y-1.5">
-                                        <div class="flex items-center justify-between text-[10px]">
-                                            <span id="auc-shield-scan-text" class="font-mono text-emerald-300"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Analizando integridad del navegador y descartando bots...</span>
-                                            <span id="auc-shield-scan-pct" class="font-mono font-bold text-amber-300">0%</span>
-                                        </div>
-                                        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
-                                            <div id="auc-shield-scan-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%;"></div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Mini-reto visual de confirmación humana (aparece tras el escaneo) -->
-                                    <div id="auc-shield-challenge-box" class="hidden rounded-lg bg-white border border-luthierBlueBorder p-3 space-y-2.5 animate-slide-up">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <p id="auc-shield-challenge-prompt" class="text-[11px] font-bold text-luthierBlack">Selecciona los <span class="text-luthierSlate underline">2 íconos de guitarra</span> para confirmar:</p>
-                                            <button type="button" id="auc-refresh-captcha-btn" aria-label="Nuevo reto visual" title="Cambiar reto" class="text-luthierSlate hover:text-luthierBlack text-xs cursor-pointer"><i class="fa-solid fa-rotate"></i></button>
-                                        </div>
-                                        <div id="auc-shield-grid" class="grid grid-cols-4 gap-2"></div>
-                                    </div>
+                                <!-- GOOGLE reCAPTCHA ORIGINAL OFICIAL -->
+                                <div class="rounded-xl border border-luthierBorder bg-[#F8FAFC] p-3.5 space-y-2">
+                                    <span class="block text-xs font-display font-bold text-luthierSlate">Verificación de Seguridad (Google reCAPTCHA) *</span>
+                                    <div id="auc-google-recaptcha" class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
                                 </div>
 
                                 <label class="flex items-start gap-2 text-xs font-semibold text-luthierBlack cursor-pointer">
@@ -1166,6 +1249,47 @@
                                 </p>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Filtros Profesionales en Subastas (Precio, Condición, Provincia en Panamá y Orden) -->
+                <div class="bg-[#F2F5F8] border border-luthierBorder rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                            <span class="font-display font-bold text-luthierSlate mr-1"><i class="fa-solid fa-sliders mr-1"></i>Precio:</span>
+                            <button type="button" data-auc-price="all" class="auc-price-btn px-3 py-1 rounded-full font-bold bg-luthierSlate text-white cursor-pointer">Todos</button>
+                            <button type="button" data-auc-price="0-150" class="auc-price-btn px-3 py-1 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">Hasta $150</button>
+                            <button type="button" data-auc-price="150-300" class="auc-price-btn px-3 py-1 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">$150 – $300</button>
+                            <button type="button" data-auc-price="300-99999" class="auc-price-btn px-3 py-1 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">Más de $300</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <select id="auc-filter-cond" aria-label="Filtrar condición" class="bg-white border border-luthierBorder rounded-xl px-3 py-1.5 font-semibold text-luthierBlack cursor-pointer">
+                                <option value="all">Condición: Todas</option>
+                                <option value="Nuevo">Nuevo</option>
+                                <option value="Segunda Mano">Segunda Mano</option>
+                            </select>
+                            <select id="auc-filter-prov" aria-label="Filtrar provincia" class="bg-white border border-luthierBorder rounded-xl px-3 py-1.5 font-semibold text-luthierBlack cursor-pointer">
+                                <option value="all">Ubicación: Todo Panamá</option>
+                                <option value="Panamá">Panamá</option>
+                                <option value="Panamá Oeste">Panamá Oeste</option>
+                                <option value="Colón">Colón</option>
+                                <option value="Coclé">Coclé</option>
+                                <option value="Chiriquí">Chiriquí</option>
+                                <option value="Veraguas">Veraguas</option>
+                                <option value="Herrera">Herrera</option>
+                                <option value="Los Santos">Los Santos</option>
+                            </select>
+                            <select id="auc-sort-select" aria-label="Ordenar subastas" class="bg-white border border-luthierBorder rounded-xl px-3 py-1.5 font-bold text-luthierSlate cursor-pointer">
+                                <option value="soonest">Ordenar: Cierre más próximo</option>
+                                <option value="price-asc">Precio: Menor a mayor</option>
+                                <option value="price-desc">Precio: Mayor a menor</option>
+                                <option value="bids-desc">Más pujas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-luthierBorder/70 text-[11px] text-[#4A525D]">
+                        <span><i class="fa-solid fa-shield-halved text-emerald-700 mr-1"></i><strong>Pago protegido en subastas:</strong> Solo Tarjeta (Visa / Mastercard) • Vendedores validados por Luthier Arcia.</span>
+                        <button type="button" data-action="nav-view" data-view="legal" class="font-bold text-luthierSlate hover:underline cursor-pointer">Ver Términos y Políticas de Subasta →</button>
                     </div>
                 </div>
 
@@ -1437,6 +1561,12 @@
                     <button type="button" data-admin-tab="kyc" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#4A525D] hover:text-luthierBlack cursor-pointer">
                         <i class="fa-solid fa-id-card-clip mr-1.5"></i>Verificaciones KYC (<span id="admin-kyc-count">0</span>)
                     </button>
+                    <button type="button" data-admin-tab="cupones" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#4A525D] hover:text-luthierBlack cursor-pointer">
+                        <i class="fa-solid fa-ticket mr-1.5"></i>Cupones y SLA
+                    </button>
+                    <button type="button" id="admin-it-tab-btn" data-admin-tab="it" class="admin-tab-btn hidden px-4 py-2 rounded-xl text-xs font-semibold bg-amber-100 text-amber-950 hover:bg-amber-200 cursor-pointer">
+                        <i class="fa-solid fa-terminal mr-1.5"></i>Consola IT y Código
+                    </button>
                 </div>
 
                 <!-- PANEL TAB 1: PRODUCTOS + GOOGLE SHEETS -->
@@ -1693,6 +1823,159 @@
                         <div id="admin-kyc-list" class="space-y-4"></div>
                     </div>
                 </div>
+
+                <!-- PANEL TAB 6: CUPONES ÚNICOS INTRANSFERIBLES + SEGUIMIENTO DE TIEMPO DE RESPUESTA (SLA) -->
+                <div id="admin-panel-cupones" class="hidden space-y-6">
+                    <!-- Métricas Internas de Tiempo de Respuesta -->
+                    <div class="bg-[#FCFBF9] rounded-3xl border border-luthierBorder p-6 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-luthierBorder pb-3">
+                            <div>
+                                <h3 class="font-display text-lg font-extrabold text-luthierBlack"><i class="fa-solid fa-stopwatch text-luthierSlate mr-1.5"></i>Seguimiento Interno de Tiempo de Respuesta (SLA)</h3>
+                                <p class="text-xs text-[#5A626E]">Mide cuánto tardas en atender cada chat cuando un cliente solicita un agente, para optimizar tu servicio.</p>
+                            </div>
+                        </div>
+                        <div id="admin-sla-metrics-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                        <div id="admin-sla-history-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+                    </div>
+
+                    <!-- Generador de Códigos Promocionales Únicos e Intransferibles -->
+                    <div class="bg-[#FCFBF9] rounded-3xl border border-luthierBorder p-6 shadow-sm space-y-4">
+                        <div class="border-b border-luthierBorder pb-3">
+                            <h3 class="font-display text-lg font-extrabold text-luthierBlack"><i class="fa-solid fa-ticket text-luthierPromo mr-1.5"></i>Generador de Códigos Promocionales (Únicos e Intransferibles)</h3>
+                            <p class="text-xs text-[#5A626E]">Cada código no se repite, aplica solo a los artículos/sección que elijas y se asigna a un cliente específico (se desactiva al usarse).</p>
+                        </div>
+                        <form id="admin-coupon-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                            <div>
+                                <label for="coupon-code-input" class="block text-[11px] font-bold uppercase text-luthierBlack mb-1">Código Único *</label>
+                                <div class="flex gap-1">
+                                    <input type="text" id="coupon-code-input" required maxlength="20" placeholder="LA-15OFF" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase">
+                                    <button type="button" id="coupon-autogen-btn" title="Generar código único irrepetible" class="px-2.5 py-2 rounded-xl bg-luthierBlueBg text-luthierSlate text-xs font-bold cursor-pointer"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="coupon-pct-input" class="block text-[11px] font-bold uppercase text-luthierBlack mb-1">Descuento (%) *</label>
+                                <input type="number" id="coupon-pct-input" required min="1" max="80" value="10" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-bold">
+                            </div>
+                            <div>
+                                <label for="coupon-scope-select" class="block text-[11px] font-bold uppercase text-luthierBlack mb-1">Aplica en *</label>
+                                <select id="coupon-scope-select" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <option value="all">Toda la tienda</option>
+                                    <option value="taller">Solo Taller</option>
+                                    <option value="instrumentos">Solo Guitarras / Bajos</option>
+                                    <option value="accesorios">Solo Accesorios ($5)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="coupon-owner-input" class="block text-[11px] font-bold uppercase text-luthierBlack mb-1">Beneficiario (Intransferible) *</label>
+                                <input type="text" id="coupon-owner-input" required maxlength="60" placeholder="Correo o nombre del cliente" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                            </div>
+                            <button type="submit" class="bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                <i class="fa-solid fa-plus mr-1"></i>Crear Cupón
+                            </button>
+                        </form>
+                        <div id="admin-coupons-list" class="space-y-2 pt-2"></div>
+                    </div>
+                </div>
+
+                <!-- PANEL TAB 7: CONSOLA EXCLUSIVA DEPARTAMENTO DE IT (DIAGNÓSTICO Y CÓDIGO COMPLETO) -->
+                <div id="admin-panel-it" class="hidden space-y-5">
+                    <div class="bg-[#0D1E33] text-white rounded-3xl border-2 border-amber-400/70 p-6 shadow-xl space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3">
+                            <div>
+                                <span class="inline-flex items-center gap-1 bg-amber-400 text-luthierBlack text-[10px] font-display font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-shield-halved"></i> Acceso Nivel IT • Ingeniería y Recuperación
+                                </span>
+                                <h3 class="font-display text-lg font-extrabold mt-1">Consola de Diagnóstico del Sistema y Código Fuente</h3>
+                                <p class="text-xs text-blue-200">Herramienta de soporte técnico para inspeccionar latencia, errores en tiempo real, estado de almacenamiento y exportar el código completo ante cualquier contingencia.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="it-run-diag-btn" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-luthierBlack text-xs font-extrabold cursor-pointer"><i class="fa-solid fa-stethoscope mr-1"></i>Ejecutar Diagnóstico</button>
+                                <button type="button" id="it-download-source-btn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-luthierBlack text-xs font-extrabold cursor-pointer"><i class="fa-solid fa-file-code mr-1"></i>Descargar index.html Completo</button>
+                                <button type="button" id="it-reset-cache-btn" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Limpiar Caché Local</button>
+                            </div>
+                        </div>
+
+                        <div id="it-diag-output" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+
+                        <div>
+                            <p class="text-xs font-bold text-amber-300 mb-1.5">Registro de Errores de Consola Capturados (<span id="it-error-count">0</span>)</p>
+                            <pre id="it-error-log" class="bg-black/60 border border-white/15 rounded-xl p-3 text-[11px] font-mono text-emerald-300 max-h-40 overflow-auto">Sin errores registrados en esta sesión.</pre>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <p class="text-xs font-bold text-amber-300">Visor de Código Fuente Activo (Solo Lectura / Copia Rápida para Soporte)</p>
+                                <button type="button" id="it-load-code-btn" class="text-[11px] font-bold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg cursor-pointer">Cargar código completo</button>
+                            </div>
+                            <textarea id="it-source-viewer" readonly rows="8" placeholder="Presiona «Cargar código completo» para inspeccionar el HTML/JS activo..." class="w-full bg-black/70 border border-white/15 rounded-xl p-3 text-[10px] font-mono text-blue-100"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN: MI ACTIVIDAD DEL CLIENTE (PUJAS, SEGUIMIENTOS, SOLICITUDES Y PEDIDOS)
+        ====================================================================== -->
+        <section id="view-actividad" class="hidden py-7 sm:py-9 bg-luthierSoftBg border-b border-luthierBorder animate-slide-up">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-display font-bold uppercase tracking-widest text-luthierSlate">Panel del Cliente • Luthier Arcia</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-luthierBlack mt-1">Mi Actividad en Tiempo Real</h2>
+                        <p class="text-xs sm:text-sm text-[#4A525D] mt-1">Consulta tus pujas realizadas, subastas seguidas, solicitudes enviadas a validación y pedidos recientes.</p>
+                    </div>
+                    <button type="button" data-action="nav-view" data-view="subastas" class="inline-flex items-center gap-1.5 bg-luthierSlate hover:bg-luthierSlateDark text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+                        <i class="fa-solid fa-gavel"></i><span>Ir a Subasta en Vivo</span>
+                    </button>
+                </div>
+                <div id="my-activity-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN LEGAL: TÉRMINOS Y CONDICIONES, POLÍTICA DE PRIVACIDAD Y POLÍTICA DE EMPRESA (PANAMÁ)
+        ====================================================================== -->
+        <section id="view-legal" class="hidden py-7 sm:py-9 bg-luthierSoftBg border-b border-luthierBorder animate-slide-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+                <div class="rounded-2xl bg-[#122640] text-white p-6 flex flex-wrap items-center justify-between gap-4 shadow-md">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 bg-amber-400 text-luthierBlack text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                            <i class="fa-solid fa-scale-balanced"></i> Marco Legal Vigente • República de Panamá
+                        </span>
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Términos, Condiciones, Política de Privacidad y Política de Empresa</h2>
+                        <p class="text-xs text-blue-100 mt-1">Diseñados para proteger la integridad de Luthier Arcia y ofrecer total transparencia y seguridad a nuestros clientes.</p>
+                    </div>
+                    <button type="button" id="download-policies-pdf-btn" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-luthierBlack font-display font-extrabold text-xs px-5 py-3 rounded-xl shadow-md transition-colors cursor-pointer shrink-0">
+                        <i class="fa-solid fa-file-pdf"></i><span>Descargar Políticas en PDF</span>
+                    </button>
+                </div>
+
+                <div class="bg-[#FCFBF9] rounded-2xl border border-luthierBorder p-6 sm:p-8 shadow-sm font-legal text-xs sm:text-[13px] text-[#222A33] leading-relaxed space-y-5">
+                    <div>
+                        <h3 class="font-display text-base font-extrabold text-luthierSlate uppercase border-b border-luthierBorder pb-1.5 mb-2.5">I. Términos y Condiciones Generales de Uso y Subastas</h3>
+                        <p class="mb-2"><strong>1. Naturaleza del Servicio:</strong> <strong>Luthier Arcia</strong> (Ciudad de Panamá, administrado por José Arcia) opera como taller especializado de luthería, tienda de instrumentos musicales y plataforma intermediaria de <strong>Subasta en Vivo</strong>. Al navegar, comprar, pujar o consignar un instrumento, el usuario acepta íntegramente estos términos.</p>
+                        <p class="mb-2"><strong>2. Elegibilidad y Verificación Antifraude (KYC):</strong> Para vender o subastar instrumentos es obligatorio ser mayor de edad, validar el correo electrónico mediante código OTP (vigencia de 15 minutos), presentar fotografías en vivo de cédula panameña original (con guiones obligatorios), superar la prueba biométrica de vida en 4 etapas y firmar digitalmente el contrato vinculante. Ninguna subasta se publica sin validación previa de Luthier Arcia.</p>
+                        <p class="mb-2"><strong>3. Medios de Pago Seguros en Subastas:</strong> Por política estricta de prevención de fraude, en las Subastas en Vivo únicamente se aceptan pagos trazables mediante <strong>Tarjeta de Crédito/Débito</strong> o plataforma <strong>Yappy</strong> (no se acepta efectivo). Los fondos se resguardan hasta verificar la entrega conforme del instrumento.</p>
+                        <p class="mb-2"><strong>4. Comisiones, Penalidad del 25 % y Bloqueo Permanente:</strong> Las ventas en subasta están sujetas a la escala móvil operativa (15 % a 30 % más 2.5 % a 3.5 % por procesamiento de tarjeta, con tope máximo de 35 % para artículos hasta $150). Cualquier incumplimiento del vendedor (retiro indebido tras pujas, negativa de entrega, falsedad de descripción o firma discordante) genera una <strong>penalidad obligatoria del 25 %</strong> a favor de Luthier Arcia y la <strong>denegación definitiva de acceso futuro</strong>, además de las acciones penales previstas en los <strong>Artículos 220 y 221 del Código Penal de Panamá (Ley 524 de 2026)</strong>.</p>
+                        <p><strong>5. Exoneración de Responsabilidad y Artículos Prohibidos:</strong> Queda prohibido ofrecer instrumentos robados, falsificados o de procedencia ilícita. Luthier Arcia se reserva el derecho de suspender, rechazar o cancelar publicaciones sospechosas sin responsabilidad alguna. El vendedor responde exclusiva y directamente ante cualquier reclamo legal de propiedad o vicio oculto.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-base font-extrabold text-luthierSlate uppercase border-b border-luthierBorder pb-1.5 mb-2.5">II. Política de la Empresa (Taller, Tienda, Garantía y Cupones)</h3>
+                        <p class="mb-2"><strong>1. Garantía de Taller:</strong> Todo trabajo de calibración, electrónica y pulido realizado por José Arcia cuenta con <strong>7 días calendario de garantía técnica</strong> para ajustes finos derivados del servicio contratado, siempre que el instrumento no haya sido golpeado, expuesto a humedad extrema o manipulado por terceros.</p>
+                        <p class="mb-2"><strong>2. Custodia y Retiro de Instrumentos:</strong> Una vez notificada la finalización del trabajo, el cliente dispone de <strong>15 días calendario</strong> para coordinar su retiro o delivery sin costo de almacenaje. Pasados 30 días sin respuesta comprobable, Luthier Arcia podrá aplicar cargos razonables de resguardo.</p>
+                        <p class="mb-2"><strong>3. Precios, Stock y Cambios:</strong> Los precios de instrumentos nuevos y seminuevos pueden variar según disponibilidad e importación. Los instrumentos usados se entregan probados y calibrados; no aplican devoluciones por cambio de opinión una vez recibido conforme el instrumento, salvo defecto oculto no informado (conforme a la <strong>Ley 45 de 2007 — ACODECO</strong>).</p>
+                        <p><strong>4. Códigos Promocionales Intransferibles:</strong> Los códigos de descuento emitidos por Luthier Arcia son de <strong>uso único, irrepetibles e intransferibles</strong>, aplican exclusivamente a los artículos o categorías indicados y no son acumulables con otras promociones ni canjeables por efectivo.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-base font-extrabold text-luthierSlate uppercase border-b border-luthierBorder pb-1.5 mb-2.5">III. Política de Privacidad y Protección de Datos (Ley 81 de 2019 — Panamá)</h3>
+                        <p class="mb-2"><strong>1. Datos Recopilados y Finalidad:</strong> Recopilamos datos de contacto (nombre, teléfono, correo) para procesar pedidos, alertas y seguimiento de subastas; y, exclusivamente para vendedores en subasta, documentos de identidad (cédula, selfie, biometría y firma) con el único fin de prevenir estafas y proteger a compradores y a Luthier Arcia.</p>
+                        <p class="mb-2"><strong>2. Confidencialidad y No Divulgación:</strong> Los expedientes KYC nunca se muestran públicamente ni se venden a terceros. Únicamente podrán ser entregados al <strong>Ministerio Público</strong> o autoridad judicial competente de la República de Panamá en caso de denuncia formal por presunto fraude o incumplimiento contractual grave.</p>
+                        <p><strong>3. Derechos ARCO y Baja de Correos:</strong> En cumplimiento de la <strong>Ley 81 de 26 de marzo de 2019 (ANTAI)</strong>, todo cliente puede solicitar acceso, rectificación o cancelación de sus datos escribiendo a <strong>arciajose305@gmail.com</strong>, o cancelar los boletines promocionales en 1 clic desde el enlace «Anular suscripción» al pie de cada correo.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1847,8 +2130,12 @@
                 <p id="secret-copyright-trigger" class="select-none cursor-default">
                     © <span id="footer-year">2026</span> <strong>Luthier Arcia</strong> • Todos los derechos reservados • Ciudad de Panamá.
                 </p>
-                <span class="inline-flex items-center gap-2 text-[11px] text-[#5A626E]">
-                    <span>Calidad artesanal para músicos en Panamá</span>
+                <span class="inline-flex flex-wrap items-center gap-3 text-[11px] text-[#5A626E]">
+                    <button type="button" data-action="nav-view" data-view="legal" class="hover:text-luthierSlate hover:underline font-semibold cursor-pointer">Términos y Condiciones</button>
+                    <span>•</span>
+                    <button type="button" data-action="nav-view" data-view="legal" class="hover:text-luthierSlate hover:underline font-semibold cursor-pointer">Política de Privacidad</button>
+                    <span>•</span>
+                    <button type="button" id="footer-install-app-btn" class="hover:text-luthierSlate hover:underline font-semibold cursor-pointer"><i class="fa-solid fa-mobile-screen-button mr-1"></i>App Móvil</button>
                     <button type="button" id="discreet-lock-trigger" aria-label="Acceso privado" title="Acceso" class="text-[#5A626E]/35 hover:text-luthierSlate transition-colors p-1 cursor-pointer">
                         <i class="fa-solid fa-lock text-[10px]"></i>
                     </button>
@@ -1896,6 +2183,18 @@
                 <div id="cart-cross-sell-list" class="space-y-2"></div>
             </div>
 
+            <!-- Código Promocional Intransferible (Estilo McDonald's) -->
+            <div class="rounded-2xl border border-luthierBlueBorder bg-white p-3.5 space-y-2">
+                <label for="cart-coupon-input" class="block text-[11px] font-display font-extrabold uppercase tracking-wider text-luthierSlate">
+                    <i class="fa-solid fa-ticket text-luthierPromo mr-1"></i>¿Tienes un código promocional?
+                </label>
+                <div class="flex items-center gap-1.5">
+                    <input type="text" id="cart-coupon-input" maxlength="20" placeholder="Ej.: ARCIA-10" class="flex-1 bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:border-luthierSlate">
+                    <button type="button" id="apply-cart-coupon-btn" class="px-3.5 py-2 rounded-xl bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-bold text-xs cursor-pointer shrink-0">Aplicar</button>
+                </div>
+                <div id="cart-coupon-feedback" class="hidden text-[11px] font-semibold"></div>
+            </div>
+
             <button type="button" data-action="go-continue-shopping" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-luthierBlueBg hover:bg-luthierSlate text-luthierSlate hover:text-white border-2 border-luthierSlate/30 font-display font-bold text-xs transition-colors cursor-pointer">
                 <i class="fa-solid fa-store"></i>
                 <span>Seguir comprando (Abrir catálogo completo)</span>
@@ -1926,13 +2225,17 @@
                 </div>
 
                 <div>
-                    <p class="text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1.5">Método de Pago Preferido</p>
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg cursor-pointer">
+                    <p class="text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1.5">Método de Pago Preferido (Tienda y Taller)</p>
+                    <div class="grid grid-cols-3 gap-2 text-xs">
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg cursor-pointer">
+                            <input type="radio" name="cart-payment" value="Tarjeta (Visa / Mastercard)">
+                            <span class="font-semibold">Tarjeta</span>
+                        </label>
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg cursor-pointer">
                             <input type="radio" name="cart-payment" value="Yappy" checked>
                             <span class="font-semibold">Yappy</span>
                         </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg cursor-pointer">
+                        <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg cursor-pointer">
                             <input type="radio" name="cart-payment" value="Efectivo">
                             <span class="font-semibold">Efectivo</span>
                         </label>
@@ -1950,6 +2253,10 @@
             <div class="flex items-center justify-between text-xs">
                 <span class="text-[#4A525D]">Envío estimado:</span>
                 <span id="cart-delivery-summary" class="font-semibold text-luthierSlate text-right">Gratis en Ciudad de Panamá (desde $15)</span>
+            </div>
+            <div id="cart-discount-row" class="hidden flex items-center justify-between text-xs text-emerald-700 font-bold">
+                <span id="cart-discount-label">Descuento cupón:</span>
+                <span id="cart-discount-amount">-$0</span>
             </div>
             <div class="flex items-center justify-between">
                 <span class="font-display text-sm font-bold text-luthierBlack">Total estimado:</span>
@@ -2162,6 +2469,275 @@
     </div>
 
     <!-- =====================================================================
+         MODAL DE DETALLE PROFESIONAL DE SUBASTA (ESTILO GEEKYDROP: GALERÍA + FAQ + TE PODRÍA GUSTAR)
+    ====================================================================== -->
+    <div id="auction-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-[#122640]/80 backdrop-blur-sm z-50 items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-[#FCFBF9] border border-luthierBorder rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden animate-slide-up my-auto max-h-[90vh] flex flex-col">
+            <div class="bg-[#122640] text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+                <span class="font-display text-xs sm:text-sm font-extrabold"><i class="fa-solid fa-gavel text-amber-400 mr-1.5"></i>Detalle de Subasta Verificada • Luthier Arcia</span>
+                <button type="button" id="close-auc-detail-modal-btn" aria-label="Cerrar detalle" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="auction-detail-body" class="p-5 overflow-y-auto space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DE INSTALACIÓN DE APP MÓVIL (iOS Y ANDROID — PWA)
+    ====================================================================== -->
+    <div id="pwa-install-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-[#122640]/80 backdrop-blur-sm z-50 items-center justify-center p-4">
+        <div class="bg-[#FCFBF9] border border-luthierBorder rounded-2xl max-w-md w-full p-6 shadow-2xl animate-slide-up space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-display font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-mobile-screen-button mr-1"></i>App Móvil Oficial</span>
+                <button type="button" id="close-pwa-modal-btn" aria-label="Cerrar ventana" class="text-gray-400 hover:text-luthierBlack cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <h3 class="font-display text-lg font-extrabold text-luthierBlack">Instala la App de Luthier Arcia en tu celular</h3>
+            <p class="text-xs text-[#4A525D] leading-relaxed">Accede directo desde tu pantalla de inicio en <strong>iOS (iPhone)</strong> o <strong>Android</strong> sin ocupar espacio, con carga rápida y acceso directo a Taller, Guitarras y Subasta en Vivo.</p>
+            <button type="button" id="pwa-native-install-btn" class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-xs py-3 rounded-xl shadow-md cursor-pointer">
+                <i class="fa-solid fa-download mr-1.5"></i>Instalar App Ahora (1 Clic)
+            </button>
+            <div class="space-y-2.5 text-xs text-[#3C434C]">
+                <div class="rounded-xl bg-luthierSoftBg border border-luthierBorder p-3">
+                    <p class="font-display font-bold text-luthierBlack mb-1"><i class="fa-brands fa-android text-emerald-600 mr-1.5"></i>En Android (Chrome):</p>
+                    <p>Toca el menú <strong>⋮</strong> arriba a la derecha → <strong>«Instalar aplicación»</strong> o <strong>«Añadir a pantalla de inicio»</strong>.</p>
+                </div>
+                <div class="rounded-xl bg-luthierSoftBg border border-luthierBorder p-3">
+                    <p class="font-display font-bold text-luthierBlack mb-1"><i class="fa-brands fa-apple text-luthierBlack mr-1.5"></i>En iPhone / iPad (Safari):</p>
+                    <p>Toca el botón <strong>Compartir</strong> (<i class="fa-solid fa-arrow-up-from-bracket"></i>) en la barra inferior → <strong>«Agregar a inicio»</strong> → <strong>Agregar</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODALES ESTILO GEEKYDROP PARA SUBASTAS:
+         1. Reglas de Subastas  2. Perfil de Compra (Dirección GPS + Tarjeta/Yappy)
+         3. Cuenta de Cliente (Registro / Ingreso)  4. Favoritos
+    ====================================================================== -->
+    <!-- 1. Modal Reglas de Subastas -->
+    <div id="auction-rules-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-[#122640]/80 backdrop-blur-sm z-50 items-center justify-center p-4">
+        <div class="bg-[#FCFBF9] border border-luthierBorder rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up text-center space-y-4">
+            <div class="flex justify-end"><button type="button" id="close-auc-rules-btn" class="text-gray-400 hover:text-luthierBlack cursor-pointer"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl"><i class="fa-solid fa-gavel"></i></div>
+            <h3 class="font-display text-xl font-extrabold text-luthierBlack">Reglas de Subasta en Vivo</h3>
+            <ul class="text-left text-xs text-[#3C434C] space-y-2.5 list-disc list-inside leading-relaxed">
+                <li>El valor de tu oferta no incluye envío fuera del rango gratuito (delivery gratis en Ciudad de Panamá desde $15).</li>
+                <li>Si resultas ser el <strong>mayor postor</strong> y se cumple la meta de reserva al cierre, <strong>se procesará tu cobro automáticamente de inmediato</strong> en tu tarjeta Visa o Mastercard registrada (más la comisión bancaria de procesamiento del 2.5 % – 3.5 %).</li>
+                <li>Al ingresar un <strong>monto máximo (puja automática)</strong> autorizas a <strong>Luthier Arcia</strong> a pujar por ti automáticamente hasta ese tope solo cuando sea necesario para mantenerte como líder.</li>
+                <li>Si al finalizar no se alcanza la meta mínima, la subasta <strong>se republicará automáticamente</strong> y notificaremos por correo a todos los postores.</li>
+            </ul>
+            <button type="button" id="accept-auc-rules-btn" class="w-full bg-[#122640] hover:bg-luthierSlate text-white font-display font-extrabold text-sm py-3 rounded-xl shadow-md cursor-pointer">¡Entendido, continuar!</button>
+        </div>
+    </div>
+
+    <!-- 2. Modal Configura tu Perfil de Compra (Dirección + Tarjeta/Yappy obligatorio antes de pujar) -->
+    <div id="buyer-profile-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-[#122640]/80 backdrop-blur-sm z-50 items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#FCFBF9] border border-luthierBorder rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-slide-up space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-luthierBorder pb-3">
+                <div>
+                    <h3 class="font-display text-lg font-extrabold text-luthierBlack">Configura tu Perfil de Compra</h3>
+                    <p class="text-xs text-[#5A626E]">Requisito obligatorio antes de ofertar en Subasta en Vivo</p>
+                </div>
+                <button type="button" id="close-buyer-profile-btn" class="text-gray-400 hover:text-luthierBlack cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <form id="buyer-profile-form" class="space-y-4">
+                <!-- Paso 1: Mapa Interactivo Real para marcar tu casa/ubicación y guardarla -->
+                <div class="rounded-2xl border border-luthierBlueBorder bg-luthierSoftBg p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-display font-extrabold text-luthierSlate"><i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i>1. Marca tu Ubicación Exacta en el Mapa *</span>
+                        <button type="button" id="buyer-gps-btn" class="text-[11px] font-bold text-luthierSlate hover:underline cursor-pointer"><i class="fa-solid fa-crosshairs mr-1"></i>Usar mi GPS actual</button>
+                    </div>
+                    <p class="text-[10px] text-[#4A525D]">Haz clic en cualquier punto del mapa (o arrastra el pin azul) para marcar exactamente dónde vives y guardarlo:</p>
+                    <div id="buyer-interactive-map" class="w-full h-44 rounded-xl overflow-hidden border border-luthierBorder bg-white z-10"></div>
+                    <p id="buyer-pin-coords-label" class="text-[10px] font-mono font-bold text-emerald-700 hidden"></p>
+                    <input type="text" id="buyer-address-input" required placeholder="Referencia exacta (barriada, calle, edificio, casa/apto) *" class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-luthierSlate">
+                </div>
+
+                <!-- Paso 2: Método de Pago Exclusivo en Subasta: SOLO TARJETA VISA / MASTERCARD -->
+                <div class="rounded-2xl border border-luthierBlueBorder bg-white p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-display font-extrabold text-luthierSlate"><i class="fa-solid fa-credit-card text-luthierSlate mr-1.5"></i>2. Tarjeta para Cobro Automático *</span>
+                        <span class="text-[10px] font-bold bg-[#122640] text-amber-300 px-2.5 py-0.5 rounded-full">Solo Visa / Mastercard</span>
+                    </div>
+
+                    <!-- Tarjeta Visual Interactiva -->
+                    <div id="buyer-card-fields" class="space-y-2.5">
+                        <div class="rounded-2xl bg-gradient-to-br from-[#122640] to-[#1E3A5F] text-white p-4 shadow-md space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-6 rounded bg-amber-300/80 inline-block"></span>
+                                <span id="buyer-card-brand-preview" class="text-[11px] font-display font-extrabold tracking-widest text-amber-300">VISA / MASTERCARD</span>
+                            </div>
+                            <p id="buyer-card-num-preview" class="font-mono text-sm tracking-[0.2em]">•••• •••• •••• ••••</p>
+                            <div class="flex justify-between text-[10px] text-blue-200">
+                                <span id="buyer-card-name-preview">TITULAR DE LA TARJETA</span>
+                                <span id="buyer-card-exp-preview">MM/AA</span>
+                            </div>
+                        </div>
+                        <input type="text" id="buyer-card-holder" required placeholder="Nombre en la tarjeta *" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                        <input type="text" id="buyer-card-number" required maxlength="19" inputmode="numeric" placeholder="Número de tarjeta de crédito o débito (16 dígitos) *" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-mono">
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="text" id="buyer-card-exp" required maxlength="5" placeholder="MM/AA *" class="bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-mono">
+                            <input type="password" id="buyer-card-cvv" required maxlength="4" inputmode="numeric" placeholder="CVV *" class="bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-mono">
+                            <input type="tel" id="buyer-card-phone" required placeholder="+507 6XXX-XXXX *" class="bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <div class="text-[10px] text-amber-950 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-2 space-y-1">
+                            <p><i class="fa-solid fa-building-columns mr-1 text-amber-700"></i><strong>Aviso bancario:</strong> al vincular tu tarjeta se realiza una validación bancaria reembolsable, y al ganar la subasta se aplicará el cargo bancario correspondiente por procesamiento y cobro con tarjeta (2.5 % – 3.5 %).</p>
+                            <p><i class="fa-solid fa-lock mr-1 text-emerald-700"></i>Por seguridad PCI, nunca guardamos tu CVV ni el número completo; solo almacenamos la referencia tokenizada (últimos 4 dígitos).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-extrabold text-xs sm:text-sm py-3 rounded-xl shadow-md cursor-pointer">
+                    Guardar Perfil de Compra y Continuar a Ofertar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Modal Cuenta de Cliente (Inicio Rápido Google/Outlook/Yahoo/Apple + Código al Correo + reCAPTCHA) -->
+    <div id="customer-auth-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-[#122640]/80 backdrop-blur-sm z-50 items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#FCFBF9] border border-luthierBorder rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up space-y-4 my-auto">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-luthierSlate">Luthier Arcia • Panamá</span>
+                <button type="button" id="close-customer-auth-btn" class="text-gray-400 hover:text-luthierBlack cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="text-center space-y-1">
+                <h3 id="cust-auth-heading" class="font-display text-2xl font-extrabold text-luthierBlack">Inicia sesión</h3>
+                <p id="cust-auth-subheading" class="text-xs text-[#5A626E]">Bienvenido de vuelta a Luthier Arcia</p>
+            </div>
+
+            <!-- Inicios rápidos: Google, Outlook/Hotmail, Yahoo, Apple -->
+            <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-quick-provider="Google (Gmail)" class="quick-provider-btn h-11 rounded-xl border border-luthierBorder bg-white hover:border-luthierSlate flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Google / Gmail">
+                    <i class="fa-brands fa-google text-[#EA4335]"></i>
+                    <span class="text-[9px] font-bold text-[#4A525D] mt-0.5">Google</span>
+                </button>
+                <button type="button" data-quick-provider="Outlook / Hotmail" class="quick-provider-btn h-11 rounded-xl border border-luthierBorder bg-white hover:border-luthierSlate flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Outlook / Hotmail">
+                    <i class="fa-brands fa-microsoft text-[#0078D4]"></i>
+                    <span class="text-[9px] font-bold text-[#4A525D] mt-0.5">Outlook</span>
+                </button>
+                <button type="button" data-quick-provider="Yahoo" class="quick-provider-btn h-11 rounded-xl border border-luthierBorder bg-white hover:border-luthierSlate flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Yahoo">
+                    <i class="fa-brands fa-yahoo text-[#6001D2]"></i>
+                    <span class="text-[9px] font-bold text-[#4A525D] mt-0.5">Yahoo</span>
+                </button>
+                <button type="button" data-quick-provider="Apple / iCloud" class="quick-provider-btn h-11 rounded-xl border border-luthierBlack bg-[#181D23] hover:bg-luthierSlate text-white flex flex-col items-center justify-center text-sm shadow-sm cursor-pointer" title="Continuar con Apple">
+                    <i class="fa-brands fa-apple"></i>
+                    <span class="text-[9px] font-bold text-white/90 mt-0.5">Apple</span>
+                </button>
+            </div>
+
+            <!-- Botón Inicia con código al correo (OTP real de 6 dígitos) -->
+            <button type="button" id="cust-otp-mode-btn" class="w-full py-2.5 px-4 rounded-xl border border-luthierBorder bg-white hover:bg-luthierSoftBg text-luthierBlack font-display font-bold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                <i class="fa-regular fa-envelope text-luthierSlate text-sm"></i>
+                <span>Inicia con código al correo</span>
+            </button>
+
+            <!-- Caja de Inicio Rápido con Código al Correo (para Gmail, Hotmail, Outlook, Yahoo, iCloud) -->
+            <div id="cust-quick-otp-panel" class="hidden rounded-2xl bg-luthierBlueBg/75 border border-luthierBlueBorder p-3.5 space-y-2.5 animate-slide-up">
+                <p id="cust-quick-otp-label" class="text-xs font-bold text-luthierSlate">Ingresa tu correo para recibir tu código de acceso (15 min):</p>
+                <div class="flex gap-1.5">
+                    <input type="email" id="cust-quick-otp-email" placeholder="tucorreo@gmail.com / hotmail.com / yahoo.com" class="flex-1 bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                    <button type="button" id="cust-quick-send-otp-btn" class="px-3.5 py-2 rounded-xl bg-luthierSlate hover:bg-luthierSlateDark text-white font-bold text-xs cursor-pointer shrink-0">Enviar</button>
+                </div>
+                <div id="cust-quick-code-row" class="hidden flex gap-1.5">
+                    <input type="text" id="cust-quick-otp-code" maxlength="6" inputmode="numeric" placeholder="Código de 6 dígitos" class="flex-1 bg-white border border-luthierSlate rounded-xl px-3 py-2 text-xs font-mono font-extrabold text-center tracking-[0.25em]">
+                    <button type="button" id="cust-quick-verify-otp-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shrink-0">Entrar</button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 text-[11px] text-[#5A626E]">
+                <span class="flex-1 h-px bg-luthierBorder"></span>
+                <span>o usa tu correo y contraseña</span>
+                <span class="flex-1 h-px bg-luthierBorder"></span>
+            </div>
+
+            <!-- Pestañas: Iniciar Sesión / Crear Cuenta / Recuperar -->
+            <div class="grid grid-cols-3 gap-1 bg-luthierSoftBg p-1 rounded-xl border border-luthierBorder text-[11px]">
+                <button type="button" id="cust-tab-login" class="py-1.5 rounded-lg font-display font-extrabold bg-luthierSlate text-white cursor-pointer">Iniciar Sesión</button>
+                <button type="button" id="cust-tab-register" class="py-1.5 rounded-lg font-display font-bold text-[#4A525D] cursor-pointer">Crear Cuenta</button>
+                <button type="button" id="cust-tab-recover" class="py-1.5 rounded-lg font-display font-bold text-[#4A525D] cursor-pointer">Recuperar</button>
+            </div>
+
+            <!-- Campo honeypot oculto anti-scripts / anti-bots -->
+            <input type="text" id="cust-hp-trap" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+            <!-- Formulario Iniciar Sesión (Correo y Contraseña) -->
+            <form id="customer-login-form" class="space-y-3">
+                <input type="email" id="cust-login-email" required placeholder="Correo electrónico *" class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-luthierSlate">
+                <input type="password" id="cust-login-pass" required placeholder="Contraseña *" class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-luthierSlate">
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg text-xs cursor-pointer">
+                    <span class="inline-flex items-center gap-2 font-semibold text-luthierBlack">
+                        <input type="checkbox" id="cust-login-recaptcha" required class="w-4 h-4 rounded text-luthierSlate">
+                        <span>No soy un robot</span>
+                    </span>
+                    <span class="text-[9px] font-display font-bold text-[#5A626E]"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>reCAPTCHA</span>
+                </label>
+                <p id="cust-login-error" class="hidden text-xs font-bold text-luthierPromo">Correo o contraseña incorrectos.</p>
+                <button type="submit" class="w-full bg-[#122640] hover:bg-luthierSlate text-white font-display font-extrabold text-xs sm:text-sm py-3 rounded-xl shadow-md cursor-pointer">Inicia sesión</button>
+                <div class="text-center pt-0.5">
+                    <button type="button" id="cust-forgot-pass-link" class="text-xs font-bold text-luthierSlate hover:underline cursor-pointer">¿Se te ha olvidado tu contraseña? / Recuperar cuenta</button>
+                </div>
+            </form>
+
+            <!-- Formulario Recuperar Correo / Cambiar Contraseña (ilimitado con código OTP de 15 min) -->
+            <form id="customer-recovery-form" class="hidden space-y-3">
+                <p class="text-xs text-[#4A525D] leading-snug">Ingresa tu correo registrado para enviarte un <strong>código de seguridad de 6 dígitos (vigencia 15 min)</strong> y establecer una nueva contraseña. Puedes cambiar tu contraseña cuantas veces desees.</p>
+                <div class="flex gap-1.5">
+                    <input type="email" id="cust-rec-email" required placeholder="Tu correo registrado *" class="flex-1 bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                    <button type="button" id="cust-rec-send-otp-btn" class="px-3.5 py-2 rounded-xl bg-luthierSlate hover:bg-luthierSlateDark text-white font-bold text-xs cursor-pointer shrink-0">Enviar código</button>
+                </div>
+                <div id="cust-rec-step2" class="hidden space-y-2.5 animate-slide-up">
+                    <input type="text" id="cust-rec-code" maxlength="6" inputmode="numeric" placeholder="Código de 6 dígitos enviado al correo *" class="w-full bg-white border border-luthierSlate rounded-xl px-3 py-2 text-xs font-mono font-extrabold text-center tracking-[0.25em]">
+                    <input type="password" id="cust-rec-newpass" minlength="6" placeholder="Nueva contraseña (mín. 6 caracteres) *" class="w-full bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                    <input type="password" id="cust-rec-newpass2" minlength="6" placeholder="Confirmar nueva contraseña *" class="w-full bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                    <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-display font-extrabold text-xs py-2.5 rounded-xl shadow-md cursor-pointer">Verificar Código y Guardar Nueva Contraseña</button>
+                </div>
+                <p id="cust-rec-msg" class="hidden text-xs font-bold"></p>
+            </form>
+
+            <!-- Formulario Crear Cuenta -->
+            <form id="customer-register-form" class="hidden space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="cust-fname" required placeholder="Nombre *" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                    <input type="text" id="cust-lname" required placeholder="Apellido *" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                </div>
+                <input type="email" id="cust-email" required placeholder="Correo electrónico (Gmail, Hotmail, Outlook, Yahoo...) *" class="w-full bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="tel" id="cust-phone" required placeholder="+507 6000-0000 *" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                    <select id="cust-prov" class="bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="Panamá">Panamá</option>
+                        <option value="Panamá Oeste">Panamá Oeste</option>
+                        <option value="Colón">Colón</option>
+                        <option value="Coclé">Coclé</option>
+                        <option value="Chiriquí">Chiriquí</option>
+                        <option value="Veraguas">Veraguas</option>
+                        <option value="Herrera">Herrera</option>
+                        <option value="Los Santos">Los Santos</option>
+                    </select>
+                </div>
+                <input type="password" id="cust-pass" required minlength="6" placeholder="Contraseña (mín. 6 caracteres) *" class="w-full bg-white border border-luthierBorder rounded-xl px-3 py-2 text-xs">
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-luthierBorder bg-luthierSoftBg text-xs cursor-pointer">
+                    <span class="inline-flex items-center gap-2 font-semibold text-luthierBlack">
+                        <input type="checkbox" id="cust-reg-recaptcha" required class="w-4 h-4 rounded text-luthierSlate">
+                        <span>No soy un robot</span>
+                    </span>
+                    <span class="text-[9px] font-display font-bold text-[#5A626E]"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>reCAPTCHA</span>
+                </label>
+                <label class="flex items-start gap-2 text-[11px] text-[#3C434C] cursor-pointer">
+                    <input type="checkbox" id="cust-terms-chk" required class="mt-0.5 rounded text-luthierSlate">
+                    <span>Acepto las <button type="button" data-action="nav-view" data-view="legal" onclick="document.getElementById('customer-auth-modal').classList.add('hidden');document.getElementById('customer-auth-modal').classList.remove('flex');" class="text-luthierSlate font-bold underline cursor-pointer">Condiciones del Servicio y Política de Privacidad</button>.</span>
+                </label>
+                <button type="submit" class="w-full bg-[#122640] hover:bg-luthierSlate text-white font-display font-extrabold text-xs sm:text-sm py-3 rounded-xl shadow-md cursor-pointer">Crear Cuenta</button>
+            </form>
+
+            <p class="text-center text-[10px] text-[#5A626E] pt-1 border-t border-luthierBorder/70">
+                <button type="button" data-action="nav-view" data-view="legal" onclick="document.getElementById('customer-auth-modal').classList.add('hidden');document.getElementById('customer-auth-modal').classList.remove('flex');" class="underline hover:text-luthierSlate cursor-pointer">Condiciones del Servicio y Política de Privacidad</button> • Protegido por reCAPTCHA.
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          MODAL DE PUJA Y SEGUIMIENTO DE SUBASTA POR CORREO
     ====================================================================== -->
     <div id="auction-bid-modal" role="dialog" aria-modal="true" aria-labelledby="bid-modal-title" class="hidden fixed inset-0 bg-[#122640]/80 backdrop-blur-sm z-50 items-center justify-center p-4">
@@ -2262,8 +2838,15 @@
             /* Hashes SHA-256 seguros de las credenciales del propietario (nunca contraseña en texto plano) */
             VALID_ADMIN_HASHES: [
                 '58a746130ad81288d235758113ef9566f73dc596f0e0d327f4ea068dea425567',
-                'bd2cd7759927f1dd6d6a562da013e28bdfe3bc8f25bdf0978d63fd4b9b6ce4fa'
-            ]
+                'bd2cd7759927f1dd6d6a562da013e28bdfe3bc8f25bdf0978d63fd4b9b6ce4fa',
+                'e6be9589346d5df720ee75de5ead4d9b13c5fb6376d3cc0716604fbc138cfef7'
+            ],
+            VALID_IT_HASHES: [
+                'e6be9589346d5df720ee75de5ead4d9b13c5fb6376d3cc0716604fbc138cfef7'
+            ],
+            YAPPY_COMERCIAL_URL: '',
+            GOOGLE_CLIENT_ID: '1049274325263-pve8frgob6dqssms1qp0ps303eiplqab.apps.googleusercontent.com', // Google OAuth Client ID oficial de Luthier Arcia Web
+            RECAPTCHA_SITE_KEY: '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' // Clave oficial reCAPTCHA v2 (reemplazable por tu clave propia de google.com/recaptcha)
         };
 
         const STORAGE_KEYS = {
@@ -2273,6 +2856,9 @@
             AUCTIONS: 'luthier_arcia_auctions_v1',
             KYC_RECORDS: 'luthier_arcia_kyc_v1',
             SUBSCRIBERS: 'luthier_arcia_subscribers_v1',
+            COUPONS: 'luthier_arcia_coupons_v1',
+            SLA_LOGS: 'luthier_arcia_sla_v1',
+            MY_ACTIVITY: 'luthier_arcia_activity_v1',
             NL_SEEN: 'luthier_arcia_nl_seen_v1',
             CART: 'luthier_arcia_cart_v4',
             SAVED_SEARCH: 'luthier_arcia_saved_search_v4',
@@ -2397,7 +2983,17 @@
            AUTENTICACIÓN PRIVADA Y OCULTA DEL ADMINISTRADOR
         ====================================================================== */
         let isAdminMode = false;
+        let isITMode = false;
         let activeAdminHash = '';
+        let itCapturedErrors = [];
+        window.addEventListener('error', (ev) => {
+            itCapturedErrors.unshift(`[${new Date().toLocaleTimeString('es-PA')}] ${ev.message} (${ev.lineno || 0})`);
+            itCapturedErrors = itCapturedErrors.slice(0, 30);
+        });
+        window.addEventListener('unhandledrejection', (ev) => {
+            itCapturedErrors.unshift(`[${new Date().toLocaleTimeString('es-PA')}] Promise: ${String(ev.reason || '')}`);
+            itCapturedErrors = itCapturedErrors.slice(0, 30);
+        });
         let waViewingAsAgent = false;
 
         function loadAdminSession() {
@@ -2405,6 +3001,7 @@
                 const savedHash = (sessionStorage.getItem(STORAGE_KEYS.ADMIN_HASH) || '').trim();
                 if (CONFIG.VALID_ADMIN_HASHES.includes(savedHash)) {
                     isAdminMode = true;
+                    isITMode = CONFIG.VALID_IT_HASHES.includes(savedHash);
                     activeAdminHash = savedHash;
                     waViewingAsAgent = true;
                 }
@@ -2429,7 +3026,10 @@
             if (toggleAgentBtn) {
                 toggleAgentBtn.classList.toggle('hidden', !isAdminMode);
             }
+            const itTabBtn = document.getElementById('admin-it-tab-btn');
+            if (itTabBtn) itTabBtn.classList.toggle('hidden', !isITMode);
             if (!isAdminMode) {
+                isITMode = false;
                 waViewingAsAgent = false;
             }
 
@@ -2465,7 +3065,7 @@
         /* =====================================================================
            VISTAS Y NAVEGACIÓN DE LAS 3 SECCIONES
         ====================================================================== */
-        const ALL_VIEW_KEYS = ['inicio', 'taller', 'instrumentos', 'accesorios', 'subastas', 'seguir-comprando', 'delivery', 'admin'];
+        const ALL_VIEW_KEYS = ['inicio', 'taller', 'instrumentos', 'accesorios', 'subastas', 'seguir-comprando', 'delivery', 'actividad', 'legal', 'admin'];
         const VIEW_TITLES = {
             'taller': 'Catálogo de Taller y Tarifas',
             'instrumentos': 'Catálogo de Guitarras Nuevas y de Segunda Mano',
@@ -2473,7 +3073,9 @@
             'subastas': 'Subasta en Vivo',
             'seguir-comprando': 'Seguir Comprando • Catálogo General',
             'delivery': 'Delivery, Ubicación y Horarios',
-            'admin': 'Panel Administrador • Control Total de Catálogos, Precios y Fotos'
+            'actividad': 'Mi Actividad, Pujas y Pedidos',
+            'legal': 'Términos, Condiciones y Política de Privacidad',
+            'admin': 'Panel Administrador • Control Total'
         };
 
         function navigateToView(viewKey, options = {}) {
@@ -2504,6 +3106,7 @@
 
             if (options.instrumentCondition) setInstrumentConditionFilter(options.instrumentCondition);
             if (targetView === 'subastas') renderAuctionsGrid();
+            if (targetView === 'actividad') renderMyActivity();
             if (targetView === 'seguir-comprando') renderContinueShoppingGrid();
             if (targetView === 'admin') {
                 renderAdminProductsList();
@@ -2511,6 +3114,8 @@
                 renderAdminAuctionsList();
                 renderAdminSubscribersList();
                 renderAdminKycList();
+                renderAdminCouponsList();
+                renderAdminSlaMetrics();
             }
 
             closeCornerDotsMenu();
@@ -2614,8 +3219,8 @@
                 isEvaluation: false,
                 turnaround: 'Acabado Espejo',
                 popular: false,
-                photo: 'https://images.unsplash.com/photo-1550985616-10810253b84d?auto=format&fit=crop&w=800&q=80',
-                fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Pulido+Profundo+$75',
+                photo: 'img/pulido_espejo.jpg',
+                fallback: 'img/pulido.jpg',
                 description: 'Restauración estética con pulido espejo, hidratación profunda de diapasón, calibración completa y sellado con cera de carnaúba.'
             },
             {
@@ -2640,8 +3245,8 @@
                 isEvaluation: true,
                 turnaround: 'Según estado',
                 popular: false,
-                photo: 'https://images.unsplash.com/photo-1745265538561-3962e245a195?auto=format&fit=crop&w=800&q=80',
-                fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Reparaci%C3%B3n+en+Madera',
+                photo: 'img/reparacion_madera.jpg',
+                fallback: 'img/calibracion.jpg',
                 description: 'Encolado profesional con prensas de luthería para pala rota, puente despegado, fisuras o golpes estructurales en madera.'
             },
             {
@@ -3001,7 +3606,12 @@
                             renderReviews();
                         }
                         if (Array.isArray(data.services) && data.services.length > 0) {
-                            WORKSHOP_SERVICES = data.services;
+                            WORKSHOP_SERVICES = data.services.map(s => {
+                                const copy = { ...s };
+                                if (copy.id === 'pulido-profundo-75' && String(copy.photo || '').includes('1550985616')) copy.photo = 'img/pulido_espejo.jpg';
+                                if (copy.id === 'reparacion-madera' && String(copy.photo || '').includes('1745265538561')) copy.photo = 'img/reparacion_madera.jpg';
+                                return copy;
+                            });
                             try { localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(WORKSHOP_SERVICES)); } catch (e) {}
                             renderServicesGrid();
                         }
@@ -3973,7 +4583,22 @@
                 summaryLabel.className = 'font-semibold text-luthierSlate text-right';
             }
 
-            subtotalEl.textContent = hasEvaluation && subtotal > 0 ? `$${subtotal} + cotizar` : hasEvaluation && subtotal === 0 ? 'A cotizar' : `$${subtotal}`;
+            const discountInfo = calculateCartCouponDiscount(subtotal);
+            const discRow = document.getElementById('cart-discount-row');
+            const discLabel = document.getElementById('cart-discount-label');
+            const discAmt = document.getElementById('cart-discount-amount');
+            if (discRow && discLabel && discAmt) {
+                if (discountInfo.discount > 0 && activeCartCoupon) {
+                    discRow.classList.remove('hidden');
+                    discLabel.textContent = `Cupón ${activeCartCoupon.code} (-${activeCartCoupon.pct}%):`;
+                    discAmt.textContent = `-$${discountInfo.discount.toFixed(2).replace(/\.00$/, '')}`;
+                } else {
+                    discRow.classList.add('hidden');
+                }
+            }
+            const finalTotal = Math.max(0, subtotal - discountInfo.discount);
+            const finalStr = finalTotal % 1 === 0 ? `$${finalTotal}` : `$${finalTotal.toFixed(2)}`;
+            subtotalEl.textContent = hasEvaluation && finalTotal > 0 ? `${finalStr} + cotizar` : hasEvaluation && finalTotal === 0 ? 'A cotizar' : finalStr;
             evalNoteEl.classList.toggle('hidden', !hasEvaluation);
         }
 
@@ -3990,26 +4615,37 @@
                 return;
             }
 
+            const orderId = 'LA-' + Date.now().toString().slice(-6);
+            const nowStr = new Date().toLocaleString('es-PA');
             let subtotal = 0, hasEvaluation = false;
-            let message = `Hola José Arcia, te envío mi pedido desde *Luthier Arcia*:\n\n🛒 *DETALLE DEL PEDIDO:*\n`;
+            let message = `Hola José Arcia, un gusto saludarte. Te envío mi pedido oficial desde *Luthier Arcia*:\n\n`;
+            message += `🧾 *ORDEN N.º:* ${orderId}\n📅 *Fecha:* ${nowStr}\n\n🛒 *DETALLE DEL PEDIDO:*\n`;
             cart.forEach((item, idx) => {
                 if (item.isEvaluation) {
                     hasEvaluation = true;
-                    message += `${idx + 1}. ${item.name} (${item.instrument}) x${item.quantity} — _A cotizar_\n`;
+                    message += `${idx + 1}. ${item.name}\n   • Instrumento: ${item.instrument} | Cant.: ${item.quantity} | _A cotizar_\n`;
                 } else {
                     const lineTotal = item.price * item.quantity;
                     subtotal += lineTotal;
-                    message += `${idx + 1}. ${item.name} (${item.instrument}) x${item.quantity} — *$${lineTotal}*\n`;
+                    message += `${idx + 1}. ${item.name}\n   • Instrumento: ${item.instrument} | Cant.: ${item.quantity} | *$${lineTotal}*\n`;
                 }
             });
 
-            message += `\n💵 *Total estimado:* $${subtotal}${hasEvaluation ? ' (+ servicios a cotizar)' : ''}\n`;
+            const discInfo = calculateCartCouponDiscount(subtotal);
+            const finalTotal = Math.max(0, subtotal - discInfo.discount);
+            message += `\n💵 *Subtotal:* $${subtotal}\n`;
+            if (discInfo.discount > 0 && activeCartCoupon) {
+                message += `🎟️ *Cupón Intransferible (${activeCartCoupon.code} — ${activeCartCoupon.pct}%):* -$${discInfo.discount.toFixed(2).replace(/\.00$/, '')}\n`;
+                markCouponUsed(activeCartCoupon.code);
+            }
+            message += `✅ *TOTAL A PAGAR:* *$${finalTotal % 1 === 0 ? finalTotal : finalTotal.toFixed(2)}*${hasEvaluation ? ' (+ servicios a cotizar)' : ''}\n`;
             message += `💳 *Método de pago:* ${paymentValue}\n`;
             if (locValue === 'Interior del país') message += `🚚 *Entrega:* Interior del país — *${interiorPlace}*\n`;
             else if (locValue === 'Retiro en Local') message += `🏪 *Entrega:* Recepción / retiro personal en taller (previa cita)\n`;
             else if (subtotal >= CONFIG.FREE_DELIVERY_THRESHOLD) message += `🚚 *Delivery:* GRATIS en Ciudad de Panamá (pedido desde $15)\n`;
             else message += `🚚 *Delivery:* Ciudad de Panamá (pedido menor a $15 — coordinar tarifa)\n`;
             if (notes) message += `📝 *Notas:* ${notes}\n`;
+            recordUserActivity('order', `Orden ${orderId} por $${finalTotal % 1 === 0 ? finalTotal : finalTotal.toFixed(2)} (${cart.length} artículo${cart.length === 1 ? '' : 's'})`);
 
             window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
         }
@@ -4359,7 +4995,7 @@
                 { label: '💰 Tarifas de taller', value: '__MENU_TARIFAS__' },
                 { label: '🚚 Delivery y horario', value: '__MENU_DELIVERY__' },
                 { label: '🔨 Subastas en Vivo', value: '¿Cómo funcionan las subastas de instrumentos?' },
-                { label: '👨‍🔧 Hablar con José Arcia', value: '__SOLICITAR_AGENTE__' }
+                { label: '👨‍🔧 Contactar a un Agente', value: '__SOLICITAR_AGENTE__' }
             ],
             diagnostico: [
                 { label: 'Trastea o cuerdas altas', value: 'Mi guitarra trastea y siento las cuerdas duras o altas' },
@@ -4571,7 +5207,7 @@
             // Respuesta inteligente general (sigue ayudando sin expulsar al usuario)
             return {
                 text: 'Asistencia personalizada IA',
-                html: `Entiendo tu consulta sobre «<em>${escapeHTML(userInput)}</em>». En el taller trabajamos calibraciones ($15), paquete integral ($50), electrónica, reentrastado ($150), repuestos ($5) y venta de guitarras nuevas y seminuevas.<br><br>Cuéntame si es para <strong>guitarra eléctrica, acústica o bajo</strong> para darte la recomendación exacta, o toca <strong>«👨‍🔧 Hablar con José Arcia»</strong> abajo si deseas atención humana directa aquí mismo.`
+                html: `Con mucho gusto te ayudo respecto a «<em>${escapeHTML(userInput)}</em>». En <strong>Luthier Arcia</strong> te ofrecemos calibraciones desde $15, nuestro Paquete Integral ($50 con delivery gratis), electrónica, reentrastado ($150), repuestos ($5), guitarras nuevas y seminuevas, además de nuestra Subasta en Vivo.<br><br>¿Podrías indicarme si buscas asesoría para <strong>guitarra eléctrica, acústica, bajo u otro instrumento</strong>? Si prefieres hablar directamente con José Arcia, solo presiona <strong>«👨‍🔧 Contactar a un Agente»</strong> y te comunicamos enseguida.`
             };
         }
 
@@ -5315,13 +5951,14 @@
 
                 if (CONFIG.VALID_ADMIN_HASHES.includes(hash)) {
                     isAdminMode = true;
+                    isITMode = CONFIG.VALID_IT_HASHES.includes(hash);
                     activeAdminHash = hash;
                     waViewingAsAgent = true;
                     try { sessionStorage.setItem(STORAGE_KEYS.ADMIN_HASH, hash); } catch (err) {}
                     closeAdminLoginModal();
                     applyAdminUI();
                     navigateToView('admin');
-                    showToast('Sesión iniciada • Bienvenido, José Arcia');
+                    showToast(isITMode ? 'Sesión IT iniciada • Consola de Ingeniería habilitada' : 'Sesión iniciada • Bienvenido, José Arcia');
                 } else {
                     if (errEl) errEl.classList.remove('hidden');
                 }
@@ -5606,6 +6243,12 @@
                     sellPanel.classList.add('hidden');
                     return;
                 }
+                if (!isCustomerLoggedIn()) {
+                    pendingPostLoginAction = 'sell';
+                    openCustomerAuthModal('login');
+                    showToast('Debes iniciar sesión o crear tu cuenta antes de subastar un instrumento.');
+                    return;
+                }
                 openAuctionWarningModal();
             });
             document.getElementById('close-sell-auction-btn').addEventListener('click', () => {
@@ -5681,6 +6324,13 @@
                     return;
                 }
 
+                // 1c. Validar correo electrónico verificado por código OTP (vigencia 15 min)
+                if (!isEmailOtpVerified(correoVendedor)) {
+                    showToast('Debes validar tu correo electrónico con el código numérico de 6 dígitos (vigencia 15 min) antes de continuar.');
+                    document.getElementById('auc-email').focus();
+                    return;
+                }
+
                 // 2. Validar 3 capturas EN VIVO por cámara (cédula delantera, trasera y selfie con cédula)
                 if (!pendingKycFiles.idFront || !pendingKycFiles.idBack || !pendingKycFiles.idSelfie) {
                     showToast('Debes completar las 3 capturas en vivo con cámara: cédula delantera, trasera y selfie con cédula.');
@@ -5750,12 +6400,16 @@
                         signatureDataUrl
                     });
 
+                    const metaReserva = Math.max(precioInicial, Number(document.getElementById('auc-meta-reserva')?.value) || precioInicial);
+                    const provincia = document.getElementById('auc-provincia')?.value || 'Panamá';
                     const newAuction = {
                         id: auctionId,
                         titulo,
                         condicion,
                         tipo,
+                        provincia,
                         precioInicial,
+                        metaReserva,
                         pujaActual: precioInicial,
                         incrementoMinimo: precioInicial >= 200 ? 10 : 5,
                         cantidadPujas: 0,
@@ -5881,7 +6535,7 @@
                         b.classList.toggle('font-bold', active);
                         b.classList.toggle('text-[#4A525D]', !active);
                     });
-                    ['productos', 'servicios', 'subastas', 'suscriptores', 'kyc'].forEach(key => {
+                    ['productos', 'servicios', 'subastas', 'suscriptores', 'kyc', 'cupones', 'it'].forEach(key => {
                         const panel = document.getElementById(`admin-panel-${key}`);
                         if (panel) panel.classList.toggle('hidden', key !== tab);
                     });
@@ -5892,6 +6546,11 @@
                         renderAdminKycList();
                         syncKycFromGoogleSheets();
                     }
+                    if (tab === 'cupones') {
+                        renderAdminCouponsList();
+                        renderAdminSlaMetrics();
+                    }
+                    if (tab === 'it') runITDiagnostics();
                 });
             });
 
@@ -5939,8 +6598,9 @@
                 const act = el.getAttribute('data-auc-action');
                 const id = el.getAttribute('data-id');
 
-                if (act === 'open-bid') openBidModal(id, 'bid');
+                if (act === 'open-bid') startProtectedBidFlow(id);
                 else if (act === 'open-follow') openBidModal(id, 'follow');
+                else if (act === 'toggle-fav') toggleAuctionFavorite(id);
                 else if (act === 'remove-pending-auc-photo') {
                     pendingAuctionPhotos.splice(Number(id), 1);
                     renderPendingAuctionPhotos();
@@ -6336,9 +6996,29 @@
             const grid = document.getElementById('auctions-grid');
             if (!grid) return;
 
-            const publicAuctions = storeAuctions.filter(a => a.estado !== 'Pendiente de Aprobación' && a.estado !== 'Rechazada');
+            let publicAuctions = storeAuctions.filter(a => a.estado !== 'Pendiente de Aprobación' && a.estado !== 'Rechazada');
+            if (auctionFilters && auctionFilters.price && auctionFilters.price !== 'all') {
+                const [minP, maxP] = auctionFilters.price.split('-').map(Number);
+                publicAuctions = publicAuctions.filter(a => Number(a.pujaActual) >= minP && Number(a.pujaActual) <= maxP);
+            }
+            if (auctionFilters && auctionFilters.cond && auctionFilters.cond !== 'all') {
+                publicAuctions = publicAuctions.filter(a => a.condicion === auctionFilters.cond);
+            }
+            if (auctionFilters && auctionFilters.prov && auctionFilters.prov !== 'all') {
+                publicAuctions = publicAuctions.filter(a => (a.provincia || 'Panamá') === auctionFilters.prov);
+            }
+            if (auctionFilters && auctionFilters.sort === 'price-asc') {
+                publicAuctions.sort((a, b) => Number(a.pujaActual) - Number(b.pujaActual));
+            } else if (auctionFilters && auctionFilters.sort === 'price-desc') {
+                publicAuctions.sort((a, b) => Number(b.pujaActual) - Number(a.pujaActual));
+            } else if (auctionFilters && auctionFilters.sort === 'bids-desc') {
+                publicAuctions.sort((a, b) => Number(b.cantidadPujas) - Number(a.cantidadPujas));
+            } else {
+                publicAuctions.sort((a, b) => new Date(a.fechaFinIso).getTime() - new Date(b.fechaFinIso).getTime());
+            }
+
             if (!publicAuctions.length) {
-                grid.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-[#5A626E] bg-white rounded-2xl border border-luthierBorder">No hay subastas activas en este momento. ¡Sé el primero en enviar tu instrumento a validación!</div>';
+                grid.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-[#5A626E] bg-white rounded-2xl border border-luthierBorder">No hay subastas que coincidan con los filtros seleccionados.</div>';
                 return;
             }
 
@@ -6359,9 +7039,10 @@
                 return `
                     <article class="retail-card bg-[#FCFBF9] rounded-3xl border-2 ${!isEnded && info.urgent ? 'border-luthierPromo' : 'border-luthierBorder'} overflow-hidden flex flex-col justify-between shadow-sm ${isEnded ? 'opacity-75' : ''}">
                         <div>
-                            <div class="relative aspect-video bg-[#122640] overflow-hidden">
-                                <img src="${escapeHTML(photo)}" loading="lazy" alt="${escapeHTML(a.titulo)}" class="w-full h-full object-cover">
+                            <div onclick="window.__openAuctionDetail('${escapeHTML(a.id)}')" class="relative aspect-video bg-[#122640] overflow-hidden cursor-pointer group">
+                                <img src="${escapeHTML(photo)}" loading="lazy" alt="${escapeHTML(a.titulo)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 <span class="absolute top-3 left-3 text-[11px] font-display font-extrabold px-2.5 py-0.5 rounded-full ${a.condicion === 'Nuevo' ? 'bg-amber-400 text-luthierBlack' : 'bg-emerald-600 text-white'}">${escapeHTML(a.condicion)}</span>
+                                <span class="absolute top-3 right-3 text-[10px] font-bold bg-black/70 text-white px-2 py-0.5 rounded-full"><i class="fa-solid fa-eye mr-1"></i>Ver detalle</span>
                                 <span data-auction-timer="${escapeHTML(a.id)}" class="absolute bottom-2.5 left-2.5 right-2.5 text-center font-display text-xs font-extrabold text-white px-3 py-1.5 rounded-xl shadow-lg tabular-nums ${isEnded ? 'bg-gray-700' : (info.urgent ? 'bg-luthierPromo auction-urgent-pulse' : 'bg-[#122640]/92')}">
                                     ${isEnded ? 'Subasta finalizada' : info.text}
                                 </span>
@@ -7186,26 +7867,16 @@
         ];
 
         function isHumanVerificationPassed() {
-            return humanShieldVerified === true;
+            if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
+                return Boolean(window.grecaptcha.getResponse());
+            }
+            return false;
         }
 
         function resetHumanShield() {
-            humanShieldVerified = false;
-            humanShieldSelectedIdx.clear();
-            const btn = document.getElementById('auc-human-shield-btn');
-            const icon = document.getElementById('auc-human-shield-icon');
-            const title = document.getElementById('auc-human-shield-title');
-            const sub = document.getElementById('auc-human-shield-sub');
-            const badge = document.getElementById('auc-bot-status-badge');
-            const scanBox = document.getElementById('auc-shield-scan-box');
-            const chalBox = document.getElementById('auc-shield-challenge-box');
-            if (btn) btn.className = 'w-7 h-7 rounded-md border-2 border-[#8D9DB0] bg-white hover:border-luthierSlate flex items-center justify-center transition-all cursor-pointer shrink-0';
-            if (icon) icon.className = 'fa-solid fa-check text-transparent text-sm';
-            if (title) title.textContent = 'No soy un robot (Demuestra que eres humano)';
-            if (sub) sub.textContent = 'Verificación anti-bot, anti-script y protección de integridad';
-            if (badge) { badge.textContent = 'Pendiente'; badge.className = 'block text-[9px] font-bold text-[#5A626E]'; }
-            if (scanBox) scanBox.classList.add('hidden');
-            if (chalBox) chalBox.classList.add('hidden');
+            if (window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
+                try { window.grecaptcha.reset(); } catch (e) {}
+            }
         }
 
         function renderHumanShieldChallenge() {
@@ -7818,8 +8489,1129 @@
             showToast('Base de datos KYC exportada (.csv)');
         }
 
+        /* =====================================================================
+           MÓDULOS ENTERPRISE: OTP 15 MIN, FILTROS GEEKYDROP, PDF POLÍTICAS,
+           CUPONES INTRANSFERIBLES, MI ACTIVIDAD, SLA, CONSOLA IT Y PWA
+        ====================================================================== */
+        let verifiedOtpEmail = '';
+        let otpExpiresAtMs = 0;
+        let otpCountdownTimer = null;
+        let auctionFilters = { price: 'all', cond: 'all', prov: 'all', sort: 'soonest' };
+        let storeCoupons = [];
+        let activeCartCoupon = null;
+        let storeSlaLogs = [];
+        let userActivityList = [];
+        let deferredPwaPrompt = null;
+
+        function isEmailOtpVerified(email) {
+            const clean = String(email || '').trim().toLowerCase();
+            return clean && verifiedOtpEmail === clean;
+        }
+
+        function startOtpCountdown(expiresAt) {
+            otpExpiresAtMs = expiresAt;
+            if (otpCountdownTimer) clearInterval(otpCountdownTimer);
+            const timerEl = document.getElementById('auc-otp-timer');
+            const tick = () => {
+                const rem = Math.max(0, otpExpiresAtMs - Date.now());
+                const mins = Math.floor(rem / 60000);
+                const secs = Math.floor((rem % 60000) / 1000);
+                if (timerEl) {
+                    timerEl.textContent = rem > 0 ? `Expira en ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}` : 'Código expirado — Genera uno nuevo';
+                }
+                if (rem <= 0 && otpCountdownTimer) clearInterval(otpCountdownTimer);
+            };
+            tick();
+            otpCountdownTimer = setInterval(tick, 1000);
+        }
+
+        function loadCouponsLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.COUPONS);
+                storeCoupons = raw ? JSON.parse(raw) : [
+                    { code: 'ARCIA-10', pct: 10, scope: 'all', owner: 'Cliente Promocional', status: 'Activo', createdAt: new Date().toLocaleDateString('es-PA') },
+                    { code: 'TALLER-15', pct: 15, scope: 'taller', owner: 'Músico VIP', status: 'Activo', createdAt: new Date().toLocaleDateString('es-PA') }
+                ];
+            } catch (e) { storeCoupons = []; }
+        }
+
+        function saveCouponsLocal() {
+            try { localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(storeCoupons)); } catch (e) {}
+            const sheetsUrl = getActiveSheetsUrl();
+            if (isAdminMode && sheetsUrl && !sheetsUrl.includes('output=csv') && !sheetsUrl.endsWith('.csv')) {
+                fetch(sheetsUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'saveCoupons', authHash: activeAdminHash, coupons: storeCoupons })
+                }).catch(() => {});
+            }
+            if (isAdminMode) renderAdminCouponsList();
+        }
+
+        function calculateCartCouponDiscount(subtotal) {
+            if (!activeCartCoupon || activeCartCoupon.status !== 'Activo' || subtotal <= 0) return { discount: 0 };
+            let eligible = 0;
+            cart.forEach(item => {
+                if (item.isEvaluation) return;
+                const line = item.price * item.quantity;
+                if (activeCartCoupon.scope === 'all') eligible += line;
+                else if (activeCartCoupon.scope === 'taller' && !item.isProductInstrument && item.price >= 15) eligible += line;
+                else if (activeCartCoupon.scope === 'instrumentos' && item.isProductInstrument) eligible += line;
+                else if (activeCartCoupon.scope === 'accesorios' && !item.isProductInstrument && item.price <= 10) eligible += line;
+            });
+            return { discount: Math.round((eligible * (Number(activeCartCoupon.pct) || 0)) ) / 100 };
+        }
+
+        function markCouponUsed(code) {
+            const c = storeCoupons.find(x => x.code.toUpperCase() === String(code || '').toUpperCase());
+            if (c) {
+                c.status = 'Usado';
+                activeCartCoupon = null;
+                saveCouponsLocal();
+            }
+        }
+
+        function renderAdminCouponsList() {
+            const list = document.getElementById('admin-coupons-list');
+            if (!list) return;
+            if (!storeCoupons.length) {
+                list.innerHTML = '<p class="text-xs text-[#5A626E]">Aún no has creado códigos promocionales.</p>';
+                return;
+            }
+            list.innerHTML = storeCoupons.map((c, idx) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-luthierSoftBg border border-luthierBorder text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono font-extrabold text-luthierSlate bg-white px-2.5 py-0.5 rounded-lg border border-luthierBlueBorder">${escapeHTML(c.code)}</span>
+                        <span class="font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">-${c.pct}%</span>
+                        <span class="text-[#4A525D]">Aplica: <strong>${escapeHTML(c.scope)}</strong> • Para: <strong>${escapeHTML(c.owner)}</strong> (Intransferible)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${c.status === 'Activo' ? 'bg-emerald-100 text-emerald-900' : 'bg-gray-200 text-gray-600'}">${escapeHTML(c.status)}</span>
+                        <button type="button" onclick="window.__deleteCoupon(${idx})" class="text-red-600 hover:text-red-800 cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        window.__deleteCoupon = function(idx) {
+            if (!isAdminMode) return;
+            storeCoupons.splice(idx, 1);
+            saveCouponsLocal();
+            showToast('Cupón eliminado');
+        };
+
+        /* SEGUIMIENTO INTERNO DE TIEMPO DE RESPUESTA (SLA) */
+        function loadSlaLogsLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SLA_LOGS);
+                storeSlaLogs = raw ? JSON.parse(raw) : [
+                    { customer: 'Carlos M.', seconds: 42, date: new Date().toLocaleDateString('es-PA'), topic: 'Calibración' },
+                    { customer: 'Andrea V.', seconds: 95, date: new Date().toLocaleDateString('es-PA'), topic: 'Guitarra Nueva' }
+                ];
+            } catch (e) { storeSlaLogs = []; }
+        }
+
+        function renderAdminSlaMetrics() {
+            const grid = document.getElementById('admin-sla-metrics-grid');
+            const hist = document.getElementById('admin-sla-history-list');
+            if (!grid) return;
+            const total = storeSlaLogs.length;
+            const avgSec = total ? Math.round(storeSlaLogs.reduce((a, b) => a + (Number(b.seconds) || 0), 0) / total) : 0;
+            const minSec = total ? Math.min(...storeSlaLogs.map(x => Number(x.seconds) || 0)) : 0;
+            const grade = avgSec <= 120 ? 'Excelente' : (avgSec <= 300 ? 'Bueno' : 'Mejorar rapidez');
+            const fmt = (s) => s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
+            grid.innerHTML = `
+                <div class="rounded-xl bg-luthierSoftBg border border-luthierBorder p-3 text-center"><span class="block text-[10px] font-bold text-[#5A626E] uppercase">Promedio Respuesta</span><strong class="font-display text-lg text-luthierSlate">${fmt(avgSec)}</strong></div>
+                <div class="rounded-xl bg-luthierSoftBg border border-luthierBorder p-3 text-center"><span class="block text-[10px] font-bold text-[#5A626E] uppercase">Más Rápida</span><strong class="font-display text-lg text-emerald-700">${fmt(minSec)}</strong></div>
+                <div class="rounded-xl bg-luthierSoftBg border border-luthierBorder p-3 text-center"><span class="block text-[10px] font-bold text-[#5A626E] uppercase">Atenciones Medidas</span><strong class="font-display text-lg text-luthierBlack">${total}</strong></div>
+                <div class="rounded-xl bg-luthierSoftBg border border-luthierBorder p-3 text-center"><span class="block text-[10px] font-bold text-[#5A626E] uppercase">Nivel de Servicio</span><strong class="font-display text-sm text-luthierSlate">${grade}</strong></div>
+            `;
+            if (hist) {
+                hist.innerHTML = storeSlaLogs.slice(0, 8).map(l => `
+                    <div class="flex items-center justify-between text-xs px-3 py-1.5 rounded-lg bg-luthierSoftBg border border-luthierBorder">
+                        <span><strong>${escapeHTML(l.customer)}</strong> • ${escapeHTML(l.topic || 'Chat web')}</span>
+                        <span class="font-mono font-bold text-luthierSlate">${fmt(l.seconds)} (${escapeHTML(l.date)})</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        /* MI ACTIVIDAD DEL CLIENTE */
+        function loadUserActivityLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.MY_ACTIVITY);
+                userActivityList = raw ? JSON.parse(raw) : [];
+            } catch (e) { userActivityList = []; }
+        }
+        function recordUserActivity(type, summary) {
+            userActivityList.unshift({ type, summary, date: new Date().toLocaleString('es-PA') });
+            userActivityList = userActivityList.slice(0, 25);
+            try { localStorage.setItem(STORAGE_KEYS.MY_ACTIVITY, JSON.stringify(userActivityList)); } catch (e) {}
+        }
+        function renderMyActivity() {
+            const box = document.getElementById('my-activity-container');
+            if (!box) return;
+            const pendingMine = storeAuctions.filter(a => a.estado === 'Pendiente de Aprobación');
+            box.innerHTML = `
+                <div class="bg-[#FCFBF9] rounded-2xl border border-luthierBorder p-5 shadow-sm space-y-3">
+                    <h3 class="font-display text-sm font-extrabold text-luthierSlate uppercase"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i>Historial Reciente</h3>
+                    ${userActivityList.length ? userActivityList.slice(0, 8).map(it => `
+                        <div class="p-3 rounded-xl bg-luthierSoftBg border border-luthierBorder text-xs flex justify-between gap-2">
+                            <span class="font-semibold text-luthierBlack">${escapeHTML(it.summary)}</span>
+                            <span class="text-[10px] text-[#5A626E] shrink-0">${escapeHTML(it.date)}</span>
+                        </div>
+                    `).join('') : '<p class="text-xs text-[#5A626E]">Aún no tienes pedidos ni pujas registradas en este dispositivo.</p>'}
+                </div>
+                <div class="bg-[#FCFBF9] rounded-2xl border border-luthierBorder p-5 shadow-sm space-y-3">
+                    <h3 class="font-display text-sm font-extrabold text-luthierSlate uppercase"><i class="fa-solid fa-shield-halved mr-1.5"></i>Solicitudes de Subasta en Revisión</h3>
+                    ${pendingMine.length ? pendingMine.map(a => `
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1">
+                            <p class="font-bold text-luthierBlack">${escapeHTML(a.titulo)} ($${a.precioInicial})</p>
+                            <p class="text-[11px] text-amber-900">Estado: <strong>Pendiente de validación por José Arcia</strong></p>
+                        </div>
+                    `).join('') : '<p class="text-xs text-[#5A626E]">No tienes solicitudes pendientes de revisión en este momento.</p>'}
+                </div>
+            `;
+        }
+
+        /* CONSOLA EXCLUSIVA DEPARTAMENTO DE IT */
+        async function runITDiagnostics() {
+            const out = document.getElementById('it-diag-output');
+            const errLog = document.getElementById('it-error-log');
+            const errCnt = document.getElementById('it-error-count');
+            if (errCnt) errCnt.textContent = String(itCapturedErrors.length);
+            if (errLog) errLog.textContent = itCapturedErrors.length ? itCapturedErrors.join('\n') : 'Sin errores de JavaScript registrados en esta sesión.';
+            if (!out) return;
+            const t0 = performance.now();
+            let apiStatus = 'Probando...';
+            try {
+                const res = await fetch(getActiveSheetsUrl());
+                const ms = Math.round(performance.now() - t0);
+                apiStatus = res.ok ? `OK (${ms} ms)` : `HTTP ${res.status}`;
+            } catch (e) { apiStatus = 'Sin conexión / Error'; }
+            const brokenImgs = Array.from(document.images).filter(i => i.complete && i.naturalWidth === 0).length;
+            out.innerHTML = `
+                <div class="rounded-xl bg-white/10 p-3"><span class="block text-blue-200 text-[10px]">API GOOGLE SHEETS</span><strong class="text-emerald-300 font-mono">${escapeHTML(apiStatus)}</strong></div>
+                <div class="rounded-xl bg-white/10 p-3"><span class="block text-blue-200 text-[10px]">IMÁGENES ROTAS</span><strong class="${brokenImgs ? 'text-red-400' : 'text-emerald-300'} font-mono">${brokenImgs}</strong></div>
+                <div class="rounded-xl bg-white/10 p-3"><span class="block text-blue-200 text-[10px]">LOCALSTORAGE</span><strong class="text-amber-300 font-mono">${Object.keys(localStorage).length} claves activas</strong></div>
+            `;
+        }
+
+        /* DESCARGAR POLÍTICAS Y TÉRMINOS EN PDF INMUTABLE */
+        function downloadPoliciesPdf() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast('Cargando motor PDF, intenta en un segundo...');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+            doc.setFillColor(18, 38, 64);
+            doc.rect(0, 0, 210, 28, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('times', 'bold');
+            doc.setFontSize(16);
+            doc.text('LUTHIER ARCIA — REPÚBLICA DE PANAMÁ', 15, 13);
+            doc.setFontSize(10);
+            doc.text('Términos y Condiciones, Política de Empresa y Política de Privacidad (Ley 81 de 2019)', 15, 21);
+
+            doc.setTextColor(24, 29, 35);
+            doc.setFont('times', 'normal');
+            doc.setFontSize(10);
+            const fullText = (document.querySelector('#view-legal .font-legal')?.innerText || '').trim();
+            const lines = doc.splitTextToSize(fullText, 180);
+            let y = 38;
+            lines.forEach(line => {
+                if (y > 280) { doc.addPage(); y = 20; }
+                doc.text(line, 15, y);
+                y += 5.2;
+            });
+            doc.save('Politicas-y-Terminos-Luthier-Arcia-Panama.pdf');
+            showToast('PDF de Términos y Políticas descargado');
+        }
+
+        /* MODAL DETALLE SUBASTA ESTILO GEEKYDROP */
+        window.__openAuctionDetail = function(id) {
+            const a = storeAuctions.find(x => x.id === id);
+            const modal = document.getElementById('auction-detail-modal');
+            const body = document.getElementById('auction-detail-body');
+            if (!a || !modal || !body) return;
+            const photos = (Array.isArray(a.photos) && a.photos.length) ? a.photos : ['img/strat_nueva.jpg'];
+            const related = storeAuctions.filter(x => x.id !== a.id && x.estado === 'Activa').slice(0, 3);
+            body.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <div class="md:col-span-6 space-y-2.5">
+                        <img id="auc-detail-main-img" src="${escapeHTML(photos[0])}" alt="${escapeHTML(a.titulo)}" class="w-full aspect-[4/3] object-cover rounded-2xl border border-luthierBorder bg-[#122640]">
+                        <div class="grid grid-cols-4 gap-2">
+                            ${photos.map(src => `<button type="button" onclick="document.getElementById('auc-detail-main-img').src='${escapeHTML(src)}'" class="rounded-lg overflow-hidden border-2 border-luthierBorder hover:border-luthierSlate cursor-pointer"><img src="${escapeHTML(src)}" class="w-full h-14 object-cover"></button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="md:col-span-6 space-y-3">
+                        <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-circle-check"></i> Vendedor Validado por Luthier Arcia</span>
+                        <h3 class="font-display text-xl font-extrabold text-luthierBlack leading-tight">${escapeHTML(a.titulo)}</h3>
+                        <p class="text-xs text-[#4A525D]">Condición: <strong>${escapeHTML(a.condicion)}</strong> • Tipo: <strong>${escapeHTML(a.tipo)}</strong> • Ubicación: <strong>${escapeHTML(a.provincia || 'Panamá')}</strong></p>
+                        <div class="rounded-2xl bg-luthierBlueBg border border-luthierBlueBorder p-4 space-y-2">
+                            <div class="flex items-center justify-between"><span class="text-xs font-bold text-luthierSlate">Puja actual</span><span class="text-xs font-semibold text-[#4A525D]">${a.cantidadPujas} pujas</span></div>
+                            <p class="font-display text-3xl font-extrabold text-[#122640]">$${a.pujaActual}</p>
+                            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold pt-1">
+                                <span class="text-[#4A525D]">Acepta únicamente:</span>
+                                <span class="bg-[#122640] text-white px-2 py-0.5 rounded">VISA</span>
+                                <span class="bg-[#C43B44] text-white px-2 py-0.5 rounded">Mastercard</span>
+                            </div>
+                        </div>
+                        <button type="button" data-auc-action="open-bid" data-id="${escapeHTML(a.id)}" onclick="document.getElementById('auction-detail-modal').classList.add('hidden');document.getElementById('auction-detail-modal').classList.remove('flex');" class="w-full bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-extrabold text-xs py-3 rounded-xl shadow-md cursor-pointer">
+                            <i class="fa-solid fa-gavel mr-1.5"></i>Ofertar ahora
+                        </button>
+                        <p class="text-xs text-[#3C434C] leading-relaxed">${escapeHTML(a.descripcion)}</p>
+                        <div class="space-y-1.5 pt-2 border-t border-luthierBorder text-xs">
+                            <details class="rounded-xl bg-luthierSoftBg border border-luthierBorder px-3 py-2"><summary class="font-bold text-luthierBlack cursor-pointer">¿Cómo funciona el pago en subastas?</summary><p class="mt-1.5 text-[#4A525D]">Por seguridad antifraude, en Subasta en Vivo solo se acepta Tarjeta de Crédito o Débito (Visa / Mastercard), aplicándose el cargo bancario de procesamiento (2.5 % – 3.5 %). En compras directas de tienda y taller sí aceptamos Tarjeta, Yappy y Efectivo.</p></details>
+                            <details class="rounded-xl bg-luthierSoftBg border border-luthierBorder px-3 py-2"><summary class="font-bold text-luthierBlack cursor-pointer">¿Cómo funciona el delivery?</summary><p class="mt-1.5 text-[#4A525D]">Delivery gratis en Ciudad de Panamá desde $15 o envío coordinado a Panamá Oeste y provincias del interior.</p></details>
+                            <details class="rounded-xl bg-luthierSoftBg border border-luthierBorder px-3 py-2"><summary class="font-bold text-luthierBlack cursor-pointer">¿Qué hago si el instrumento no coincide?</summary><p class="mt-1.5 text-[#4A525D]">El vendedor cuenta con verificación KYC, biometría y contrato firmado (penalidad del 25 % y denuncia ante el Ministerio Público); tu compra está protegida por Luthier Arcia.</p></details>
+                        </div>
+                    </div>
+                </div>
+                ${related.length ? `
+                    <div class="pt-4 border-t border-luthierBorder">
+                        <p class="font-display text-xs font-extrabold uppercase tracking-wider text-luthierSlate mb-2.5">Te podría gustar</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            ${related.map(r => `<button type="button" onclick="window.__openAuctionDetail('${escapeHTML(r.id)}')" class="text-left p-2.5 rounded-xl bg-luthierSoftBg border border-luthierBorder hover:border-luthierSlate cursor-pointer"><p class="text-xs font-bold text-luthierBlack truncate">${escapeHTML(r.titulo)}</p><p class="text-xs font-extrabold text-luthierSlate mt-0.5">$${r.pujaActual}</p></button>`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        /* INICIALIZACIÓN DE TODOS LOS NUEVOS MÓDULOS */
+        function initEnterpriseUpgrades() {
+            // Auto-reparar fotos viejas en localStorage para Taller
+            WORKSHOP_SERVICES.forEach(s => {
+                if (s.id === 'pulido-profundo-75' && String(s.photo || '').includes('1550985616')) s.photo = 'img/pulido_espejo.jpg';
+                if (s.id === 'reparacion-madera' && String(s.photo || '').includes('1745265538561')) s.photo = 'img/reparacion_madera.jpg';
+            });
+            try { localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(WORKSHOP_SERVICES)); } catch (e) {}
+            renderServicesGrid();
+
+            loadCouponsLocal();
+            loadSlaLogsLocal();
+            loadUserActivityLocal();
+
+            // Registrar Service Worker PWA (iOS y Android)
+            if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPwaPrompt = e;
+                const nativeBtn = document.getElementById('pwa-native-install-btn');
+                if (nativeBtn) nativeBtn.classList.remove('hidden');
+            });
+
+            const openPwaModal = () => {
+                closeCornerDotsMenu();
+                const m = document.getElementById('pwa-install-modal');
+                if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            };
+            ['dots-install-app-btn', 'footer-install-app-btn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('click', openPwaModal);
+            });
+            const closePwaBtn = document.getElementById('close-pwa-modal-btn');
+            if (closePwaBtn) closePwaBtn.addEventListener('click', () => {
+                const m = document.getElementById('pwa-install-modal');
+                if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            });
+            const nativeInstBtn = document.getElementById('pwa-native-install-btn');
+            if (nativeInstBtn) nativeInstBtn.addEventListener('click', async () => {
+                if (!deferredPwaPrompt) return;
+                deferredPwaPrompt.prompt();
+                await deferredPwaPrompt.userChoice;
+                deferredPwaPrompt = null;
+            });
+
+            // Botón Descargar Políticas PDF
+            const dlPolBtn = document.getElementById('download-policies-pdf-btn');
+            if (dlPolBtn) dlPolBtn.addEventListener('click', downloadPoliciesPdf);
+
+            // Cerrar modal detalle de subasta
+            const closeDetBtn = document.getElementById('close-auc-detail-modal-btn');
+            if (closeDetBtn) closeDetBtn.addEventListener('click', () => {
+                const m = document.getElementById('auction-detail-modal');
+                if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            });
+
+            // Eventos de Código OTP de 6 dígitos (15 min) en Subastas
+            const sendOtpBtn = document.getElementById('auc-send-otp-btn');
+            const verifyOtpBtn = document.getElementById('auc-verify-otp-btn');
+            const emailInput = document.getElementById('auc-email');
+            if (emailInput) {
+                emailInput.addEventListener('input', () => {
+                    if (emailInput.value.trim().toLowerCase() !== verifiedOtpEmail) {
+                        verifiedOtpEmail = '';
+                    }
+                });
+            }
+            if (sendOtpBtn) {
+                sendOtpBtn.addEventListener('click', async () => {
+                    const email = (document.getElementById('auc-email')?.value || '').trim().toLowerCase();
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                        showToast('Ingresa un correo electrónico válido antes de generar el código.');
+                        return;
+                    }
+                    const sheetsUrl = getActiveSheetsUrl();
+                    sendOtpBtn.disabled = true;
+                    try {
+                        const res = await fetch(sheetsUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({ action: 'sendEmailOtp', email, name: document.getElementById('auc-seller-fullname')?.value || '' })
+                        });
+                        const data = await res.json();
+                        if (data && data.ok) {
+                            const box = document.getElementById('auc-otp-verify-box');
+                            if (box) box.classList.remove('hidden');
+                            startOtpCountdown(data.expiresAt || (Date.now() + 15 * 60 * 1000));
+                            showToast(`Código de 6 dígitos enviado a ${email} (válido por 15 min; revisa también Spam).`);
+                        } else {
+                            showToast(data?.error || 'No se pudo enviar el código. Verifica tu correo.');
+                        }
+                    } catch (err) {
+                        showToast('Error de conexión al generar el código. Intenta de nuevo.');
+                    } finally {
+                        sendOtpBtn.disabled = false;
+                    }
+                });
+            }
+            if (verifyOtpBtn) {
+                verifyOtpBtn.addEventListener('click', async () => {
+                    const email = (document.getElementById('auc-email')?.value || '').trim().toLowerCase();
+                    const code = (document.getElementById('auc-otp-input')?.value || '').trim();
+                    if (code.length !== 6) {
+                        showToast('Ingresa los 6 dígitos del código enviado a tu correo.');
+                        return;
+                    }
+                    verifyOtpBtn.disabled = true;
+                    try {
+                        const res = await fetch(getActiveSheetsUrl(), {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({ action: 'verifyEmailOtp', email, code })
+                        });
+                        const data = await res.json();
+                        const msgEl = document.getElementById('auc-otp-status-msg');
+                        if (data && data.ok) {
+                            verifiedOtpEmail = email;
+                            if (otpCountdownTimer) clearInterval(otpCountdownTimer);
+                            document.getElementById('auc-otp-verify-box')?.classList.add('hidden');
+                            if (msgEl) {
+                                msgEl.textContent = `✓ Correo ${email} verificado correctamente.`;
+                                msgEl.className = 'text-[11px] font-bold text-emerald-700 mt-1';
+                            }
+                            showToast('✓ Correo verificado con éxito.');
+                        } else {
+                            showToast(data?.error || 'Código incorrecto o expirado. Genera uno nuevo.');
+                        }
+                    } catch (err) {
+                        showToast('Error al verificar el código.');
+                    } finally {
+                        verifyOtpBtn.disabled = false;
+                    }
+                });
+            }
+
+            // Aplicar Cupón Promocional en el Carrito
+            const applyCouponBtn = document.getElementById('apply-cart-coupon-btn');
+            if (applyCouponBtn) {
+                applyCouponBtn.addEventListener('click', () => {
+                    const raw = (document.getElementById('cart-coupon-input')?.value || '').trim().toUpperCase();
+                    const fb = document.getElementById('cart-coupon-feedback');
+                    if (!raw) return;
+                    const found = storeCoupons.find(c => c.code.toUpperCase() === raw);
+                    if (!found) {
+                        if (fb) { fb.textContent = '✕ Código inválido o no existe.'; fb.className = 'text-[11px] font-bold text-luthierPromo'; fb.classList.remove('hidden'); }
+                        return;
+                    }
+                    if (found.status !== 'Activo') {
+                        if (fb) { fb.textContent = '✕ Este código único e intransferible ya fue utilizado.'; fb.className = 'text-[11px] font-bold text-luthierPromo'; fb.classList.remove('hidden'); }
+                        return;
+                    }
+                    activeCartCoupon = found;
+                    if (fb) { fb.textContent = `✓ Cupón ${found.code} aplicado (-${found.pct}% • Intransferible).`; fb.className = 'text-[11px] font-bold text-emerald-700'; fb.classList.remove('hidden'); }
+                    updateCartUI();
+                });
+            }
+
+            // Generador de Cupones Únicos en Admin
+            const autoGenBtn = document.getElementById('coupon-autogen-btn');
+            if (autoGenBtn) {
+                autoGenBtn.addEventListener('click', () => {
+                    const rand = Math.random().toString(36).substring(2, 6).toUpperCase() + Math.floor(10 + Math.random() * 89);
+                    const inp = document.getElementById('coupon-code-input');
+                    if (inp) inp.value = `LA-${rand}`;
+                });
+            }
+            const couponForm = document.getElementById('admin-coupon-form');
+            if (couponForm) {
+                couponForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const code = document.getElementById('coupon-code-input').value.trim().toUpperCase();
+                    const pct = Math.min(80, Math.max(1, Number(document.getElementById('coupon-pct-input').value) || 10));
+                    const scope = document.getElementById('coupon-scope-select').value;
+                    const owner = document.getElementById('coupon-owner-input').value.trim();
+                    if (!code || !owner) return;
+                    if (storeCoupons.some(c => c.code.toUpperCase() === code)) {
+                        showToast('Ese código ya existe. Los códigos deben ser únicos e irrepetibles.');
+                        return;
+                    }
+                    storeCoupons.unshift({ code, pct, scope, owner, status: 'Activo', createdAt: new Date().toLocaleDateString('es-PA') });
+                    saveCouponsLocal();
+                    couponForm.reset();
+                    showToast(`✓ Cupón único ${code} (-${pct}%) creado para ${owner}.`);
+                });
+            }
+
+            // Consola IT
+            document.getElementById('it-run-diag-btn')?.addEventListener('click', runITDiagnostics);
+            document.getElementById('it-load-code-btn')?.addEventListener('click', () => {
+                const ta = document.getElementById('it-source-viewer');
+                if (ta) ta.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            });
+            document.getElementById('it-download-source-btn')?.addEventListener('click', () => {
+                const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'luthier-arcia-respaldo-completo.html'; a.click();
+                URL.revokeObjectURL(url);
+                showToast('Respaldo completo index.html descargado');
+            });
+            document.getElementById('it-reset-cache-btn')?.addEventListener('click', () => {
+                Object.values(STORAGE_KEYS).forEach(k => { if (k !== STORAGE_KEYS.ADMIN_HASH) localStorage.removeItem(k); });
+                showToast('Caché local reiniciado. Recargando...');
+                setTimeout(() => location.reload(), 900);
+            });
+
+            // Filtros GeekyDrop en Subastas
+            document.querySelectorAll('.auc-price-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    auctionFilters.price = btn.getAttribute('data-auc-price') || 'all';
+                    document.querySelectorAll('.auc-price-btn').forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-luthierSlate', active);
+                        b.classList.toggle('text-white', active);
+                        b.classList.toggle('font-bold', active);
+                        b.classList.toggle('bg-white', !active);
+                        b.classList.toggle('text-[#4A525D]', !active);
+                    });
+                    renderAuctionsGrid();
+                });
+            });
+            document.getElementById('auc-filter-cond')?.addEventListener('change', (e) => { auctionFilters.cond = e.target.value; renderAuctionsGrid(); });
+            document.getElementById('auc-filter-prov')?.addEventListener('change', (e) => { auctionFilters.prov = e.target.value; renderAuctionsGrid(); });
+            document.getElementById('auc-sort-select')?.addEventListener('change', (e) => { auctionFilters.sort = e.target.value; renderAuctionsGrid(); });
+
+            initBuyerProfileAndRulesSuite();
+        }
+
+        /* =====================================================================
+           FLUJO ESTILO GEEKYDROP: REGLAS -> PERFIL DE COMPRA (DIRECCIÓN + TARJETA/YAPPY) -> PUJA
+        ====================================================================== */
+        let pendingBidAuctionId = '';
+        let pendingPostLoginAction = '';
+        let buyerProfile = { loggedIn: false, rulesAccepted: false, address: '', paymentSummary: '', customerName: '', customerEmail: '', phone: '' };
+        let favoriteAuctionIds = [];
+
+        function isCustomerLoggedIn() {
+            return Boolean(buyerProfile.loggedIn && buyerProfile.customerEmail);
+        }
+
+        function openCustomerAuthModal(mode = 'login') {
+            closeCornerDotsMenu();
+            document.getElementById('customer-account-menu')?.classList.add('hidden');
+            const m = document.getElementById('customer-auth-modal');
+            const loginForm = document.getElementById('customer-login-form');
+            const regForm = document.getElementById('customer-register-form');
+            const recForm = document.getElementById('customer-recovery-form');
+            const tabL = document.getElementById('cust-tab-login');
+            const tabR = document.getElementById('cust-tab-register');
+            const tabRec = document.getElementById('cust-tab-recover');
+            const activeCls = 'py-1.5 rounded-lg font-display font-extrabold bg-luthierSlate text-white cursor-pointer';
+            const idleCls = 'py-1.5 rounded-lg font-display font-bold text-[#4A525D] cursor-pointer';
+            if (loginForm) loginForm.classList.toggle('hidden', mode !== 'login');
+            if (regForm) regForm.classList.toggle('hidden', mode !== 'register');
+            if (recForm) recForm.classList.toggle('hidden', mode !== 'recover');
+            if (tabL) tabL.className = mode === 'login' ? activeCls : idleCls;
+            if (tabR) tabR.className = mode === 'register' ? activeCls : idleCls;
+            if (tabRec) tabRec.className = mode === 'recover' ? activeCls : idleCls;
+            const heading = document.getElementById('cust-auth-heading');
+            if (heading) heading.textContent = mode === 'register' ? 'Crea tu cuenta' : (mode === 'recover' ? 'Recuperar cuenta / clave' : 'Inicia sesión');
+            document.getElementById('cust-login-error')?.classList.add('hidden');
+            if (mode === 'recover' && buyerProfile.customerEmail) {
+                const recInp = document.getElementById('cust-rec-email');
+                if (recInp) recInp.value = buyerProfile.customerEmail;
+            }
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function logoutCustomerAccount() {
+            buyerProfile.loggedIn = false;
+            buyerProfile.customerName = '';
+            buyerProfile.customerEmail = '';
+            buyerProfile.customerPicture = '';
+            saveBuyerProfileLocal();
+            document.getElementById('customer-account-menu')?.classList.add('hidden');
+            showToast('Sesión cerrada correctamente.');
+        }
+
+        let buyerLeafletMap = null;
+        let buyerLeafletMarker = null;
+
+        function initOrRefreshBuyerMap(lat = 9.0000, lng = -79.5200) {
+            const mapEl = document.getElementById('buyer-interactive-map');
+            if (!mapEl || !window.L) return;
+            if (!buyerLeafletMap) {
+                buyerLeafletMap = window.L.map(mapEl).setView([lat, lng], 13);
+                window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(buyerLeafletMap);
+
+                const setPin = async (lt, ln) => {
+                    if (!buyerLeafletMarker) {
+                        buyerLeafletMarker = window.L.marker([lt, ln], { draggable: true }).addTo(buyerLeafletMap);
+                        buyerLeafletMarker.on('dragend', () => {
+                            const p = buyerLeafletMarker.getLatLng();
+                            setPin(p.lat, p.lng);
+                        });
+                    } else {
+                        buyerLeafletMarker.setLatLng([lt, ln]);
+                    }
+                    buyerProfile.lat = Number(lt.toFixed(5));
+                    buyerProfile.lng = Number(ln.toFixed(5));
+                    const lbl = document.getElementById('buyer-pin-coords-label');
+                    if (lbl) {
+                        lbl.textContent = `✓ Pin fijado y guardado en el mapa: ${buyerProfile.lat}, ${buyerProfile.lng}`;
+                        lbl.classList.remove('hidden');
+                    }
+                    const inp = document.getElementById('buyer-address-input');
+                    try {
+                        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lt}&lon=${ln}&accept-language=es`);
+                        const data = await res.json();
+                        if (data && data.display_name && inp) {
+                            inp.value = data.display_name.split(',').slice(0, 4).join(', ');
+                        }
+                    } catch (e) {
+                        if (inp && !inp.value.trim()) inp.value = `Panamá (${buyerProfile.lat}, ${buyerProfile.lng})`;
+                    }
+                };
+
+                buyerLeafletMap.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng));
+                window.__setBuyerMapPin = setPin;
+            }
+            setTimeout(() => {
+                buyerLeafletMap.invalidateSize();
+                buyerLeafletMap.setView([lat, lng], 14);
+            }, 180);
+        }
+
+        function updateGoogleMapPreview(queryStr) {
+            if (buyerProfile.lat && buyerProfile.lng) initOrRefreshBuyerMap(buyerProfile.lat, buyerProfile.lng);
+            else initOrRefreshBuyerMap(9.0000, -79.5200);
+        }
+
+        function updateHeaderCustomerAvatar() {
+            const img = document.getElementById('header-customer-avatar-img');
+            const defIcon = document.getElementById('header-customer-default-icon');
+            const btn = document.getElementById('header-customer-auth-btn');
+            if (!btn) return;
+            if (buyerProfile.loggedIn && buyerProfile.customerPicture && img && defIcon) {
+                img.src = buyerProfile.customerPicture;
+                img.classList.remove('hidden');
+                defIcon.classList.add('hidden');
+                btn.title = `${buyerProfile.customerName || buyerProfile.customerEmail} (Conectado)`;
+            } else if (buyerProfile.loggedIn && buyerProfile.customerName && img && defIcon) {
+                const initial = encodeURIComponent(buyerProfile.customerName.trim().charAt(0).toUpperCase());
+                img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316355B'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23FFFFFF'%3E${initial}%3C/text%3E%3C/svg%3E`;
+                img.classList.remove('hidden');
+                defIcon.classList.add('hidden');
+                btn.title = `${buyerProfile.customerName} (Conectado)`;
+            } else {
+                if (img) img.classList.add('hidden');
+                if (defIcon) defIcon.classList.remove('hidden');
+                btn.title = 'Iniciar sesión / Crear cuenta';
+            }
+        }
+
+        function loadBuyerProfileLocal() {
+            try {
+                const raw = localStorage.getItem('luthier_arcia_buyer_profile_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.customerEmail === 'test@luthier.pa') {
+                        localStorage.removeItem('luthier_arcia_buyer_profile_v1');
+                    } else {
+                        buyerProfile = Object.assign(buyerProfile, parsed);
+                    }
+                }
+                const favs = localStorage.getItem('luthier_arcia_favs_v1');
+                if (favs) favoriteAuctionIds = JSON.parse(favs);
+            } catch (e) {}
+            updateHeaderCustomerAvatar();
+        }
+
+        function saveBuyerProfileLocal() {
+            try { localStorage.setItem('luthier_arcia_buyer_profile_v1', JSON.stringify(buyerProfile)); } catch (e) {}
+            updateHeaderCustomerAvatar();
+        }
+
+        function toggleAuctionFavorite(aucId) {
+            const idx = favoriteAuctionIds.indexOf(aucId);
+            if (idx >= 0) {
+                favoriteAuctionIds.splice(idx, 1);
+                showToast('Quitado de tus favoritos');
+            } else {
+                favoriteAuctionIds.push(aucId);
+                showToast('❤️ Guardado en favoritos — te avisaremos si se republica o falta 1 hora');
+            }
+            try { localStorage.setItem('luthier_arcia_favs_v1', JSON.stringify(favoriteAuctionIds)); } catch (e) {}
+            renderAuctionsGrid();
+        }
+
+        function startProtectedBidFlow(aucId) {
+            pendingBidAuctionId = aucId;
+            if (!isCustomerLoggedIn()) {
+                pendingPostLoginAction = 'bid';
+                openCustomerAuthModal('login');
+                showToast('Inicia sesión o crea tu cuenta para poder ofertar en Subasta en Vivo.');
+                return;
+            }
+            if (!buyerProfile.rulesAccepted) {
+                const m = document.getElementById('auction-rules-modal');
+                if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+                return;
+            }
+            if (!buyerProfile.address || !buyerProfile.paymentSummary) {
+                const m = document.getElementById('buyer-profile-modal');
+                if (m) {
+                    m.classList.remove('hidden');
+                    m.classList.add('flex');
+                    initOrRefreshBuyerMap(buyerProfile.lat || 9.0000, buyerProfile.lng || -79.5200);
+                }
+                return;
+            }
+            openBidModal(aucId, 'bid');
+        }
+
+        function initBuyerProfileAndRulesSuite() {
+            loadBuyerProfileLocal();
+
+            // 1. Modal Reglas de Subastas
+            const rulesModal = document.getElementById('auction-rules-modal');
+            document.getElementById('close-auc-rules-btn')?.addEventListener('click', () => { rulesModal?.classList.add('hidden'); rulesModal?.classList.remove('flex'); });
+            document.getElementById('accept-auc-rules-btn')?.addEventListener('click', () => {
+                buyerProfile.rulesAccepted = true;
+                saveBuyerProfileLocal();
+                rulesModal?.classList.add('hidden');
+                rulesModal?.classList.remove('flex');
+                if (pendingBidAuctionId) startProtectedBidFlow(pendingBidAuctionId);
+            });
+
+            // 2. Modal Perfil de Compra (Dirección GPS + Tarjeta Visa/Mastercard o Yappy)
+            const profModal = document.getElementById('buyer-profile-modal');
+            document.getElementById('close-buyer-profile-btn')?.addEventListener('click', () => { profModal?.classList.add('hidden'); profModal?.classList.remove('flex'); });
+
+            document.querySelectorAll('input[name="buyer-pay-method"]').forEach(r => {
+                r.addEventListener('change', () => {
+                    const isCard = r.value === 'card';
+                    document.getElementById('buyer-card-fields')?.classList.toggle('hidden', !isCard);
+                    document.getElementById('buyer-yappy-fields')?.classList.toggle('hidden', isCard);
+                });
+            });
+
+            // Vista previa interactiva de tarjeta
+            document.getElementById('buyer-card-holder')?.addEventListener('input', (e) => {
+                const el = document.getElementById('buyer-card-name-preview');
+                if (el) el.textContent = (e.target.value.trim() || 'TITULAR DE LA TARJETA').toUpperCase();
+            });
+            document.getElementById('buyer-card-number')?.addEventListener('input', (e) => {
+                const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+                e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+                const el = document.getElementById('buyer-card-num-preview');
+                const br = document.getElementById('buyer-card-brand-preview');
+                if (el) el.textContent = digits.length >= 4 ? `•••• •••• •••• ${digits.slice(-4)}` : '•••• •••• •••• ••••';
+                if (br) br.textContent = digits.startsWith('4') ? 'VISA' : (digits.startsWith('5') ? 'MASTERCARD' : 'VISA / MASTERCARD');
+            });
+            document.getElementById('buyer-card-exp')?.addEventListener('input', (e) => {
+                const v = e.target.value.replace(/\D/g, '').slice(0, 4);
+                e.target.value = v.length > 2 ? `${v.slice(0, 2)}/${v.slice(2)}` : v;
+                const el = document.getElementById('buyer-card-exp-preview');
+                if (el) el.textContent = e.target.value || 'MM/AA';
+            });
+
+            // Botón GPS "Usar mi GPS actual" -> mueve el pin real en el mapa interactivo
+            document.getElementById('buyer-gps-btn')?.addEventListener('click', () => {
+                if (!navigator.geolocation) { showToast('Tu navegador no soporta GPS.'); return; }
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        initOrRefreshBuyerMap(pos.coords.latitude, pos.coords.longitude);
+                        if (window.__setBuyerMapPin) window.__setBuyerMapPin(pos.coords.latitude, pos.coords.longitude);
+                        showToast('✓ Ubicación GPS marcada y guardada en el mapa.');
+                    },
+                    () => showToast('No se pudo obtener GPS. Haz clic directamente en el mapa donde vives.')
+                );
+            });
+
+            // Guardar Perfil de Compra (SOLO TARJETA VISA / MASTERCARD — SIN CVV EN TEXTO PLANO)
+            document.getElementById('buyer-profile-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const addr = (document.getElementById('buyer-address-input')?.value || '').trim();
+                const holder = (document.getElementById('buyer-card-holder')?.value || '').trim();
+                const digits = (document.getElementById('buyer-card-number')?.value || '').replace(/\D/g, '');
+                const exp = (document.getElementById('buyer-card-exp')?.value || '').trim();
+                const cvv = (document.getElementById('buyer-card-cvv')?.value || '').replace(/\D/g, '');
+                if (!addr) { showToast('Ingresa y confirma tu ubicación de entrega en Google Maps.'); return; }
+                if (!holder || digits.length < 15 || !/^\d{2}\/\d{2}$/.test(exp) || cvv.length < 3) {
+                    showToast('Completa correctamente los datos de tu tarjeta Visa o Mastercard.');
+                    return;
+                }
+                const brand = digits.startsWith('4') ? 'Visa' : 'Mastercard';
+                buyerProfile.paymentSummary = `${brand} •••• ${digits.slice(-4)} (Exp ${exp})`;
+                document.getElementById('buyer-card-number').value = '';
+                document.getElementById('buyer-card-cvv').value = '';
+                buyerProfile.address = addr;
+                saveBuyerProfileLocal();
+                profModal?.classList.add('hidden');
+                profModal?.classList.remove('flex');
+                showToast(`✓ Tarjeta ${buyerProfile.paymentSummary} y ubicación guardadas.`);
+                if (pendingBidAuctionId) openBidModal(pendingBidAuctionId, 'bid');
+            });
+
+            // 3. Modal Cuenta de Cliente + Cuadro de Cerrar Sesión + Recuperar Cuenta / Cambiar Contraseña
+            const authModal = document.getElementById('customer-auth-modal');
+            const accMenu = document.getElementById('customer-account-menu');
+            let loginFailedAttempts = 0;
+            let loginBlockedUntil = 0;
+
+            document.getElementById('header-customer-auth-btn')?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                if (isCustomerLoggedIn()) {
+                    const mName = document.getElementById('cust-menu-name');
+                    const mEmail = document.getElementById('cust-menu-email');
+                    const mAv = document.getElementById('cust-menu-avatar');
+                    const hdrImg = document.getElementById('header-customer-avatar-img');
+                    if (mName) mName.textContent = buyerProfile.customerName || 'Cliente';
+                    if (mEmail) mEmail.textContent = buyerProfile.customerEmail || '';
+                    if (mAv && hdrImg) mAv.src = hdrImg.src;
+                    accMenu?.classList.toggle('hidden');
+                } else {
+                    openCustomerAuthModal('login');
+                }
+            });
+            document.addEventListener('click', (ev) => {
+                if (accMenu && !accMenu.classList.contains('hidden') && !ev.target.closest('#customer-account-menu') && !ev.target.closest('#header-customer-auth-btn')) {
+                    accMenu.classList.add('hidden');
+                }
+            });
+            document.getElementById('cust-menu-activity-btn')?.addEventListener('click', () => { accMenu?.classList.add('hidden'); navigateToView('actividad'); });
+            document.getElementById('cust-menu-profile-btn')?.addEventListener('click', () => {
+                accMenu?.classList.add('hidden');
+                const m = document.getElementById('buyer-profile-modal');
+                if (m) { m.classList.remove('hidden'); m.classList.add('flex'); initOrRefreshBuyerMap(buyerProfile.lat || 9.0000, buyerProfile.lng || -79.5200); }
+            });
+            document.getElementById('cust-menu-changepass-btn')?.addEventListener('click', () => openCustomerAuthModal('recover'));
+            document.getElementById('cust-menu-logout-btn')?.addEventListener('click', logoutCustomerAccount);
+
+            ['dots-customer-auth-btn', 'breadcrumb-customer-auth-btn'].forEach(id => {
+                document.getElementById(id)?.addEventListener('click', () => openCustomerAuthModal('login'));
+            });
+            document.getElementById('cust-tab-login')?.addEventListener('click', () => openCustomerAuthModal('login'));
+            document.getElementById('cust-tab-register')?.addEventListener('click', () => openCustomerAuthModal('register'));
+            document.getElementById('cust-tab-recover')?.addEventListener('click', () => openCustomerAuthModal('recover'));
+            document.getElementById('cust-forgot-pass-link')?.addEventListener('click', () => openCustomerAuthModal('recover'));
+            document.getElementById('close-customer-auth-btn')?.addEventListener('click', () => {
+                authModal?.classList.add('hidden');
+                authModal?.classList.remove('flex');
+            });
+
+            const resumeAfterCustomerAuth = () => {
+                const act = pendingPostLoginAction;
+                pendingPostLoginAction = '';
+                if (act === 'sell') openAuctionWarningModal();
+                else if (act === 'bid' && pendingBidAuctionId) startProtectedBidFlow(pendingBidAuctionId);
+            };
+
+            // Inicios rápidos (Google, Outlook/Hotmail, Yahoo, Apple) + Código al Correo
+            const quickPanel = document.getElementById('cust-quick-otp-panel');
+            const quickLabel = document.getElementById('cust-quick-otp-label');
+            const quickEmailInp = document.getElementById('cust-quick-otp-email');
+            const quickCodeRow = document.getElementById('cust-quick-code-row');
+
+            document.querySelectorAll('.quick-provider-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const prov = btn.getAttribute('data-quick-provider') || 'Correo';
+                    // Si es Google y el Client ID oficial está configurado, abrir «Acceder con Google — Elige una cuenta» directo con foto real
+                    if (prov.includes('Google') && CONFIG.GOOGLE_CLIENT_ID && window.google && window.google.accounts && window.google.accounts.oauth2) {
+                        try {
+                            const tokenClient = window.google.accounts.oauth2.initTokenClient({
+                                client_id: CONFIG.GOOGLE_CLIENT_ID,
+                                scope: 'openid email profile',
+                                prompt: 'select_account',
+                                callback: async (tokenResp) => {
+                                    if (!tokenResp || !tokenResp.access_token) {
+                                        showToast('No se completó el acceso con Google.');
+                                        return;
+                                    }
+                                    try {
+                                        const uRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                                            headers: { Authorization: 'Bearer ' + tokenResp.access_token }
+                                        });
+                                        const info = await uRes.json();
+                                        if (!info || !info.email) throw new Error('Sin correo');
+                                        buyerProfile.loggedIn = true;
+                                        buyerProfile.customerName = info.name || info.email.split('@')[0];
+                                        buyerProfile.customerEmail = info.email.toLowerCase();
+                                        buyerProfile.customerPicture = info.picture || '';
+                                        saveBuyerProfileLocal();
+                                        // Sincronizar cuenta en Google Sheets (si aún no existe)
+                                        fetch(getActiveSheetsUrl(), {
+                                            method: 'POST',
+                                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                            body: JSON.stringify({
+                                                action: 'registerCustomer',
+                                                name: buyerProfile.customerName,
+                                                email: buyerProfile.customerEmail,
+                                                phone: buyerProfile.phone || '',
+                                                province: buyerProfile.province || 'Panamá',
+                                                passHash: 'google_oauth_' + (info.sub || '')
+                                            })
+                                        }).catch(() => {});
+                                        authModal?.classList.add('hidden');
+                                        authModal?.classList.remove('flex');
+                                        showToast(`✓ Sesión iniciada con Google • ${buyerProfile.customerName}`);
+                                        resumeAfterCustomerAuth();
+                                    } catch (err) {
+                                        showToast('No se pudo leer tu perfil de Google.');
+                                    }
+                                }
+                            });
+                            tokenClient.requestAccessToken();
+                            return;
+                        } catch (err) {
+                            showToast('Error al abrir Google. Intenta por código de correo.');
+                        }
+                    }
+                    if (quickLabel) quickLabel.textContent = `Acceso rápido con ${prov}: ingresa tu correo para enviarte tu código directo (15 min):`;
+                    if (quickPanel) quickPanel.classList.remove('hidden');
+                    if (quickEmailInp) quickEmailInp.focus();
+                });
+            });
+            document.getElementById('cust-otp-mode-btn')?.addEventListener('click', () => {
+                if (quickLabel) quickLabel.textContent = 'Ingresa tu correo (Gmail, Hotmail, Outlook, Yahoo, iCloud) para recibir tu código:';
+                if (quickPanel) quickPanel.classList.toggle('hidden');
+                if (quickEmailInp && !quickPanel.classList.contains('hidden')) quickEmailInp.focus();
+            });
+            document.getElementById('cust-quick-send-otp-btn')?.addEventListener('click', async () => {
+                const em = (quickEmailInp?.value || '').trim().toLowerCase();
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { showToast('Ingresa un correo válido.'); return; }
+                try {
+                    const res = await fetch(getActiveSheetsUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'sendEmailOtp', email: em, name: em.split('@')[0] })
+                    });
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        if (quickCodeRow) quickCodeRow.classList.remove('hidden');
+                        showToast(`Código de 6 dígitos enviado a ${em} (revisa también Spam).`);
+                    } else showToast(data?.error || 'No se pudo enviar el código.');
+                } catch (err) { showToast('Error al enviar código.'); }
+            });
+            document.getElementById('cust-quick-verify-otp-btn')?.addEventListener('click', async () => {
+                const em = (quickEmailInp?.value || '').trim().toLowerCase();
+                const code = (document.getElementById('cust-quick-otp-code')?.value || '').trim();
+                if (code.length !== 6) { showToast('Ingresa los 6 dígitos del código.'); return; }
+                try {
+                    const res = await fetch(getActiveSheetsUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'verifyEmailOtp', email: em, code })
+                    });
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        buyerProfile.loggedIn = true;
+                        buyerProfile.customerEmail = em;
+                        buyerProfile.customerName = buyerProfile.customerName || em.split('@')[0];
+                        saveBuyerProfileLocal();
+                        authModal?.classList.add('hidden');
+                        authModal?.classList.remove('flex');
+                        showToast(`✓ Sesión iniciada con ${em}`);
+                        resumeAfterCustomerAuth();
+                    } else showToast(data?.error || 'Código incorrecto o expirado.');
+                } catch (err) { showToast('Error al verificar código.'); }
+            });
+
+            document.getElementById('customer-login-form')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if ((document.getElementById('cust-hp-trap')?.value || '').trim()) return;
+                if (Date.now() < loginBlockedUntil) {
+                    showToast('Demasiados intentos fallidos. Espera 60 segundos por seguridad.');
+                    return;
+                }
+                const em = document.getElementById('cust-login-email').value.trim().toLowerCase();
+                const pw = document.getElementById('cust-login-pass').value;
+                const hash = await sha256Hex(`${em}:${pw}`);
+                let match = null;
+
+                // 1. Verificar sincronizado directo con Google Sheets (Clientes)
+                try {
+                    const res = await fetch(getActiveSheetsUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'loginCustomer', email: em, passHash: hash })
+                    });
+                    const data = await res.json();
+                    if (data && data.ok && data.customer) match = data.customer;
+                } catch (err) {}
+
+                // 2. Respaldo local si no hay red
+                if (!match) {
+                    let accounts = [];
+                    try { accounts = JSON.parse(localStorage.getItem('luthier_arcia_accounts_v1') || '[]'); } catch (err) {}
+                    match = accounts.find(a => a.email === em && a.passHash === hash) || null;
+                }
+
+                if (!match) {
+                    loginFailedAttempts++;
+                    if (loginFailedAttempts >= 5) {
+                        loginBlockedUntil = Date.now() + 60000;
+                        loginFailedAttempts = 0;
+                    }
+                    document.getElementById('cust-login-error')?.classList.remove('hidden');
+                    return;
+                }
+                loginFailedAttempts = 0;
+                buyerProfile.loggedIn = true;
+                buyerProfile.customerName = match.name || em.split('@')[0];
+                buyerProfile.customerEmail = match.email || em;
+                buyerProfile.phone = match.phone || '';
+                saveBuyerProfileLocal();
+                authModal?.classList.add('hidden');
+                authModal?.classList.remove('flex');
+                showToast(`✓ Sesión iniciada • Bienvenido, ${buyerProfile.customerName.split(' ')[0]}`);
+                resumeAfterCustomerAuth();
+            });
+
+            document.getElementById('customer-register-form')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if ((document.getElementById('cust-hp-trap')?.value || '').trim()) return;
+                const fn = document.getElementById('cust-fname').value.trim();
+                const ln = document.getElementById('cust-lname').value.trim();
+                const em = document.getElementById('cust-email').value.trim().toLowerCase();
+                const ph = document.getElementById('cust-phone').value.trim();
+                const pr = document.getElementById('cust-prov').value;
+                const pw = document.getElementById('cust-pass').value;
+                const passHash = await sha256Hex(`${em}:${pw}`);
+
+                // Bloquear correo duplicado (solo 1 sola vez por correo)
+                let accounts = [];
+                try { accounts = JSON.parse(localStorage.getItem('luthier_arcia_accounts_v1') || '[]'); } catch (err) {}
+                if (accounts.some(a => a.email === em)) {
+                    showToast('Este correo ya está registrado (solo se permite 1 cuenta). Usa «Recuperar» para ingresar.');
+                    openCustomerAuthModal('recover');
+                    return;
+                }
+
+                try {
+                    const res = await fetch(getActiveSheetsUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'registerCustomer', customer: { name: `${fn} ${ln}`.trim(), email: em, phone: ph, province: pr, passHash, address: buyerProfile.address, paymentSummary: buyerProfile.paymentSummary } })
+                    });
+                    const data = await res.json();
+                    if (data && data.duplicate) {
+                        showToast('Ese correo ya existe en Luthier Arcia. Usa la pestaña «Recuperar» para acceder o cambiar tu clave.');
+                        openCustomerAuthModal('recover');
+                        return;
+                    }
+                } catch (err) {}
+
+                accounts.push({ name: `${fn} ${ln}`.trim(), email: em, phone: ph, province: pr, passHash });
+                try { localStorage.setItem('luthier_arcia_accounts_v1', JSON.stringify(accounts)); } catch (err) {}
+
+                buyerProfile.loggedIn = true;
+                buyerProfile.customerName = `${fn} ${ln}`.trim();
+                buyerProfile.customerEmail = em;
+                buyerProfile.phone = ph;
+                saveBuyerProfileLocal();
+                authModal?.classList.add('hidden');
+                authModal?.classList.remove('flex');
+                showToast(`✓ Cuenta creada y sincronizada • Bienvenido, ${fn}.`);
+                resumeAfterCustomerAuth();
+            });
+
+            // Recuperar cuenta / Cambiar contraseña (ilimitado con código OTP de 15 min)
+            document.getElementById('cust-rec-send-otp-btn')?.addEventListener('click', async () => {
+                if ((document.getElementById('cust-hp-trap')?.value || '').trim()) return;
+                const em = (document.getElementById('cust-rec-email')?.value || '').trim().toLowerCase();
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { showToast('Ingresa un correo electrónico válido.'); return; }
+                try {
+                    const res = await fetch(getActiveSheetsUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'sendEmailOtp', email: em, name: 'Recuperación de Cuenta' })
+                    });
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        document.getElementById('cust-rec-step2')?.classList.remove('hidden');
+                        showToast(`Código de recuperación enviado a ${em} (válido por 15 min; revisa también Spam).`);
+                    } else showToast(data?.error || 'No se pudo enviar el código.');
+                } catch (err) { showToast('Error al enviar el código de recuperación.'); }
+            });
+
+            document.getElementById('customer-recovery-form')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if ((document.getElementById('cust-hp-trap')?.value || '').trim()) return;
+                const em = (document.getElementById('cust-rec-email')?.value || '').trim().toLowerCase();
+                const code = (document.getElementById('cust-rec-code')?.value || '').trim();
+                const p1 = document.getElementById('cust-rec-newpass')?.value || '';
+                const p2 = document.getElementById('cust-rec-newpass2')?.value || '';
+                if (code.length !== 6) { showToast('Ingresa los 6 dígitos del código enviado a tu correo.'); return; }
+                if (p1.length < 6 || p1 !== p2) { showToast('Las contraseñas deben coincidir y tener mínimo 6 caracteres.'); return; }
+                const newHash = await sha256Hex(`${em}:${p1}`);
+                try {
+                    const res = await fetch(getActiveSheetsUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'resetCustomerPassword', email: em, code, newPassHash: newHash })
+                    });
+                    const data = await res.json();
+                    if (!data || !data.ok) {
+                        showToast(data?.error || 'Código incorrecto o expirado. Genera uno nuevo.');
+                        return;
+                    }
+                    // Actualizar también respaldo local
+                    let accounts = [];
+                    try { accounts = JSON.parse(localStorage.getItem('luthier_arcia_accounts_v1') || '[]'); } catch (err) {}
+                    const existing = accounts.find(a => a.email === em);
+                    if (existing) existing.passHash = newHash;
+                    else accounts.push({ name: em.split('@')[0], email: em, passHash: newHash });
+                    try { localStorage.setItem('luthier_arcia_accounts_v1', JSON.stringify(accounts)); } catch (err) {}
+
+                    buyerProfile.loggedIn = true;
+                    buyerProfile.customerEmail = em;
+                    buyerProfile.customerName = (data.customer && data.customer.name) || buyerProfile.customerName || em.split('@')[0];
+                    saveBuyerProfileLocal();
+                    authModal?.classList.add('hidden');
+                    authModal?.classList.remove('flex');
+                    showToast('✓ Contraseña actualizada con éxito y sesión iniciada.');
+                    resumeAfterCustomerAuth();
+                } catch (err) {
+                    showToast('Error al actualizar la contraseña. Intenta de nuevo.');
+                }
+            });
+        }
+
         /* TRANSICIONES SUAVES AL BAJAR EN LA PÁGINA PRINCIPAL */
         function initScrollReveal() {
+            initEnterpriseUpgrades();
             const nodes = document.querySelectorAll('.reveal-on-scroll');
             if (!('IntersectionObserver' in window)) {
                 nodes.forEach(n => n.classList.add('is-visible'));
