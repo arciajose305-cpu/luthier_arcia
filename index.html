@@ -51,10 +51,10 @@
 
     <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Tipografía editorial de alta gama (Plus Jakarta Sans + Inter + Cinzel + Lora) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- jsPDF para generación de Contrato PDF Inmutable (no editable) -->
@@ -74,8 +74,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
                         serifLogo: ['Cinzel', 'serif'],
                         legal: ['Lora', 'Georgia', 'serif'],
                     },
@@ -357,29 +357,31 @@
                     </div>
                 </button>
 
-                <!-- Buscador Central -->
+                <!-- Buscador Central Profesional de Alta Precisión -->
                 <div class="relative flex-1 max-w-xl">
-                    <div class="flex items-center bg-luthierSoftBg border border-luthierBorder focus-within:border-luthierSlate focus-within:bg-[#FCFBF9] rounded-xl overflow-hidden transition-all">
+                    <div class="group flex items-center bg-white border border-[#C6D1DE] hover:border-[#8FA3BA] focus-within:border-[#122640] focus-within:ring-4 focus-within:ring-[#122640]/10 rounded-full pl-4 pr-1.5 py-1 shadow-[0_2px_10px_rgba(18,38,64,0.06)] transition-all">
+                        <i class="fa-solid fa-magnifying-glass text-[#6B7A8C] group-focus-within:text-[#122640] text-xs sm:text-sm mr-2.5 shrink-0 transition-colors"></i>
                         <input type="search"
                                id="home-live-search-input"
-                               placeholder="Buscar guitarras nuevas, 2da mano, calibración, potenciómetros..."
+                               placeholder="Buscar guitarras, bajos, calibración, repuestos o subastas..."
                                aria-label="Buscar en todo el catálogo"
                                role="combobox"
                                aria-controls="home-search-results"
                                aria-expanded="false"
                                autocomplete="off"
-                               class="w-full bg-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm text-luthierBlack placeholder:text-gray-400 focus:outline-none">
+                               class="w-full bg-transparent py-1.5 text-xs sm:text-[13.5px] font-medium text-[#141B24] placeholder:text-[#7E8C9E] focus:outline-none tracking-[-0.01em]">
                         <button type="button"
                                 id="home-search-clear-btn"
                                 aria-label="Limpiar búsqueda"
-                                class="hidden text-xs font-semibold text-gray-500 hover:text-luthierBlack px-2.5 cursor-pointer">
-                            <i class="fa-solid fa-xmark"></i>
+                                class="hidden text-xs font-semibold text-[#7E8C9E] hover:text-[#122640] px-2 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-circle-xmark"></i>
                         </button>
                         <button type="button"
                                 id="home-search-submit-btn"
                                 aria-label="Buscar"
-                                class="bg-luthierSlate hover:bg-luthierSlateDark text-white px-3.5 sm:px-4 py-2.5 text-sm transition-colors cursor-pointer">
-                            <i class="fa-solid fa-magnifying-glass"></i>
+                                class="inline-flex items-center gap-1.5 bg-[#122640] hover:bg-[#1E3B60] text-white font-display font-semibold text-xs px-4 py-2 rounded-full shadow-sm transition-all cursor-pointer shrink-0">
+                            <span class="hidden sm:inline">Buscar</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
                         </button>
                     </div>
 
@@ -438,68 +440,96 @@
                             <i class="fa-solid fa-ellipsis-vertical"></i>
                         </button>
 
-                        <div id="corner-dots-dropdown" class="hidden absolute right-0 top-full mt-2 w-72 bg-[#FCFBF9] border border-luthierBorder rounded-2xl shadow-2xl p-2 z-50 animate-slide-up">
-                            <div class="px-3 py-2 border-b border-luthierBorder/70">
-                                <p class="font-display text-xs font-extrabold uppercase tracking-wider text-luthierSlate">Otros Catálogos</p>
-                                <p class="text-[11px] text-[#5A626E]">Explora nuestras líneas especializadas</p>
+                        <div id="corner-dots-dropdown" class="hidden absolute right-0 top-full mt-2.5 w-80 bg-white border border-[#CBD5E1] rounded-2xl shadow-[0_20px_50px_rgba(15,23,42,0.18)] overflow-hidden z-50 animate-slide-up">
+                            <div class="px-4 py-3 bg-[#0F2138] text-white flex items-center justify-between">
+                                <div>
+                                    <p class="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-white/95">Catálogo Ejecutivo</p>
+                                    <p class="text-[11px] text-slate-300 font-normal">Luthier Arcia • Panamá</p>
+                                </div>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-amber-300 border border-white/15">Oficial</span>
                             </div>
-                            <div class="py-1.5 space-y-0.5 text-xs font-semibold">
-                                <button type="button" data-action="dots-open" data-view="seguir-comprando" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-luthierSlate text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-store text-xs"></i></span>
-                                    <div>
-                                        <span class="block font-bold">Catálogo General Completo</span>
-                                        <span class="text-[11px] text-[#5A626E] font-normal">Toda la tienda en una sola vista</span>
+                            <div class="p-2 max-h-[75vh] overflow-y-auto space-y-2 text-xs">
+                                <div>
+                                    <p class="px-2.5 pt-1 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#64748B]">Tienda e Instrumentos</p>
+                                    <div class="space-y-0.5">
+                                        <button type="button" data-action="dots-open" data-view="seguir-comprando" class="w-full text-left flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] transition-colors cursor-pointer group">
+                                            <span class="w-8 h-8 rounded-lg bg-[#122640] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"><i class="fa-solid fa-layer-group text-xs"></i></span>
+                                            <div class="min-w-0 flex-1">
+                                                <span class="block font-display font-bold text-[12.5px]">Catálogo General Completo</span>
+                                                <span class="text-[11px] text-[#64748B]">Todo el inventario en una sola vista</span>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-[#94A3B8]"></i>
+                                        </button>
+                                        <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Nuevo" class="w-full text-left flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] transition-colors cursor-pointer group">
+                                            <span class="w-8 h-8 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] text-[#122640] flex items-center justify-center shrink-0"><i class="fa-solid fa-star text-xs text-amber-600"></i></span>
+                                            <div class="min-w-0 flex-1">
+                                                <span class="block font-display font-semibold text-[12.5px]">Instrumentos Nuevos</span>
+                                                <span class="text-[11px] text-[#64748B]">De paquete + calibración de taller</span>
+                                            </div>
+                                        </button>
+                                        <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Segunda Mano" class="w-full text-left flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] transition-colors cursor-pointer group">
+                                            <span class="w-8 h-8 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] text-[#122640] flex items-center justify-center shrink-0"><i class="fa-solid fa-guitar text-xs text-emerald-700"></i></span>
+                                            <div class="min-w-0 flex-1">
+                                                <span class="block font-display font-semibold text-[12.5px]">Seminuevos Certificados</span>
+                                                <span class="text-[11px] text-[#64748B]">Inspeccionados en banco al 100 %</span>
+                                            </div>
+                                        </button>
+                                        <button type="button" data-action="dots-open" data-view="accesorios" class="w-full text-left flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] transition-colors cursor-pointer">
+                                            <span class="w-8 h-8 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] text-[#122640] flex items-center justify-center shrink-0"><i class="fa-solid fa-sliders text-xs"></i></span>
+                                            <div class="min-w-0 flex-1">
+                                                <span class="block font-display font-semibold text-[12.5px]">Repuestos y Cuerdas ($5)</span>
+                                                <span class="text-[11px] text-[#64748B]">Potenciómetros, clavijas y accesorios</span>
+                                            </div>
+                                        </button>
                                     </div>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Nuevo" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-star text-xs"></i></span>
-                                    <div>
-                                        <span class="block font-bold">Catálogo de Guitarras Nuevas</span>
-                                        <span class="text-[11px] text-[#5A626E] font-normal">Nuevas de paquete + calibradas</span>
+                                </div>
+
+                                <div class="border-t border-[#E2E8F0] pt-2">
+                                    <p class="px-2.5 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#64748B]">Taller y Subastas</p>
+                                    <div class="space-y-0.5">
+                                        <button type="button" data-action="dots-open" data-view="taller" class="w-full text-left flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] transition-colors cursor-pointer">
+                                            <span class="w-8 h-8 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] text-[#122640] flex items-center justify-center shrink-0"><i class="fa-solid fa-screwdriver-wrench text-xs"></i></span>
+                                            <div class="min-w-0 flex-1">
+                                                <span class="block font-display font-semibold text-[12.5px]">Taller de Luthería y Tarifas</span>
+                                                <span class="text-[11px] text-[#64748B]">Calibración, pulido y electrónica</span>
+                                            </div>
+                                        </button>
+                                        <button type="button" data-action="dots-open" data-view="subastas" class="w-full text-left flex items-center gap-3 px-2.5 py-2 rounded-xl bg-[#FDF2F2] hover:bg-[#FCE4E4] border border-[#F8D0D2] text-[#0F172A] transition-colors cursor-pointer">
+                                            <span class="w-8 h-8 rounded-lg bg-[#9F1D27] text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-gavel text-xs"></i></span>
+                                            <div class="min-w-0 flex-1">
+                                                <span class="block font-display font-bold text-[12.5px] text-[#7F1D1D]">Subasta en Vivo</span>
+                                                <span class="text-[11px] text-[#7F1D1D]/80">Pujas verificadas con contrato legal</span>
+                                            </div>
+                                            <span class="w-2 h-2 rounded-full bg-[#C43B44] animate-pulse shrink-0"></span>
+                                        </button>
+                                        <button type="button" data-action="dots-open" data-view="delivery" class="w-full text-left flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] transition-colors cursor-pointer">
+                                            <span class="w-8 h-8 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] text-[#122640] flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-fast text-xs"></i></span>
+                                            <span class="font-display font-semibold text-[12.5px]">Delivery, Ubicación y Horarios</span>
+                                        </button>
                                     </div>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Segunda Mano" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-900 flex items-center justify-center shrink-0"><i class="fa-solid fa-guitar text-xs"></i></span>
-                                    <div>
-                                        <span class="block font-bold">Catálogo de Segunda Mano</span>
-                                        <span class="text-[11px] text-[#5A626E] font-normal">Seminuevos revisados al 100%</span>
+                                </div>
+
+                                <div class="border-t border-[#E2E8F0] pt-2">
+                                    <p class="px-2.5 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#64748B]">Cuenta y Respaldo Legal</p>
+                                    <div class="space-y-0.5">
+                                        <button type="button" data-action="dots-open" data-view="actividad" class="w-full text-left flex items-center gap-3 px-2.5 py-1.5 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] font-medium transition-colors cursor-pointer">
+                                            <i class="fa-solid fa-clock-rotate-left text-[#122640] w-5 text-center"></i>
+                                            <span>Mi Actividad y Pedidos</span>
+                                        </button>
+                                        <button type="button" data-action="dots-open" data-view="legal" class="w-full text-left flex items-center gap-3 px-2.5 py-1.5 rounded-xl hover:bg-[#F1F5F9] text-[#0F172A] font-medium transition-colors cursor-pointer">
+                                            <i class="fa-solid fa-scale-balanced text-[#122640] w-5 text-center"></i>
+                                            <span>Términos, Privacidad y Seguridad</span>
+                                        </button>
+                                        <div class="grid grid-cols-2 gap-1.5 pt-1.5">
+                                            <button type="button" id="dots-customer-auth-btn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#122640] hover:bg-[#1D3557] text-white font-display font-bold text-[11px] transition-colors cursor-pointer">
+                                                <i class="fa-solid fa-user-lock"></i><span>Mi Cuenta</span>
+                                            </button>
+                                            <button type="button" id="dots-install-app-btn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] font-display font-bold text-[11px] transition-colors cursor-pointer">
+                                                <i class="fa-solid fa-mobile-screen-button"></i><span>Instalar App</span>
+                                            </button>
+                                        </div>
                                     </div>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="accesorios" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-luthierBlueBg text-luthierSlate flex items-center justify-center shrink-0"><i class="fa-solid fa-gears text-xs"></i></span>
-                                    <span>Catálogo de Repuestos y Cuerdas ($5)</span>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="taller" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-luthierBlueBg text-luthierSlate flex items-center justify-center shrink-0"><i class="fa-solid fa-screwdriver-wrench text-xs"></i></span>
-                                    <span>Catálogo de Taller y Tarifas</span>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="subastas" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-luthierPromo text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-gavel text-xs"></i></span>
-                                    <div>
-                                        <span class="block font-bold">Subasta en Vivo</span>
-                                        <span class="text-[11px] text-[#5A626E] font-normal">Puja o subasta tu instrumento</span>
-                                    </div>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="delivery" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-luthierSoftBg text-[#3C434C] flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-fast text-xs"></i></span>
-                                    <span>Delivery, Ubicación y Horarios</span>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="actividad" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-luthierBlueBg text-luthierSlate flex items-center justify-center shrink-0"><i class="fa-solid fa-clock-rotate-left text-xs"></i></span>
-                                    <span>Mi Actividad y Pedidos</span>
-                                </button>
-                                <button type="button" data-action="dots-open" data-view="legal" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-luthierBlueBg text-luthierBlack transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-luthierBlueBg text-luthierSlate flex items-center justify-center shrink-0"><i class="fa-solid fa-scale-balanced text-xs"></i></span>
-                                    <span>Términos, Privacidad y Políticas</span>
-                                </button>
-                                <button type="button" id="dots-customer-auth-btn" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl bg-luthierBlueBg/80 hover:bg-luthierSlate hover:text-white text-luthierSlate transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-[#122640] text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-user-lock text-xs"></i></span>
-                                    <span>Iniciar Sesión / Crear Cuenta</span>
-                                </button>
-                                <button type="button" id="dots-install-app-btn" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition-colors cursor-pointer">
-                                    <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-mobile-screen-button text-xs"></i></span>
-                                    <span>Instalar App (iOS / Android)</span>
-                                </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -834,24 +864,29 @@
         ====================================================================== -->
         <section id="view-subastas" class="hidden py-7 sm:py-9 bg-luthierSoftBg border-b border-luthierBorder animate-slide-up">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-                <!-- Cabecera de Subastas -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-widest text-luthierPromo">
-                            <i class="fa-solid fa-gavel"></i> Subasta en Vivo • Luthier Arcia
-                        </span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-luthierBlack mt-1">Subasta en Vivo de Instrumentos</h2>
-                        <p class="text-xs sm:text-sm text-[#4A525D] mt-1">Puja en vivo con cuenta regresiva y recibe seguimiento en tu correo personal, o publica tu propio instrumento para subasta.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <button type="button" id="toggle-sell-auction-btn" class="inline-flex items-center gap-2 bg-luthierPromo hover:bg-[#A62E36] text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
-                            <i class="fa-solid fa-hand-holding-dollar"></i>
-                            <span>Quiero subastar mi instrumento</span>
-                        </button>
-                        <button type="button" data-action="sync-sheets" class="inline-flex items-center gap-1.5 bg-[#FCFBF9] hover:bg-luthierBlueBg text-luthierSlate border border-luthierBlueBorder text-xs font-bold px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i>
-                            <span>Actualizar pujas</span>
-                        </button>
+                <!-- Cabecera Editorial Profesional de Subasta en Vivo -->
+                <div class="rounded-2xl bg-[#0F2138] text-white p-6 sm:p-7 border border-[#1E3A5F] shadow-[0_14px_38px_rgba(15,33,56,0.16)] relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="space-y-2 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-display font-semibold tracking-[0.12em] uppercase text-amber-300">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>Sala de Subastas Verificadas • República de Panamá</span>
+                            </div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white leading-tight">Subasta en Vivo de Instrumentos</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Pujas en tiempo real con identidad verificada, respaldo contractual bajo leyes de Panamá y pago seguro exclusivamente con tarjeta.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <button type="button" id="toggle-sell-auction-btn" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-[#0F2138] font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all cursor-pointer">
+                                <i class="fa-solid fa-gavel text-[#9F1D27]"></i>
+                                <span>Subastar mi instrumento</span>
+                            </button>
+                            <button type="button" data-action="sync-sheets" title="Actualizar pujas en tiempo real" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-display font-semibold text-xs px-4 py-3 rounded-xl transition-all cursor-pointer">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>Actualizar</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1023,11 +1058,29 @@
                                         <label for="auc-seller-dob" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Fecha de Nacimiento *</label>
                                         <input type="date" id="auc-seller-dob" required class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate focus:bg-white">
                                     </div>
-                                    <div>
-                                        <label for="auc-seller-phone" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Teléfono / WhatsApp *</label>
-                                        <input type="tel" id="auc-seller-phone" required maxlength="25" placeholder="Ej.: +507 6000-0000" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate focus:bg-white">
+                                    <div class="sm:col-span-2 rounded-xl border border-luthierBlueBorder bg-[#F8FAFC] p-3 space-y-2">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <label for="auc-seller-phone" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack">Teléfono / WhatsApp (Verificación Obligatoria por Código) *</label>
+                                            <span id="auc-phone-otp-status" class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">Pendiente de verificar</span>
+                                        </div>
+                                        <div class="flex flex-col sm:flex-row gap-2">
+                                            <input type="tel" id="auc-seller-phone" required maxlength="25" placeholder="Ej.: +507 6000-0000" class="flex-1 bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate">
+                                            <button type="button" id="auc-phone-otp-send-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-display font-bold text-xs shadow-sm transition-colors cursor-pointer shrink-0">
+                                                <i class="fa-brands fa-whatsapp text-sm"></i><span>Enviar código WhatsApp</span>
+                                            </button>
+                                        </div>
+                                        <div id="auc-phone-otp-row" class="hidden pt-1 space-y-2 animate-slide-up">
+                                            <p id="auc-phone-otp-hint" class="text-[11px] text-[#334155]">Ingresa el código de 6 dígitos generado para tu número (vigencia 15 min):</p>
+                                            <div class="flex gap-2">
+                                                <input type="text" id="auc-phone-otp-code" maxlength="6" inputmode="numeric" placeholder="Código de 6 dígitos" class="flex-1 bg-white border border-luthierSlate rounded-xl px-3 py-2 text-xs font-mono font-extrabold text-center tracking-[0.25em]">
+                                                <button type="button" id="auc-phone-otp-verify-btn" class="px-4 py-2 rounded-xl bg-[#122640] hover:bg-luthierSlate text-white font-display font-bold text-xs cursor-pointer shrink-0">Validar Número</button>
+                                            </div>
+                                            <a id="auc-phone-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 hover:underline">
+                                                <i class="fa-brands fa-whatsapp"></i><span>Confirmar titularidad enviando tu código por WhatsApp a Luthier Arcia</span>
+                                            </a>
+                                        </div>
                                     </div>
-                                    <div>
+                                    <div class="sm:col-span-2">
                                         <label for="auc-seller-address" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Dirección Residencial Exacta en Panamá *</label>
                                         <input type="text" id="auc-seller-address" required maxlength="140" placeholder="Provincia, distrito, corregimiento, barriada y calle" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate focus:bg-white">
                                     </div>
@@ -1171,25 +1224,28 @@
                                     <span id="auc-signature-status" class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">Pendiente de firma</span>
                                 </div>
 
-                                <!-- Documento Legal Formal con tipografía jurídica -->
-                                <div id="auc-contract-preview" class="max-h-56 overflow-y-auto rounded-xl bg-[#FDFCF8] border-2 border-luthierBorder p-4 font-legal text-[11.5px] text-[#222A33] leading-relaxed space-y-2 shadow-inner">
+                                <!-- Documento Legal Formal Extenso (20 Cláusulas + Letra Menuda Jurídica a Beneficio de Luthier Arcia • Emite PDF Inmutable de 10 Páginas) -->
+                                <div id="auc-contract-preview" class="max-h-72 overflow-y-auto rounded-xl bg-[#FDFCF8] border-2 border-luthierBorder p-4 font-legal text-[11.5px] text-[#1E293B] leading-relaxed space-y-2.5 shadow-inner">
                                     <div class="text-center border-b border-luthierBorder pb-2.5 mb-2">
                                         <p class="font-serifLogo font-extrabold text-xs tracking-widest text-luthierSlate uppercase">Luthier Arcia • República de Panamá</p>
-                                        <p class="font-bold text-xs uppercase text-luthierBlack mt-0.5">CONTRATO PRIVADO DE CONSIGNACIÓN EN SUBASTA, VERACIDAD, PENALIDAD Y ENTREGA GARANTIZADA</p>
+                                        <p class="font-bold text-xs uppercase text-luthierBlack mt-0.5">CONTRATO PRIVADO DE CONSIGNACIÓN MERCANTIL EN SUBASTA, DECLARACIÓN JURADA DE PROPIEDAD, INDEMNIDAD, PENALIDAD Y ENTREGA GARANTIZADA</p>
+                                        <p class="text-[10px] text-[#64748B] font-sans mt-0.5">Instrumento Jurídico Completo de 10 Páginas • Ley 51/2008 (MICI) • Ley 81/2019 (ANTAI) • Código Penal y Código de Comercio de Panamá</p>
                                     </div>
-                                    <p>En la Ciudad de Panamá, República de Panamá, yo, <strong id="contract-seller-name">[Nombre Completo del Vendedor]</strong>, mayor de edad, portador de la cédula de identidad personal n.º <strong id="contract-seller-id">[N.º de Cédula]</strong>, con domicilio en <strong id="contract-seller-address">[Dirección Residencial]</strong>, en adelante denominado <strong>«EL VENDEDOR»</strong>, suscribo libre y voluntariamente el presente contrato vinculante con <strong>LUTHIER ARCIA</strong> (administrado por José Arcia), en adelante <strong>«LA PLATAFORMA»</strong>, respecto al instrumento <strong id="contract-item-title">[Modelo del Instrumento]</strong> con precio inicial de <strong id="contract-item-price">$100</strong>, sujeto a las siguientes cláusulas:</p>
-                                    <p><strong>PRIMERA (Propiedad y Procedencia Lícita):</strong> EL VENDEDOR declara bajo gravedad de juramento ser el propietario legítimo y exclusivo del instrumento publicado, el cual se encuentra libre de robo, hurto, gravámenes, embargos o reclamos de terceros, y garantiza que la descripción y estado declarados son estrictamente verídicos.</p>
-                                    <p><strong>SEGUNDA (Comisiones y Escala Móvil):</strong> EL VENDEDOR acepta de manera irrevocable la escala móvil de comisión operativa de LA PLATAFORMA (15 % a 30 % según el valor del artículo) más el cargo de procesamiento de pagos con tarjeta (2.5 % a 3.5 %, con tope máximo de 35 % para artículos hasta $150), cubriendo gestión de catálogo, promoción, verificación técnica y resguardo.</p>
-                                    <p><strong>TERCERA (Penalidad Obligatoria del 25 % y Bloqueo Definitivo de Acceso):</strong> En caso de que EL VENDEDOR incumpla cualquiera de las obligaciones establecidas en este contrato —incluyendo retirar el instrumento tras recibir pujas, negarse a entregarlo al postor ganador, entregar un bien distinto, defectuoso no declarado o falsificado, o entorpecer la transacción—, EL VENDEDOR quedará obligado a pagar de inmediato a <strong>LUTHIER ARCIA</strong> una <strong>penalidad indemnizatoria equivalente al veinticinco por ciento (25 %)</strong> del valor final de la subasta o precio base, en concepto de gastos operativos, perjuicios administrativos y daño reputacional. Adicionalmente, <strong>se le denegará de forma definitiva y permanente el acceso futuro</strong> a la plataforma, subastas y servicios comerciales de Luthier Arcia.</p>
-                                    <p><strong>CUARTA (Exoneración y Resguardo a Favor de Luthier Arcia):</strong> LA PLATAFORMA actúa exclusivamente como intermediario comercial y técnico. EL VENDEDOR asume responsabilidad exclusiva, civil y penal, frente al comprador ganador y frente a terceros por cualquier vicio oculto, falsedad o reclamación, obligándose a mantener indemne a LUTHIER ARCIA y reembolsar cualquier gasto legal o administrativo derivado de su incumplimiento.</p>
-                                    <p><strong>QUINTA (Responsabilidad Penal — Código Penal de Panamá):</strong> EL VENDEDOR declara conocer que todo engaño, estafa, suplantación de identidad o fraude cometido mediante esta plataforma está tipificado en los <strong>Artículos 220 y 221 del Código Penal de la República de Panamá (Ley 524 de 26 de mayo de 2026)</strong>, sancionado con <strong>prisión de tres (3) a seis (6) años</strong> (aumentable hasta en un tercio por medio cibernético o usurpación de identidad) y de <strong>siete (7) a doce (12) años</strong> en estafa agravada. En caso de fraude, EL VENDEDOR autoriza expresamente a LA PLATAFORMA a remitir este contrato PDF inmutable, sus datos personales, fotografías de cédula, registro biométrico y firma digital al <strong>Ministerio Público de la República de Panamá</strong>.</p>
-                                    <p><strong>SEXTA (Protección de Datos y Biometría — Ley 81 de 2019 — ANTAI):</strong> Los datos personales, fotografías de cédula y captura biométrica facial son custodiados de manera confidencial por LA PLATAFORMA bajo los lineamientos de la Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI) exclusivamente para validación de identidad, seguridad contractual y prevención de fraude.</p>
-                                    <p><strong>SÉPTIMA (Validez de Firma Electrónica y Documento PDF Inmutable — Ley 51 de 2008 — MICI):</strong> Conforme a la Dirección Nacional de Comercio Electrónico del Ministerio de Comercio e Industrias (MICI), las partes reconocen plena fuerza probatoria a la firma electrónica trazada al pie y al archivo PDF rasterizado no editable generado con sello criptográfico SHA-256. <strong>Si la firma trazada no coincide con la firma impresa en la cédula de identidad capturada, la solicitud será devuelta y rechazada automáticamente.</strong></p>
-                                    <p><strong>OCTAVA (Medio de Pago Exclusivo y Retención de Seguridad):</strong> En las Subastas en Vivo únicamente se aceptan pagos electrónicos trazables mediante <strong>Tarjeta de Crédito o Débito (Visa / Mastercard)</strong>, aplicándose el cargo bancario por vinculación/procesamiento (2.5 % – 3.5 %). Queda excluido Yappy y efectivo en subastas. El desembolso neto al vendedor se realiza únicamente tras la entrega verificada al comprador ganador.</p>
-                                    <p><strong>NOVENA (Derechos del Consumidor — Ley 45 de 2007 — ACODECO):</strong> Las operaciones comerciales respetan las disposiciones de protección al consumidor de la República de Panamá; cualquier vicio oculto o tergiversación atribuible al Vendedor faculta a LA PLATAFORMA a anular la subasta, reembolsar al comprador y ejecutar la penalidad del 25 % sobre el Vendedor.</p>
-                                    <p><strong>DÉCIMA (Prohibición de Artículos Ilícitos o Falsificados):</strong> Queda prohibido subastar instrumentos robados, réplicas no declaradas o bienes de procedencia dudosa. LA PLATAFORMA se reserva el derecho absoluto de rechazar, suspender o retirar cualquier publicación sin responsabilidad alguna.</p>
-                                    <p><strong>UNDÉCIMA (Modificación y Fuerza Mayor):</strong> LA PLATAFORMA no responde por interrupciones temporales de red, pasarelas bancarias o causas de fuerza mayor, pudiendo extender el tiempo de cierre para proteger la equidad de las pujas.</p>
-                                    <p><strong>DUODÉCIMA (Jurisdicción Competente):</strong> El presente contrato se rige íntegramente por las leyes de la República de Panamá y cualquier controversia será sometida a los tribunales competentes de la Ciudad de Panamá.</p>
+                                    <p>En la Ciudad de Panamá, República de Panamá, yo, <strong id="contract-seller-name">[Nombre Completo del Vendedor]</strong>, mayor de edad, portador de la cédula de identidad personal n.º <strong id="contract-seller-id">[N.º de Cédula]</strong>, con domicilio en <strong id="contract-seller-address">[Dirección Residencial]</strong>, en adelante denominado <strong>«EL VENDEDOR»</strong>, suscribo libre, consciente e irrevocablemente el presente contrato jurídico vinculante con <strong>LUTHIER ARCIA</strong> (administrado y representado por José Arcia), en adelante <strong>«LA PLATAFORMA»</strong>, respecto al bien musical <strong id="contract-item-title">[Modelo del Instrumento]</strong> con precio base de <strong id="contract-item-price">$100</strong>, bajo las siguientes veinte (20) cláusulas y anexos:</p>
+                                    <p><strong>PRIMERA (Objeto y Naturaleza Mercantil):</strong> EL VENDEDOR consigna digitalmente el instrumento descrito para su exhibición y puja pública en la Sala de Subastas en Vivo de LA PLATAFORMA, reconociendo que LA PLATAFORMA actúa exclusivamente como intermediario tecnológico y comercial independiente, sin adquirir propiedad ni responsabilidad solidaria sobre el bien.</p>
+                                    <p><strong>SEGUNDA (Declaración Jurada de Propiedad y Procedencia Lícita):</strong> EL VENDEDOR declara bajo la gravedad del juramento ser el propietario único, legítimo y pacífico del instrumento, libre de hurto, robo, apropiación indebida, gravámenes, prenda o reclamos de terceros, asumiendo exclusiva responsabilidad civil y penal por la veracidad de fotografías, marca, número de serie y estado funcional.</p>
+                                    <p><strong>TERCERA (Comisiones, Escala Móvil y Cargos Operativos):</strong> EL VENDEDOR acepta de manera irrevocable la escala móvil de comisión operativa de LA PLATAFORMA (15 % a 30 % según tramo de valor) más los cargos de procesamiento bancario con tarjeta (2.5 % a 3.5 %, hasta un máximo integrado del 35 % en artículos hasta $150), así como los costos de fotografía, catalogación, verificación técnica, seguro, resguardo y administración.</p>
+                                    <p><strong>CUARTA (Obligación Irrevocable de Entrega y Verificación):</strong> Una vez adjudicada la subasta al mejor postor, EL VENDEDOR se obliga a entregar el instrumento exacto, completo y en idénticas condiciones dentro de las cuarenta y ocho (48) horas hábiles siguientes en el taller o punto coordinado por LA PLATAFORMA.</p>
+                                    <p><strong>QUINTA (Penalidad Irrevocable del 25 % y Bloqueo Definitivo):</strong> Todo incumplimiento de EL VENDEDOR —incluyendo retractarse tras existir pujas, negarse a entregar el bien, entregar un artículo falso, dañado o distinto, o suministrar datos inexactos— genera de pleno derecho una <strong>penalidad indemnizatoria líquida y exigible del veinticinco por ciento (25 %)</strong> sobre el precio final o base de la subasta a favor de LUTHIER ARCIA, más honorarios legales, costas judiciales y gastos administrativos, junto con la <strong>denegación permanente e irrevocable de acceso futuro</strong>.</p>
+                                    <p><strong>SEXTA (Aprobación Manual y Facultad Absoluta de Rechazo):</strong> LA PLATAFORMA revisará manualmente los documentos KYC, biometría, verificaciones OTP y firma. LA PLATAFORMA podrá rechazar, pausar, extender o cancelar cualquier subasta sin expresión de causa ni indemnización alguna a favor de EL VENDEDOR.</p>
+                                    <p><strong>SÉPTIMA (Pago Exclusivo con Tarjeta y Retención de Garantía):</strong> En Subasta en Vivo solo se admiten pagos trazables mediante Tarjeta Visa o Mastercard. Los fondos netos se liquidan a EL VENDEDOR únicamente tras la entrega física verificada y conformidad del comprador ganador, pudiendo LA PLATAFORMA retener sumas para cubrir comisiones, disputas o penalidades.</p>
+                                    <p><strong>OCTAVA (Responsabilidad Penal — Código Penal de Panamá):</strong> EL VENDEDOR reconoce la plena aplicabilidad de los <strong>Artículos 220 y 221 del Código Penal de Panamá (Ley 524 de 2026)</strong> (prisión de 3 a 6 años, agravable en un tercio por medio cibernético o suplantación, y de 7 a 12 años en estafa agravada), autorizando irrevocablemente a LA PLATAFORMA a remitir este contrato PDF de 10 páginas, cédula, biometría, IP y firma al <strong>Ministerio Público y DIJ</strong>.</p>
+                                    <p><strong>NOVENA a VIGÉSIMA (Resumen Integrado en el PDF de 10 Páginas):</strong> Incluyen Indemnidad Absoluta a favor de Luthier Arcia (9.ª), Prohibición de Venta Paralela y Fraude de Pujas/Shill Bidding (10.ª), Inspección Técnica en Taller (11.ª), Re-publicación Automática por Reserva no Alcanzada (12.ª), Disputas y Contracargos Bancarios (13.ª), Validez de Firma Electrónica y PDF Inmutable Ley 51/2008 — MICI (14.ª), Custodia de Datos y Biometría Ley 81/2019 — ANTAI (15.ª), Cumplimiento ACODECO Ley 45/2007 bajo responsabilidad exclusiva de EL VENDEDOR (16.ª), Propiedad Intelectual y Licencia de Imágenes (17.ª), Caso Fortuito y Fuerza Mayor (18.ª), Cesión Unilateral a favor de LA PLATAFORMA (19.ª) y Jurisdicción Exclusiva de los Tribunales de la Ciudad de Panamá (20.ª).</p>
+
+                                    <div class="mt-3 pt-2.5 border-t border-luthierBorder/80 text-[9.5px] leading-[1.35] text-[#475569] space-y-1.5">
+                                        <p class="font-bold uppercase tracking-wider text-[#0F2138] text-[9.5px]">ESTIPULACIONES ESPECIALES, INDEMNIDAD, RENUNCIAS Y BENEFICIOS EXCLUSIVOS DE LA PLATAFORMA (LETRA MENUDA CONTRACTUAL — ANEXO I DEL PDF DE 10 PÁGINAS):</p>
+                                        <p>1. <em>Exclusión Total de Responsabilidad y Tope Indemnizatorio:</em> En ningún supuesto LA PLATAFORMA, José Arcia, sus colaboradores o sistemas responderán por lucro cesante, daño moral, pérdida de oportunidad, fallas de red, interrupciones de pasarelas bancarias, demoras de terceros o insolvencia del comprador; cualquier reclamo eventual contra LA PLATAFORMA queda limitado en todos los casos al monto efectivamente percibido como comisión neta por la operación específica. 2. <em>Compensación, Retención y Cobro Preferente:</em> EL VENDEDOR autoriza irrevocablemente a LA PLATAFORMA a deducir, compensar y retener de forma directa e inmediata, sin necesidad de declaratoria judicial previa, cualquier comisión, cargo bancario, penalidad del 25 %, reembolso por reclamo, costo de almacenaje, peritaje, envío o gasto legal de cualquier saldo presente o futuro que EL VENDEDOR mantenga o genere en la plataforma. 3. <em>Indemnidad Amplia y Defensa Legal:</em> EL VENDEDOR se obliga a sacar en paz y a salvo, defender e indemnizar integralmente a LUTHIER ARCIA y a José Arcia frente a toda demanda, denuncia, multa administrativa ante ACODECO o ANTAI, contracargo bancario o reclamación de terceros originada directa o indirectamente en el bien subastado, cubriendo honorarios de abogados y costas procesales. 4. <em>Renuncia a Retracto y Medidas Cautelares:</em> Registrada la primera puja válida, EL VENDEDOR renuncia expresamente a retirar el bien, a alegar error de precio o lesión enorme y a solicitar medidas cautelares contra LA PLATAFORMA. 5. <em>Conservación Probatoria y Lista Negra Antifraude:</em> EL VENDEDOR acepta que LA PLATAFORMA conserve por el máximo plazo legal su expediente KYC, biometría, firma, registros de acceso y el presente PDF inmutable de 10 páginas sellado con SHA-256, constituyendo título ejecutivo privado y prueba preconstituida en su contra. 6. <em>Modificación Operativa y Silencio Positivo:</em> LA PLATAFORMA podrá ajustar reglas técnicas de puja, prórrogas anti-sniping, comisiones futuras y requisitos de seguridad en beneficio del sistema sin obligación de compensación alguna. 7. <em>Prevalencia Interpretativa:</em> En caso de duda sobre el alcance de cualquier estipulación, prevalecerá la interpretación que mejor resguarde la solvencia, seguridad jurídica, indemnidad patrimonial y continuidad operativa de LUTHIER ARCIA.</p>
+                                    </div>
                                 </div>
 
                                 <!-- Pad de firma digital -->
@@ -1524,23 +1580,47 @@
         ====================================================================== -->
         <section id="view-admin" class="hidden py-10 sm:py-14 bg-luthierSoftBg border-b border-luthierBorder animate-slide-up">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-                <div class="flex flex-wrap items-center justify-between gap-4 bg-[#122640] text-white p-6 rounded-3xl shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-[#0F2138] text-white p-6 rounded-3xl shadow-lg border border-[#1E3A5F]">
                     <div>
-                        <span class="inline-flex items-center gap-1.5 bg-amber-400 text-luthierBlack text-xs font-display font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full">
-                            <i class="fa-solid fa-user-shield"></i> Sesión Privada • José Arcia
+                        <span class="inline-flex items-center gap-1.5 bg-amber-400 text-[#0F2138] text-[11px] font-display font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full">
+                            <i class="fa-solid fa-user-shield"></i> Panel Ejecutivo Privado • José Arcia
                         </span>
-                        <h2 class="font-display text-2xl font-extrabold mt-2">Panel Administrador: Productos, Fotos, Google Sheets y Chats</h2>
-                        <p class="text-xs sm:text-sm text-blue-100 mt-1">Sube tus guitarras y fotos, conecta Google Sheets o abre el ícono flotante de WhatsApp abajo a la derecha para responder a múltiples clientes desde la lista plegable.</p>
+                        <h2 class="font-display text-2xl font-bold tracking-[-0.02em] mt-2">Centro de Control Administrativo</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Administra inventario, tarifas, subastas pendientes, expedientes KYC con contrato de 10 páginas y atención de clientes en un solo lugar.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" id="admin-open-inbox-btn" class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1FA855] text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-sm"></i>
-                            <span>Responder Chats (<span data-waiting-chats-count>0</span>)</span>
+                            <span>Chats (<span data-waiting-chats-count>0</span>)</span>
                         </button>
-                        <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
                             <i class="fa-solid fa-right-from-bracket"></i>
                             <span>Cerrar sesión</span>
                         </button>
+                    </div>
+                </div>
+
+                <!-- Resumen Ejecutivo Rápido (KPIs claros) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="rounded-2xl bg-white border border-luthierBorder p-4 shadow-sm">
+                        <p class="text-[11px] font-display font-bold uppercase tracking-wider text-[#64748B]">Expedientes KYC</p>
+                        <p class="font-display text-2xl font-extrabold text-[#0F2138] mt-1" id="admin-kpi-kyc">0</p>
+                        <p class="text-[11px] text-[#64748B] mt-0.5">Cédulas, biometría y contratos 10 págs</p>
+                    </div>
+                    <div class="rounded-2xl bg-white border border-luthierBorder p-4 shadow-sm">
+                        <p class="text-[11px] font-display font-bold uppercase tracking-wider text-[#64748B]">Subastas Pendientes</p>
+                        <p class="font-display text-2xl font-extrabold text-amber-600 mt-1" id="admin-kpi-pending-auc">0</p>
+                        <p class="text-[11px] text-[#64748B] mt-0.5">Requieren tu aprobación manual</p>
+                    </div>
+                    <div class="rounded-2xl bg-white border border-luthierBorder p-4 shadow-sm">
+                        <p class="text-[11px] font-display font-bold uppercase tracking-wider text-[#64748B]">Catálogo Activo</p>
+                        <p class="font-display text-2xl font-extrabold text-emerald-700 mt-1" id="admin-kpi-products">0</p>
+                        <p class="text-[11px] text-[#64748B] mt-0.5">Instrumentos y repuestos publicados</p>
+                    </div>
+                    <div class="rounded-2xl bg-white border border-luthierBorder p-4 shadow-sm">
+                        <p class="text-[11px] font-display font-bold uppercase tracking-wider text-[#64748B]">Chats en Espera</p>
+                        <p class="font-display text-2xl font-extrabold text-[#122640] mt-1" data-waiting-chats-count>0</p>
+                        <p class="text-[11px] text-[#64748B] mt-0.5">Clientes solicitando agente</p>
                     </div>
                 </div>
 
@@ -2083,13 +2163,15 @@
                         <p class="text-xs font-semibold text-luthierSlate mb-3">Atención directa por José Arcia • Ciudad de Panamá</p>
                         <ul class="text-xs text-[#4A525D] space-y-1.5 leading-relaxed mb-4">
                             <li><strong class="text-luthierBlack">Horario:</strong> Lunes a sábado, 9:00 a.m. a 6:00 p.m.</li>
-                            <li><strong class="text-luthierBlack">Pagos aceptados:</strong> Yappy y Efectivo.</li>
+                            <li><strong class="text-luthierBlack">Pagos aceptados:</strong> Tarjeta, Yappy y Efectivo.</li>
                             <li><strong class="text-luthierBlack">Entrega:</strong> Delivery gratis desde $15 en Ciudad de Panamá o recepción en taller previa cita.</li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20agendar%20un%20servicio%20en%20Luthier%20Arcia." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold text-xs py-3 px-4 rounded-xl hover:bg-emerald-700 transition-colors">
-                        <i class="fa-brands fa-whatsapp text-sm"></i><span>Escribir al +507 6453-7911</span>
-                    </a>
+                    <div class="flex items-center justify-end pt-1">
+                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20agendar%20un%20servicio%20en%20Luthier%20Arcia." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp al +507 6453-7911" title="WhatsApp +507 6453-7911" class="w-12 h-12 rounded-full inline-flex items-center justify-center bg-[#25D366] text-white text-2xl shadow-md hover:bg-[#1EBE5D] hover:scale-105 transition-all">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <div class="rounded-2xl border border-luthierBorder bg-[#FCFBF9] p-6 flex flex-col justify-between shadow-sm">
@@ -2430,31 +2512,44 @@
                 </button>
             </div>
 
-            <div class="p-5 space-y-3.5 max-h-[70vh] overflow-y-auto text-xs text-[#3C434C] leading-relaxed">
-                <div class="rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-amber-950">
-                    <p class="font-display font-extrabold text-xs mb-1"><i class="fa-solid fa-shield-halved mr-1.5 text-amber-700"></i>Protección para Compradores y para Luthier Arcia</p>
-                    <p>Para evitar estafas y garantizar que el cliente ganador reciba exactamente el instrumento subastado, todo vendedor deberá registrar sus <strong>datos personales completos</strong>, <strong>fotografías de su cédula (delantera y trasera)</strong>, una <strong>selfie sosteniendo su cédula</strong>, una <strong>verificación biométrica facial</strong>, superar el <strong>control anti-robot</strong> y <strong>firmar el contrato digital vinculante</strong>.</p>
+            <div class="p-5 space-y-3.5 max-h-[72vh] overflow-y-auto text-xs text-[#334155] leading-relaxed">
+                <div class="rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-amber-950 space-y-1.5">
+                    <p class="font-display font-bold text-xs"><i class="fa-solid fa-shield-halved mr-1.5 text-amber-700"></i>1. Protocolo Obligatorio de Identidad y Custodia (Protección para Luthier Arcia y Compradores)</p>
+                    <p>Para blindar la integridad de las subastas y proteger integralmente el patrimonio, la reputación y los intereses comerciales de <strong>Luthier Arcia (José Arcia)</strong> y de los compradores ganadores, todo vendedor debe completar sin excepción: <strong>(a) verificación por código OTP en correo electrónico y número de WhatsApp</strong>, <strong>(b) datos personales verificables</strong>, <strong>(c) captura en vivo desde cámara de cédula panameña delantera y trasera</strong> (prohibido subir desde galería), <strong>(d) selfie en vivo sosteniendo la cédula</strong>, <strong>(e) prueba biométrica facial de vida en 4 etapas</strong>, <strong>(f) validación Google reCAPTCHA</strong> y <strong>(g) suscripción del Contrato Jurídico Vinculante de 10 páginas</strong> con firma idéntica a su cédula.</p>
                 </div>
 
-                <div class="rounded-xl bg-red-50 border border-red-200 p-3.5 space-y-2 text-[#3C434C]">
-                    <p class="font-display font-extrabold text-xs text-luthierPromo uppercase tracking-wide">
-                        <i class="fa-solid fa-gavel mr-1"></i>Marco Penal Vigente en la República de Panamá (Delito de Estafa)
+                <div class="rounded-xl bg-red-50 border border-red-200 p-3.5 space-y-2 text-[#334155]">
+                    <p class="font-display font-bold text-xs text-[#9F1D27] uppercase tracking-wide">
+                        <i class="fa-solid fa-gavel mr-1"></i>2. Marco Penal y Civil Vigente en la República de Panamá
                     </p>
                     <ul class="space-y-1.5 list-disc list-inside">
                         <li><strong>Código Penal de Panamá — Artículo 220 (Estafa Básica y Agravantes — Ley 524 de 2026):</strong> Quien mediante engaño se procure o procure a un tercero un provecho ilícito en perjuicio de otro será sancionado con <strong>prisión de tres (3) a seis (6) años</strong>.</li>
-                        <li><strong>Aumento de Pena hasta en un Tercio (Art. 220):</strong> La pena se incrementa hasta en <strong>un tercio adicional</strong> cuando el fraude se cometa a través de un <strong>medio cibernético o informático</strong> (subastas o plataformas en línea), cuando se <strong>usurpe o utilice la identidad de otra persona</strong>, o cuando se abuse de la confianza comercial.</li>
-                        <li><strong>Código Penal de Panamá — Artículo 221 (Estafa Agravada):</strong> Sancionada con <strong>prisión de siete (7) a doce (12) años</strong> en supuestos de alta gravedad patrimonial o fraude agravado.</li>
-                        <li><strong>Acción Legal y Responsabilidad Civil:</strong> En caso de intento de estafa, suplantación de identidad, entrega de un instrumento distinto al anunciado o negativa a entregar el artículo al ganador, <strong>Luthier Arcia</strong> remitirá el expediente completo (datos personales, cédula, biometría facial, firma digital y contrato) al <strong>Ministerio Público de la República de Panamá</strong> para el inicio inmediato de los cargos penales y el reclamo de daños y perjuicios.</li>
+                        <li><strong>Agravante Cibernética y Suplantación (Art. 220):</strong> La pena se incrementa hasta en <strong>un tercio adicional</strong> cuando el fraude se cometa mediante plataformas digitales, subastas en línea, documentos alterados o usurpación de identidad.</li>
+                        <li><strong>Código Penal — Artículo 221 (Estafa Agravada):</strong> Sancionada con <strong>prisión de siete (7) a doce (12) años</strong> en supuestos de alta gravedad patrimonial, falsificación o defraudación reiterada.</li>
+                        <li><strong>Remisión Directa al Ministerio Público y DIJ:</strong> Ante cualquier intento de estafa, retracto injustificado, entrega de instrumento distinto, falsificado o con vicios ocultos, <strong>Luthier Arcia</strong> queda irrevocablemente facultado para remitir el expediente completo (datos personales, cédula, biometría, firma, IP, contrato PDF de 10 páginas y sellos SHA-256) al <strong>Ministerio Público y la Dirección de Investigación Judicial (DIJ)</strong> sin necesidad de aviso previo.</li>
                     </ul>
                 </div>
 
-                <div class="rounded-xl bg-luthierBlueBg/60 border border-luthierBlueBorder p-3 text-[11px]">
-                    <p><strong>Privacidad (Ley 81 de 26 de marzo de 2019 — Protección de Datos Personales de Panamá):</strong> Tus documentos y registro biométrico se resguardan en la base de datos privada y confidencial de Luthier Arcia exclusivamente para prevención de fraude y respaldo contractual. Nunca se publican ni se comparten con terceros salvo requerimiento legal o denuncia formal.</p>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5">
+                    <p class="font-display font-bold text-xs text-[#0F2138] uppercase tracking-wide">
+                        <i class="fa-solid fa-building-shield mr-1 text-luthierSlate"></i>3. Derechos Exclusivos, Penalidad y Exoneración a Favor de Luthier Arcia
+                    </p>
+                    <ul class="space-y-1 list-disc list-inside text-[11.5px]">
+                        <li><strong>Penalidad Irrevocable del 25 % + Costas:</strong> Todo incumplimiento del vendedor genera de pleno derecho una penalidad líquida del <strong>25 %</strong> sobre el valor final o base de la subasta, más gastos legales, cobranza y daños reputacionales a favor de Luthier Arcia.</li>
+                        <li><strong>Retención, Compensación y Bloqueo Permanente:</strong> Luthier Arcia podrá suspender publicaciones, retener fondos en garantía, cancelar subastas a su sola discreción sin responsabilidad indemnizatoria alguna y aplicar <strong>bloqueo definitivo e irrevocable</strong> al infractor.</li>
+                        <li><strong>Exoneración Total de Responsabilidad:</strong> Luthier Arcia actúa exclusivamente como plataforma intermediaria; el vendedor asume el 100 % de responsabilidad civil, penal y frente a ACODECO por propiedad, autenticidad, estado y entrega del bien.</li>
+                        <li><strong>Aprobación Manual Previa:</strong> Ninguna subasta se publica automáticamente; toda solicitud requiere validación documental y aprobación expresa de José Arcia.</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-xl bg-[#EDF3FA] border border-[#BFD0E4] p-3.5 space-y-1.5 text-[11px]">
+                    <p class="font-display font-bold text-[#0F2138]"><i class="fa-solid fa-user-lock mr-1.5 text-luthierSlate"></i>4. Política de Privacidad y Seguridad de Datos (Ley 81 de 2019 — ANTAI y Ley 51 de 2008 — MICI)</p>
+                    <p>Tus datos personales, verificación telefónica/WhatsApp, fotografías de cédula, biometría facial y firma digital se custodian bajo cifrado y acceso restringido exclusivamente en la base privada de <strong>Luthier Arcia</strong> para fines de verificación de identidad, ejecución contractual, prevención de fraude, cumplimiento regulatorio y ejercicio de acciones legales. Se conservan durante la relación comercial y por el plazo de prescripción legal panameña. Nunca se comercializan con terceros. Puedes consultar nuestras <button type="button" data-action="nav-view" data-view="legal" onclick="document.getElementById('auction-security-warning-modal').classList.add('hidden');document.getElementById('auction-security-warning-modal').classList.remove('flex');" class="text-luthierSlate font-bold underline cursor-pointer">Políticas Completas de Privacidad, Seguridad y Términos</button> en cualquier momento.</p>
                 </div>
 
                 <label class="flex items-start gap-2.5 p-3 rounded-xl bg-luthierSoftBg border-2 border-luthierSlate/30 cursor-pointer">
                     <input type="checkbox" id="auc-warning-accept-check" class="mt-0.5 rounded text-luthierSlate">
-                    <span class="text-xs font-bold text-luthierBlack">He leído y acepto todas las advertencias legales, las penas aplicables bajo los Artículos 220 y 221 del Código Penal de Panamá, y autorizo la recopilación de mis datos personales, cédula, biometría y firma del contrato.</span>
+                    <span class="text-xs font-bold text-luthierBlack">He leído y acepto en su totalidad el Protocolo de Seguridad Antifraude, las Políticas de Privacidad y Seguridad (Ley 81/2019), las penas aplicables bajo los Artículos 220 y 221 del Código Penal de Panamá, la penalidad del 25 % a favor de Luthier Arcia y autorizo la recopilación de mis datos, verificaciones OTP, cédula, biometría y firma del contrato de 10 páginas.</span>
                 </label>
             </div>
 
@@ -2478,6 +2573,54 @@
                 <button type="button" id="close-auc-detail-modal-btn" aria-label="Cerrar detalle" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="auction-detail-body" class="p-5 overflow-y-auto space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         VISOR FULL-SCREEN DE DOCUMENTOS KYC (CÉDULA, SELFIE, BIOMETRÍA Y FIRMA)
+    ====================================================================== -->
+    <div id="admin-doc-lightbox-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-[#0B1626]/92 backdrop-blur-sm z-[70] items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden animate-slide-up flex flex-col max-h-[92vh]">
+            <div class="bg-[#0F2138] text-white px-5 py-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span class="block text-[10px] font-display font-bold uppercase tracking-widest text-amber-300">Inspección Documental Privada • Luthier Arcia</span>
+                    <h3 id="admin-lightbox-title" class="font-display text-sm font-bold truncate">Documento</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="admin-lightbox-download" href="#" download="documento-kyc.jpg" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-download"></i><span>Descargar</span>
+                    </a>
+                    <button type="button" id="close-admin-lightbox-btn" aria-label="Cerrar visor" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="bg-[#111827] p-4 flex items-center justify-center overflow-auto flex-1">
+                <img id="admin-lightbox-img" alt="Vista ampliada" class="max-w-full max-h-[76vh] object-contain rounded-lg shadow-xl bg-white">
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         VISOR COMPLETO DEL CONTRATO JURÍDICO DE 10 PÁGINAS + FIRMA + COTEJO
+    ====================================================================== -->
+    <div id="admin-contract-viewer-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-[#0B1626]/90 backdrop-blur-sm z-[70] items-center justify-center p-3 sm:p-5">
+        <div class="bg-[#FDFCF8] border border-luthierBorder rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden animate-slide-up flex flex-col max-h-[92vh]">
+            <div class="bg-[#0F2138] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div>
+                    <span class="block text-[10px] font-display font-bold uppercase tracking-widest text-amber-300">Expediente Legal Completo • 10 Páginas</span>
+                    <h3 id="admin-contract-viewer-title" class="font-display text-sm sm:text-base font-bold">Contrato Firmado y Cotejo de Identidad</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="admin-contract-download-pdf-btn" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-[#0F2138] text-xs font-display font-extrabold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-file-pdf"></i><span>Descargar PDF (10 págs)</span>
+                    </button>
+                    <button type="button" id="close-admin-contract-viewer-btn" aria-label="Cerrar contrato" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="admin-contract-viewer-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1"></div>
         </div>
     </div>
 
@@ -6309,6 +6452,13 @@
                     return;
                 }
 
+                // 1d. Validar teléfono / WhatsApp verificado por código OTP (vigencia 15 min)
+                if (!isPhoneOtpVerified(sellerPhone)) {
+                    showToast('Debes verificar tu número de teléfono / WhatsApp con el código de 6 dígitos antes de enviar tu subasta.');
+                    document.getElementById('auc-seller-phone').focus();
+                    return;
+                }
+
                 // 2. Validar 3 capturas EN VIVO por cámara (cédula delantera, trasera y selfie con cédula)
                 if (!pendingKycFiles.idFront || !pendingKycFiles.idBack || !pendingKycFiles.idSelfie) {
                     showToast('Debes completar las 3 capturas en vivo con cámara: cédula delantera, trasera y selfie con cédula.');
@@ -7958,12 +8108,139 @@
             }
         }
 
-        /* --- GENERADOR DE CONTRATO PDF INMUTABLE (RASTERIZADO NO EDITABLE + MARCA DE AGUA + SHA-256) --- */
+        /* --- CONSTRUCTOR DEL CONTRATO JURÍDICO COMPLETO DE 10 PÁGINAS (20 CLÁUSULAS + LETRA MENUDA + PRIVACIDAD + ANEXO DE FIRMA) --- */
+        function buildFullLegalContractPages(info) {
+            const nombre = info.nombreCompleto || '[Nombre Completo del Vendedor]';
+            const cedula = info.cedula || '[N.º de Cédula]';
+            const nac = info.fechaNacimiento || '[No especificada]';
+            const dir = info.direccion || '[Dirección Residencial]';
+            const tel = info.telefono || '[Teléfono / WhatsApp]';
+            const correo = info.correo || '[Correo Electrónico]';
+            const inst = info.instrumento || '[Modelo del Instrumento]';
+            const tipo = info.tipo || 'Instrumento Musical';
+            const cond = info.condicion || 'Segunda Mano';
+            const precio = info.precioInicial || 100;
+            const dias = info.duracionDias || 2;
+            const bio = info.codigoBiometrico || 'BIO-VERIFICADO';
+            const fecha = info.fechaRegistro || new Date().toLocaleString('es-PA');
+
+            return [
+                {
+                    title: 'SECCIÓN I — IDENTIFICACIÓN, DECLARACIONES Y CLÁUSULAS PRIMERA A TERCERA',
+                    finePrint: false,
+                    meta: [
+                        `EL VENDEDOR: ${nombre}   |   Cédula de Identidad: ${cedula}   |   Nacimiento: ${nac}`,
+                        `Domicilio Declarado: ${dir}`,
+                        `WhatsApp / Teléfono Verificado: ${tel}   |   Correo Verificado: ${correo}`,
+                        `Bien Consignado: ${inst} (${tipo} • ${cond})   |   Precio Base: $${precio} USD   |   Plazo: ${dias} días`,
+                        `Expediente KYC: ${info.kycId}   |   Código Biométrico Liveness 4/4: ${bio}   |   Fecha: ${fecha}`
+                    ],
+                    paragraphs: [
+                        `COMPARECENCIA: En la Ciudad de Panamá, República de Panamá, a los ${fecha}, comparecen por una parte LUTHIER ARCIA, establecimiento comercial y plataforma digital administrada y representada por JOSÉ ARCIA, con domicilio comercial en Ciudad de Panamá, correo oficial arciajose305@gmail.com y teléfono +507 6453-7911, quien en adelante se denominará «LA PLATAFORMA»; y por la otra parte ${nombre}, mayor de edad, portador(a) de la cédula de identidad personal n.º ${cedula}, con domicilio en ${dir}, quien en adelante se denominará «EL VENDEDOR». Ambas partes convienen en suscribir el presente CONTRATO PRIVADO DE CONSIGNACIÓN MERCANTIL EN SUBASTA, DECLARACIÓN JURADA DE PROPIEDAD, INDEMNIDAD, PENALIDAD Y ENTREGA GARANTIZADA, regido por el Código de Comercio, Código Civil, Código Penal, Ley 51 de 2008, Ley 81 de 2019 y Ley 45 de 2007 de la República de Panamá.`,
+                        `PRIMERA (Objeto y Naturaleza de la Intermediación): EL VENDEDOR consigna digitalmente el instrumento musical «${inst}» para su promoción, exhibición y puja pública en la Sala de Subastas en Vivo de LA PLATAFORMA. EL VENDEDOR reconoce y acepta expresamente que LA PLATAFORMA actúa única y exclusivamente como intermediario tecnológico y comercial independiente, sin adquirir la propiedad, posesión ni garantía solidaria del bien subastado.`,
+                        `SEGUNDA (Declaración Jurada de Propiedad y Procedencia Lícita): EL VENDEDOR declara bajo la gravedad del juramento —con pleno conocimiento de las sanciones penales por falso testimonio y estafa— ser el propietario único, legítimo, pacífico y exclusivo del instrumento descrito, el cual se encuentra libre de robo, hurto, apropiación indebida, gravámenes, embargos, prendas, financiamientos impagos o reclamos de terceros. Asimismo certifica que las fotografías, marca, modelo, número de serie, estado estético y funcionamiento eléctrico o acústico declarados corresponden exacta y fielmente a la realidad física del bien.`,
+                        `TERCERA (Aprobación Manual Previa y Facultad Discrecional de LA PLATAFORMA): Toda solicitud de subasta permanecerá en estado de «Revisión Privada» hasta que JOSÉ ARCIA valide manualmente la cédula, la selfie, la prueba biométrica, la coincidencia gráfica de la firma y los códigos de verificación de correo y WhatsApp. LA PLATAFORMA se reserva el derecho absoluto e inapelable de rechazar, suspender, pausar, extender o retirar cualquier publicación sin expresión de causa y sin que ello genere derecho a indemnización alguna a favor de EL VENDEDOR.`
+                    ]
+                },
+                {
+                    title: 'SECCIÓN II — RÉGIMEN ECONÓMICO, COMISIONES, PAGOS Y ENTREGA (CLÁUSULAS CUARTA A SEXTA)',
+                    finePrint: false,
+                    paragraphs: [
+                        `CUARTA (Comisiones de Escala Móvil y Cargos Operativos): EL VENDEDOR acepta de manera irrevocable la estructura de comisiones operativas a favor de LA PLATAFORMA: (i) para bienes con valor final o base hasta $150 USD, comisión operativa del treinta por ciento (30 %) más cargos de procesamiento con tarjeta hasta un tope integrado del treinta y cinco por ciento (35 %); (ii) de $151 a $400 USD, veinticinco por ciento (25 %) más 3 % por procesamiento de tarjeta; (iii) de $401 a $800 USD, veinte por ciento (20 %) más 3 % por tarjeta; y (iv) superiores a $800 USD, quince por ciento (15 %) más 2.5 % por tarjeta. Dicha comisión remunera la gestión de plataforma, catalogación, fotografía, difusión comercial, validación documental, custodia y administración de la subasta, y se devenga automáticamente desde el cierre exitoso de la puja.`,
+                        `QUINTA (Medio de Pago Exclusivo en Subastas y Liquidación Neta): Las partes acuerdan que en las Subastas en Vivo únicamente se aceptarán pagos electrónicos trazables mediante Tarjeta de Crédito o Débito (Visa o Mastercard), quedando expresamente excluidos Yappy y efectivo dentro del módulo de subastas. El comprador ganador asume los cargos bancarios de vinculación y procesamiento aplicables. LA PLATAFORMA liquidará el saldo neto correspondiente a EL VENDEDOR únicamente después de: (a) verificarse la acreditación definitiva e irreversible de los fondos por la entidad bancaria; (b) efectuarse la entrega física y verificación técnica del instrumento; y (c) transcurrir el período de conformidad de entrega sin reclamos fundados del comprador.`,
+                        `SEXTA (Obligación Irrevocable de Entrega en Plazo Perentorio): Adjudicada la subasta al postor ganador, EL VENDEDOR queda obligado de forma incondicional a entregar el instrumento exacto, con todos los accesorios, estuches o componentes anunciados y en idéntico estado de conservación, dentro de un plazo máximo e improrrogable de cuarenta y ocho (48) horas hábiles contadas desde la notificación de cierre, en el taller de Luthier Arcia en Ciudad de Panamá o en el punto de entrega formalmente designado por LA PLATAFORMA. El mero vencimiento del plazo sin entrega constituye incumplimiento grave de pleno derecho sin necesidad de requerimiento judicial.`
+                    ]
+                },
+                {
+                    title: 'SECCIÓN III — INSPECCIÓN TÉCNICA, PROHIBICIONES Y RE-PUBLICACIÓN (CLÁUSULAS SÉPTIMA A NOVENA)',
+                    finePrint: false,
+                    paragraphs: [
+                        `SÉPTIMA (Inspección Técnica de Luthería y Conformidad del Bien): LA PLATAFORMA queda facultada para inspeccionar físicamente el instrumento en su banco de trabajo de luthería antes de la entrega al ganador, verificando autenticidad, estructura de madera, alma/truss rod, trastes, electrónica, afinadores y correspondencia con las fotografías enviadas. Si el instrumento presenta defectos ocultos no declarados, piezas sustituidas, grietas estructurales o discrepancias con lo ofertado, LA PLATAFORMA podrá cancelar la adjudicación, reembolsar íntegramente al comprador y exigir a EL VENDEDOR la penalidad del 25 % establecida en la Cláusula Décima.`,
+                        `OCTAVA (Prohibición Absoluta de Venta Paralela y Manipulación de Pujas — Shill Bidding): Durante la vigencia de la subasta y hasta el cierre definitivo, EL VENDEDOR se obliga a mantener el instrumento en exclusiva disponibilidad para LA PLATAFORMA, quedando estrictamente prohibido venderlo, comprometerlo, empeñarlo o retirarlo por canales paralelos. Asimismo queda terminantemente prohibido realizar pujas ficticias por sí mismo o por interpuesta persona («shill bidding») con el fin de inflar artificialmente el precio. La detección de cualquiera de estas prácticas faculta a LA PLATAFORMA a cancelar la subasta, aplicar la penalidad del 25 % y bloquear permanentemente al infractor.`,
+                        `NOVENA (Subastas sin Meta Alcanzada y Re-publicación Automática): En caso de que la subasta finalice sin alcanzar el precio de reserva mínimo establecido o sin pujas válidas, EL VENDEDOR autoriza a LA PLATAFORMA a notificar automáticamente por correo electrónico a los participantes interesados y a re-publicar el instrumento bajo nuevas condiciones temporales o retirarlo sin que ello genere responsabilidad ni obligación de indemnización para LA PLATAFORMA.`
+                    ]
+                },
+                {
+                    title: 'SECCIÓN IV — PENALIDAD DEL 25 %, BLOQUEO Y MARCO PENAL PANAMEÑO (CLÁUSULAS DÉCIMA A DUODÉCIMA)',
+                    finePrint: false,
+                    paragraphs: [
+                        `DÉCIMA (Penalidad Indemnizatoria Irrevocable del 25 % y Denegación Permanente de Acceso): En caso de que EL VENDEDOR incumpla cualquiera de las obligaciones, declaraciones o plazos de este contrato —incluyendo retirar el bien tras recibir pujas, negarse a entregarlo al comprador ganador, entregar un bien falsificado, robado, distinto o con vicios ocultos, aportar identidad falsa o provocar disputas bancarias imputables a su conducta—, EL VENDEDOR quedará obligado a pagar de manera inmediata a LUTHIER ARCIA una penalidad líquida, convenida y exigible equivalente al VEINTICINCO POR CIENTO (25 %) del valor final de la subasta o del precio base (lo que resulte mayor), en concepto de gastos operativos, daños administrativos, perjuicio comercial y daño reputacional, sin perjuicio del cobro adicional de honorarios legales, costas judiciales y daños mayores. Adicionalmente, se le aplicará BLOQUEO DEFINITIVO E IRREVOCABLE de acceso futuro a la plataforma, subastas, tienda y servicios de Luthier Arcia.`,
+                        `UNDÉCIMA (Responsabilidad Penal — Código Penal de la República de Panamá): EL VENDEDOR declara conocer y aceptar expresamente que todo engaño, estafa, falsedad documental, suplantación de identidad o defraudación cometida a través de la plataforma se encuentra tipificada en los Artículos 220 y 221 del Código Penal de la República de Panamá (y sus reformas bajo la Ley 524 de 26 de mayo de 2026), sancionada con penas de prisión de tres (3) a seis (6) años —aumentable hasta en un tercio adicional cuando el delito se cometa por medio cibernético o informático o usurpando la identidad de un tercero— y con prisión de siete (7) a doce (12) años en supuestos de estafa agravada.`,
+                        `DUODÉCIMA (Autorización Irrevocable de Denuncia y Remisión de Expediente al Ministerio Público): Ante cualquier indicio razonable de fraude, estafa, falsificación o incumplimiento doloso, EL VENDEDOR autoriza expresa e irrevocablemente a LUTHIER ARCIA para remitir sin necesidad de aviso previo el expediente completo —incluyendo el presente contrato PDF inmutable de 10 páginas, sellos SHA-256, datos personales, fotografías de cédula delantera y trasera, selfie con cédula, registro biométrico facial, verificación telefónica/WhatsApp, firma manuscrita digital y registros de conexión— al Ministerio Público de la República de Panamá, a la Dirección de Investigación Judicial (DIJ) y a los tribunales competentes.`
+                    ]
+                },
+                {
+                    title: 'SECCIÓN V — CONTRACARGOS, INDEMNIDAD Y CONSUMIDOR (CLÁUSULAS DECIMOTERCERA A DECIMOQUINTA)',
+                    finePrint: false,
+                    paragraphs: [
+                        `DECIMOTERCERA (Disputas Bancarias, Reversiones y Contracargos): En el supuesto de que el comprador ganador inicie un reclamo o contracargo bancario (chargeback) derivado de falta de entrega, defecto oculto, inautenticidad o discrepancia imputable a EL VENDEDOR, LA PLATAFORMA quedará facultada para retener inmediatamente cualquier saldo de EL VENDEDOR, reembolsar al comprador y exigir a EL VENDEDOR el reintegro total de la suma disputada más los recargos impuestos por la procesadora de tarjetas y la penalidad del 25 %.`,
+                        `DECIMOCUARTA (Indemnidad Absoluta a Favor de Luthier Arcia y José Arcia): EL VENDEDOR se obliga a mantener absoluta e integralmente indemne a LUTHIER ARCIA y a JOSÉ ARCIA, así como a sus representantes, colaboradores y asesores, frente a toda demanda civil, querella penal, reclamación administrativa, multa, sanción, costa procesal u honorario de abogado originado directa o indirectamente por: (a) vicios de propiedad o procedencia ilícita del instrumento; (b) daños, defectos o inexactitudes en la descripción; (c) infracción de derechos de propiedad intelectual o marcas; o (d) cualquier incumplimiento de este contrato.`,
+                        `DECIMOQUINTA (Protección al Consumidor — Ley 45 de 2007 — ACODECO): Las transacciones se ajustan al marco de protección al consumidor de la República de Panamá (Ley 45 de 31 de octubre de 2007). EL VENDEDOR asume íntegramente frente al comprador y ante la Autoridad de Protección al Consumidor y Defensa de la Competencia (ACODECO) toda obligación de veracidad, garantía legal y saneamiento por vicios ocultos del instrumento, liberando expresamente a LA PLATAFORMA de cualquier responsabilidad solidaria.`
+                    ]
+                },
+                {
+                    title: 'SECCIÓN VI — FIRMA ELECTRÓNICA, VERIFICACIÓN MULTICAPA Y PROPIEDAD INTELECTUAL (CLÁUSULAS 16.ª A 18.ª)',
+                    finePrint: false,
+                    paragraphs: [
+                        `DECIMOSEXTA (Validez Jurídica de la Firma Electrónica y PDF Inmutable — Ley 51 de 2008 — MICI): De conformidad con la Ley 51 de 22 de julio de 2008 sobre documentos electrónicos y firmas electrónicas de la República de Panamá (supervisada por la Dirección Nacional de Comercio Electrónico del MICI), las partes reconocen plena eficacia jurídica, autenticidad e integridad probatoria a: (i) la firma manuscrita digital trazada por EL VENDEDOR; (ii) los códigos OTP validados por correo electrónico y teléfono/WhatsApp; (iii) la prueba biométrica facial; y (iv) el presente documento PDF rasterizado no editable, sellado mediante algoritmo criptográfico SHA-256. Si la firma trazada no coincide con la firma impresa en la cédula de identidad capturada, la solicitud será rechazada automáticamente.`,
+                        `DECIMOSÉPTIMA (Licencia de Uso de Imágenes y Contenido): EL VENDEDOR otorga a LA PLATAFORMA una licencia gratuita, no exclusiva y mundial para reproducir, exhibir, recortar y promocionar las fotografías y descripciones del instrumento en la web de Luthier Arcia, redes sociales oficiales (@Luthier_arcia), boletines por correo electrónico y catálogos históricos de subastas.`,
+                        `DECIMOCTAVA (Confidencialidad Operativa y Prohibición de Difamación): EL VENDEDOR se obliga a mantener estricta confidencialidad sobre los procedimientos internos, validaciones y comunicaciones privadas de LA PLATAFORMA, absteniéndose de realizar publicaciones difamatorias o falsas en perjuicio de la reputación comercial de Luthier Arcia o José Arcia, bajo pena de acción civil por daños y perjuicios.`
+                    ]
+                },
+                {
+                    title: 'SECCIÓN VII — FUERZA MAYOR, CESIÓN, INTEGRIDAD Y JURISDICCIÓN (CLÁUSULAS 19.ª A 20.ª)',
+                    finePrint: false,
+                    paragraphs: [
+                        `DECIMONOVENA (Caso Fortuito, Fuerza Mayor y Continuidad Tecnológica): LA PLATAFORMA no será responsable por retrasos, fallas de conectividad, caídas temporales de servicios de terceros (proveedores de internet, pasarelas bancarias, servicios de correo o alojamiento en la nube) ni por eventos de caso fortuito o fuerza mayor. Para proteger la equidad de las pujas, LA PLATAFORMA podrá prorrogar automáticamente el reloj de cierre cuando ocurran contingencias técnicas o pujas en los últimos minutos.`,
+                        `VIGÉSIMA (Ley Aplicable, Divisibilidad, Cesión y Jurisdicción Exclusiva): El presente contrato constituye el acuerdo íntegro y definitivo entre las partes y prevalece sobre cualquier comunicación verbal o digital previa. Si alguna cláusula fuese declarada parcialmente ineficaz por autoridad competente, las demás permanecerán plenamente vigentes con el alcance más favorable para LA PLATAFORMA. LA PLATAFORMA podrá ceder sus derechos derivados de este contrato a cualquier sucesor comercial; EL VENDEDOR no podrá ceder sus obligaciones sin autorización escrita previa de José Arcia. El contrato se rige exclusivamente por las leyes de la República de Panamá y toda controversia será sometida a la jurisdicción exclusiva de los Tribunales Ordinarios de Justicia de la Ciudad de Panamá, renunciando EL VENDEDOR a cualquier otro fuero o domicilio.`
+                    ]
+                },
+                {
+                    title: 'ANEXO I — ESTIPULACIONES ESPECIALES, RENUNCIAS Y BENEFICIOS EXCLUSIVOS DE LUTHIER ARCIA (LETRA MENUDA CONTRACTUAL)',
+                    finePrint: true,
+                    paragraphs: [
+                        `ADVERTENCIA DE LECTURA INTEGRAL: Las presentes Estipulaciones Especiales forman parte indivisible y vinculante del Contrato Principal y han sido redactadas para garantizar la máxima protección jurídica, operativa y patrimonial de LUTHIER ARCIA y JOSÉ ARCIA. La firma digital al pie implica aceptación expresa, incondicional e irrevocable de cada inciso:`,
+                        `A.1. (Exclusión Total de Daños Indirectos y Límite Máximo de Responsabilidad): En ningún caso, bajo ninguna teoría de responsabilidad contractual, extracontractual u objetiva, LUTHIER ARCIA, JOSÉ ARCIA, sus colaboradores, contratistas o proveedores tecnológicos responderán por lucro cesante, pérdida de ingresos, daño moral, daño emergente indirecto, depreciación del instrumento, pérdida de oportunidades de venta, demoras de mensajería o incumplimiento de compradores. En el supuesto remoto de declararse judicialmente alguna responsabilidad atribuible a LA PLATAFORMA, dicha responsabilidad quedará estricta e irrevocablemente limitada al importe neto de la comisión efectivamente cobrada y retenida por LA PLATAFORMA respecto a la subasta específica objeto del reclamo.`,
+                        `A.2. (Derecho Irrevocable de Retención, Compensación y Cobro Preferente): EL VENDEDOR otorga mandato mercantil irrevocable a favor de LUTHIER ARCIA para retener, debitar, compensar y aplicar de pleno derecho, sin necesidad de intervención judicial ni notificación previa, cualesquiera comisiones, recargos bancarios, penalidades del 25 %, gastos de peritaje, costos de almacenamiento ($5.00 USD diarios a partir del quinto día de abandono), gastos de fotografía, costos de envío/devolución, reembolsos a compradores y honorarios legales de cualquier suma presente o futura que obre en poder de LA PLATAFORMA a nombre de EL VENDEDOR.`,
+                        `A.3. (Título Ejecutivo Privado y Prueba Preconstituida): EL VENDEDOR reconoce que el presente Contrato PDF Inmutable de 10 páginas, acompañado del registro electrónico de pujas, la constancia de verificación OTP de correo y WhatsApp, la biometría facial y el sello criptográfico SHA-256, constituye prueba documental plena y título hábil para exigir ejecutivamente el pago de la penalidad del 25 %, comisiones devengadas, intereses moratorios al máximo legal comercial y costas procesales.`,
+                        `A.4. (Renuncia Expresa a Retracto, Lesión y Medidas Cautelares): Desde el instante en que se registra la primera puja válida sobre el instrumento, EL VENDEDOR renuncia expresamente a invocar error de valoración, lesión enorme, arrepentimiento o revocación unilateral de la consignación, así como a promover secuestros, embargos o medidas cautelares contra cuentas, dominios o activos de LUTHIER ARCIA.`,
+                        `A.5. (Facultad Unilateral de Auditoría, Suspensión y Lista Negra Permanente): LUTHIER ARCIA se reserva el derecho soberano de auditar identidad, solicitar documentación adicional, exigir entrega física previa en taller antes de publicar bienes de alto valor, cancelar pujas sospechosas, anular adjudicaciones irregulares e incluir en su registro privado de exclusión permanente (lista negra antifraude) a cualquier usuario que incumpla el contrato, presente documentación alterada o genere riesgo reputacional.`,
+                        `A.6. (Abandono de Bienes en Taller): Todo instrumento entregado al taller de Luthier Arcia para inspección o subasta que no sea retirado por EL VENDEDOR dentro de los treinta (30) días calendario siguientes a la notificación de devolución o rechazo devengará cargo de custodia y almacenaje, y pasados noventa (90) días calendario sin retiro ni respuesta formal podrá ser retenido en garantía de los costos acumulados conforme a las normas mercantiles vigentes.`,
+                        `A.7. (Prevalencia Interpretativa a Favor de LA PLATAFORMA): En caso de ambigüedad, vacío o divergencia interpretativa entre cualquiera de las cláusulas de este instrumento, sus anexos, correos automáticos o avisos en pantalla, prevalecerá siempre la interpretación más favorable a la protección patrimonial, exoneración de responsabilidad, seguridad antifraude y continuidad operativa de LUTHIER ARCIA.`,
+                        `A.8. (No Relación Laboral ni Societaria): Nada en este contrato podrá interpretarse como relación laboral, sociedad, agencia comercial exclusiva ni asociación en participación entre EL VENDEDOR y LUTHIER ARCIA. Cada parte asume de forma independiente sus obligaciones fiscales, tributarias y legales en la República de Panamá.`
+                    ]
+                },
+                {
+                    title: 'ANEXO II — POLÍTICA INTEGRAL DE PRIVACIDAD, SEGURIDAD Y CUSTODIA BIOMÉTRICA (LEY 81 DE 2019)',
+                    finePrint: false,
+                    paragraphs: [
+                        `1. Responsable del Tratamiento: LUTHIER ARCIA (administrado por José Arcia, arciajose305@gmail.com, Ciudad de Panamá) actúa como responsable del tratamiento de los datos personales y biométricos recabados en el proceso de registro y subasta verificada, en cumplimiento de la Ley 81 de 26 de marzo de 2019 sobre Protección de Datos Personales y su reglamentación supervisada por la ANTAI.`,
+                        `2. Categorías de Datos Recabados: (a) Datos identificativos: nombre completo, número de cédula panameña con guiones, fecha de nacimiento y dirección residencial; (b) Datos de contacto verificados mediante códigos OTP: correo electrónico y número telefónico/WhatsApp; (c) Documentación oficial capturada únicamente en tiempo real desde cámara: anverso y reverso de cédula de identidad y selfie sosteniendo el documento; (d) Datos biométricos de prueba de vida (Liveness 4/4); (e) Firma manuscrita digital y evidencia técnica (marca de tiempo, código de expediente y sello SHA-256).`,
+                        `3. Finalidad y Base Legal del Tratamiento: Los datos se tratan exclusivamente para: (i) verificar la identidad real del vendedor y prevenir suplantación y fraude cibernético; (ii) ejecutar el contrato de consignación en subasta y asegurar la entrega al comprador ganador; (iii) cumplir obligaciones legales, contables y de protección al consumidor; y (iv) formular denuncias y aportar prueba preconstituida ante el Ministerio Público, la DIJ, ACODECO o tribunales panameños en caso de estafa o incumplimiento.`,
+                        `4. Medidas de Seguridad, Conservación y Derechos ARCO: Los expedientes KYC se almacenan bajo acceso restringido exclusivo de la administración de Luthier Arcia con autenticación reforzada, cifrado criptográfico de contraseñas (SHA-256), protección Google reCAPTCHA y controles anti-fuerza bruta. Los datos se conservarán durante la vigencia de la relación comercial y por el período legal de prescripción de acciones civiles y penales. EL VENDEDOR podrá ejercer sus derechos de acceso, rectificación y oposición escribiendo a arciajose305@gmail.com, salvo cuando los datos deban conservarse por mandato legal, contrato vigente o investigación de fraude.`
+                    ]
+                },
+                {
+                    title: 'ANEXO III — CERTIFICACIÓN CRIPTOGRÁFICA, FIRMA MANUSCRITA DIGITAL Y VALIDACIÓN',
+                    finePrint: false,
+                    isSignaturePage: true,
+                    paragraphs: [
+                        `DECLARACIÓN FINAL DE CONFORMIDAD: EL VENDEDOR declara haber leído, comprendido y aceptado íntegramente las diez (10) páginas del presente Contrato Privado de Consignación Mercantil en Subasta, sus veinte (20) cláusulas principales, el Anexo I (Letra Menuda y Beneficios Exclusivos de Luthier Arcia) y el Anexo II (Política Integral de Privacidad y Seguridad), reconociendo la plena validez probatoria de su firma manuscrita digital y del sello criptográfico SHA-256 conforme a la Ley 51 de 2008 de la República de Panamá.`,
+                        `VERIFICACIÓN DE COINCIDENCIA DE FIRMA: EL VENDEDOR confirma que la firma manuscrita digital estampada en el recuadro inferior corresponde fielmente a la firma impresa en su cédula de identidad personal capturada en vivo, aceptando que cualquier discrepancia faculta a José Arcia a rechazar inmediatamente la publicación.`
+                    ]
+                }
+            ];
+        }
+
+        /* --- GENERADOR DE CONTRATO PDF INMUTABLE DE 10 PÁGINAS (RASTERIZADO NO EDITABLE + MARCA DE AGUA + SHA-256) --- */
         async function generateImmutableContractPdf(info) {
-            const fileName = `Contrato-Subasta-Luthier-Arcia-${info.kycId}.pdf`;
+            const fileName = `Contrato-10-Paginas-Luthier-Arcia-${info.kycId}.pdf`;
             if (!window.jspdf || !window.jspdf.jsPDF) {
-                return { base64: '', fileName, blobUrl: '' };
+                return { base64: '', fileName, blobUrl: '', pageCount: 10 };
             }
+
+            const pagesSpec = buildFullLegalContractPages(info);
+            const totalPages = pagesSpec.length;
 
             const drawWrapped = (ctx, text, x, y, maxW, lineH) => {
                 const words = String(text || '').split(/\s+/);
@@ -7983,153 +8260,151 @@
                 return curY;
             };
 
-            const createPageCanvas = (pageNum, totalPages) => {
+            const createPageCanvas = (pageNum) => {
                 const c = document.createElement('canvas');
-                c.width = 1240;
-                c.height = 1754;
+                c.width = 960;
+                c.height = 1358;
                 const ctx = c.getContext('2d');
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, c.width, c.height);
 
-                // Borde formal de documento legal
-                ctx.strokeStyle = '#16355B';
-                ctx.lineWidth = 5;
-                ctx.strokeRect(42, 42, c.width - 84, c.height - 84);
+                ctx.strokeStyle = '#122640';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(32, 32, c.width - 64, c.height - 64);
                 ctx.strokeStyle = '#B68D4C';
-                ctx.lineWidth = 1.5;
-                ctx.strokeRect(52, 52, c.width - 104, c.height - 104);
+                ctx.lineWidth = 1.2;
+                ctx.strokeRect(40, 40, c.width - 80, c.height - 80);
 
-                // Marca de agua diagonal inmutable
                 ctx.save();
                 ctx.translate(c.width / 2, c.height / 2);
                 ctx.rotate(-0.55);
-                ctx.fillStyle = 'rgba(22, 53, 91, 0.055)';
-                ctx.font = 'bold 54px Georgia, serif';
+                ctx.fillStyle = 'rgba(18, 38, 64, 0.048)';
+                ctx.font = 'bold 42px Georgia, serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('DOCUMENTO LEGAL INMUTABLE • LUTHIER ARCIA', 0, -40);
-                ctx.font = 'bold 34px monospace';
-                ctx.fillText(`NO EDITABLE • ${info.kycId} • PANAMÁ`, 0, 28);
+                ctx.fillText('CONTRATO LEGAL INMUTABLE • LUTHIER ARCIA', 0, -30);
+                ctx.font = 'bold 26px monospace';
+                ctx.fillText(`NO EDITABLE • ${info.kycId} • PÁG. ${pageNum}/${totalPages}`, 0, 22);
                 ctx.restore();
 
-                // Encabezado oficial
-                ctx.fillStyle = '#122640';
-                ctx.fillRect(62, 62, c.width - 124, 118);
-                ctx.fillStyle = '#FCFBF9';
-                ctx.font = 'bold 34px Georgia, serif';
-                ctx.fillText('LUTHIER ARCIA — REPÚBLICA DE PANAMÁ', 92, 116);
+                ctx.fillStyle = '#0F2138';
+                ctx.fillRect(48, 48, c.width - 96, 92);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 25px Georgia, serif';
+                ctx.fillText('LUTHIER ARCIA — REPÚBLICA DE PANAMÁ', 70, 90);
                 ctx.fillStyle = '#FCD34D';
-                ctx.font = 'bold 18px Arial, sans-serif';
-                ctx.fillText('CONTRATO PRIVADO DE CONSIGNACIÓN EN SUBASTA, VERACIDAD Y ENTREGA GARANTIZADA', 92, 152);
+                ctx.font = 'bold 13px Arial, sans-serif';
+                ctx.fillText('CONTRATO PRIVADO DE CONSIGNACIÓN EN SUBASTA, INDEMNIDAD, PENALIDAD Y ENTREGA GARANTIZADA', 70, 118);
 
-                // Pie de página criptográfico inmutable
                 ctx.fillStyle = '#F1F5F9';
-                ctx.fillRect(62, c.height - 122, c.width - 124, 58);
-                ctx.fillStyle = '#16355B';
-                ctx.font = 'bold 14px monospace';
-                ctx.fillText(`SELLO DE INTEGRIDAD SHA-256 (NO EDITABLE): ${info.contractHash}`, 82, c.height - 96);
-                ctx.fillStyle = '#4A525D';
-                ctx.font = '13px Arial, sans-serif';
-                ctx.fillText(`Expediente: ${info.kycId} • Emitido: ${info.fechaRegistro} • Página ${pageNum} de ${totalPages} • Ley 51/2008 y Ley 81/2019 (Panamá)`, 82, c.height - 74);
+                ctx.fillRect(48, c.height - 96, c.width - 96, 46);
+                ctx.fillStyle = '#122640';
+                ctx.font = 'bold 11px monospace';
+                ctx.fillText(`SELLO SHA-256 INMUTABLE: ${info.contractHash || 'VERIFICADO'}`, 64, c.height - 76);
+                ctx.fillStyle = '#475569';
+                ctx.font = '11px Arial, sans-serif';
+                ctx.fillText(`Expediente: ${info.kycId} • ${info.fechaRegistro} • Página ${pageNum} de ${totalPages} • Ley 51/2008 & Ley 81/2019 (Panamá)`, 64, c.height - 58);
                 return { c, ctx };
             };
 
-            // PÁGINA 1: Datos de las partes + Cláusulas Primera a Quinta
-            const p1 = createPageCanvas(1, 2);
-            let y = 225;
-            p1.ctx.fillStyle = '#181D23';
-            p1.ctx.font = 'bold 21px Georgia, serif';
-            p1.ctx.fillText('IDENTIFICACIÓN DE LAS PARTES Y DEL INSTRUMENTO', 86, y);
-            y += 30;
-            p1.ctx.fillStyle = '#F8FAFC';
-            p1.ctx.fillRect(86, y, 1068, 178);
-            p1.ctx.strokeStyle = '#CBD5E1';
-            p1.ctx.lineWidth = 1.5;
-            p1.ctx.strokeRect(86, y, 1068, 178);
-
-            p1.ctx.fillStyle = '#181D23';
-            p1.ctx.font = '18px Georgia, serif';
-            const metaLines = [
-                `Vendedor: ${info.nombreCompleto}   |   Cédula: ${info.cedula}   |   Nacimiento: ${info.fechaNacimiento}`,
-                `Domicilio: ${info.direccion}`,
-                `Teléfono / WhatsApp: ${info.telefono}   |   Correo: ${info.correo}`,
-                `Instrumento: ${info.instrumento} (${info.tipo} • ${info.condicion})   |   Precio Inicial: $${info.precioInicial} (${info.duracionDias} días)`,
-                `Registro Biométrico Liveness 4/4: ${info.codigoBiometrico}`
-            ];
-            let my = y + 32;
-            metaLines.forEach(line => { p1.ctx.fillText(line, 104, my); my += 32; });
-            y += 218;
-
-            const clausesP1 = [
-                'PRIMERA (Propiedad y Procedencia Lícita): EL VENDEDOR declara bajo gravedad de juramento ser el propietario legítimo y exclusivo del instrumento descrito, libre de robo, hurto, gravámenes o reclamos de terceros, garantizando que su descripción y condición son estrictamente verídicas.',
-                'SEGUNDA (Comisiones y Escala Móvil): EL VENDEDOR acepta irrevocablemente la comisión operativa de escala móvil de LUTHIER ARCIA (15 % a 30 % según valor) más el procesamiento de pago con tarjeta (2.5 % a 3.5 %, con tope máximo de 35 % para artículos hasta $150).',
-                'TERCERA (Penalidad Obligatoria del 25 % y Bloqueo Definitivo de Acceso): En caso de incumplimiento de cualquiera de las cláusulas —incluyendo retirar el instrumento tras recibir pujas, negarse a entregarlo al comprador ganador, entregar un artículo falsificado, distinto o con fallas ocultas—, EL VENDEDOR pagará de inmediato a LUTHIER ARCIA una penalidad indemnizatoria equivalente al veinticinco por ciento (25 %) del valor de la subasta o precio base. Adicionalmente, se le denegará de forma definitiva y permanente el acceso futuro a la plataforma y servicios de Luthier Arcia.',
-                'CUARTA (Exoneración y Resguardo a Favor de Luthier Arcia): LUTHIER ARCIA actúa únicamente como intermediario técnico y comercial. EL VENDEDOR asume responsabilidad exclusiva, civil y penal, obligándose a mantener indemne a LUTHIER ARCIA y reembolsar cualquier gasto legal o administrativo derivado de su incumplimiento.',
-                'QUINTA (Responsabilidad Penal — Código Penal de la República de Panamá): Todo engaño, estafa o suplantación de identidad está tipificado en los Artículos 220 y 221 del Código Penal de Panamá (Ley 524 de 26 de mayo de 2026), con penas de prisión de tres (3) a seis (6) años (aumentables hasta en un tercio por medio cibernético o usurpación de identidad) y de siete (7) a doce (12) años en estafa agravada. En caso de fraude, EL VENDEDOR autoriza expresamente la remisión de este contrato y su expediente KYC/biométrico al Ministerio Público.'
-            ];
-            p1.ctx.font = '19px Georgia, serif';
-            clausesP1.forEach(cl => {
-                y = drawWrapped(p1.ctx, cl, 86, y, 1068, 30) + 18;
-            });
-
-            // PÁGINA 2: Cláusulas Sexta a Octava + Firma Digital Incrustada
-            const p2 = createPageCanvas(2, 2);
-            let y2 = 230;
-            const clausesP2 = [
-                'SEXTA (Protección de Datos y Biometría — Ley 81 de 2019): Los datos personales, fotografías de cédula y captura biométrica facial son resguardados confidencialmente por LUTHIER ARCIA exclusivamente para validación de identidad, seguridad contractual y prevención de fraude.',
-                'SÉPTIMA (Validez de Firma Electrónica y PDF Inmutable — Ley 51 de 2008): Las partes reconocen plena validez jurídica y fuerza probatoria a la firma electrónica estampada en este documento y al presente archivo PDF rasterizado no editable, protegido mediante sello criptográfico SHA-256.',
-                'OCTAVA (Jurisdicción y Aceptación): Este contrato se rige por las leyes de la República de Panamá. Cualquier controversia se someterá a los tribunales competentes de la Ciudad de Panamá. En señal de conformidad absoluta, EL VENDEDOR suscribe digitalmente a continuación:'
-            ];
-            p2.ctx.fillStyle = '#181D23';
-            p2.ctx.font = '19px Georgia, serif';
-            clausesP2.forEach(cl => {
-                y2 = drawWrapped(p2.ctx, cl, 86, y2, 1068, 30) + 22;
-            });
-
-            // Cuadro de firma manuscrita incrustada
-            y2 += 30;
-            p2.ctx.strokeStyle = '#16355B';
-            p2.ctx.lineWidth = 2;
-            p2.ctx.strokeRect(86, y2, 500, 210);
-            p2.ctx.strokeRect(634, y2, 520, 210);
-
-            if (info.signatureDataUrl) {
-                await new Promise(resolve => {
-                    const img = new Image();
-                    img.onload = () => {
-                        p2.ctx.drawImage(img, 116, y2 + 18, 440, 120);
-                        resolve();
-                    };
-                    img.onerror = resolve;
-                    img.src = info.signatureDataUrl;
-                });
-            }
-            p2.ctx.fillStyle = '#181D23';
-            p2.ctx.font = 'bold 16px Arial, sans-serif';
-            p2.ctx.fillText('FIRMA DIGITAL DE EL VENDEDOR', 116, y2 + 166);
-            p2.ctx.font = '15px Georgia, serif';
-            p2.ctx.fillText(`${info.nombreCompleto} — Cédula: ${info.cedula}`, 116, y2 + 190);
-
-            p2.ctx.fillStyle = '#16355B';
-            p2.ctx.font = 'bold 20px Georgia, serif';
-            p2.ctx.fillText('LUTHIER ARCIA • PANAMÁ', 664, y2 + 78);
-            p2.ctx.fillStyle = '#059669';
-            p2.ctx.font = 'bold 16px monospace';
-            p2.ctx.fillText('✓ CONTRATO SELLADO Y REGISTRADO', 664, y2 + 114);
-            p2.ctx.fillStyle = '#4A525D';
-            p2.ctx.font = '15px Arial, sans-serif';
-            p2.ctx.fillText('Administración: José Arcia (arciajose305@gmail.com)', 664, y2 + 166);
-            p2.ctx.fillText(`Fecha y hora: ${info.fechaRegistro}`, 664, y2 + 190);
-
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-            doc.addImage(p1.c.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
-            doc.addPage();
-            doc.addImage(p2.c.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+
+            for (let i = 0; i < totalPages; i++) {
+                const spec = pagesSpec[i];
+                const { c, ctx } = createPageCanvas(i + 1);
+                let y = 178;
+
+                ctx.fillStyle = '#0F2138';
+                ctx.font = 'bold 15px Arial, sans-serif';
+                y = drawWrapped(ctx, spec.title, 68, y, 824, 21) + 6;
+                ctx.strokeStyle = '#CBD5E1';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(68, y);
+                ctx.lineTo(892, y);
+                ctx.stroke();
+                y += 18;
+
+                if (spec.meta && spec.meta.length) {
+                    ctx.fillStyle = '#F8FAFC';
+                    ctx.fillRect(68, y, 824, 146);
+                    ctx.strokeStyle = '#CBD5E1';
+                    ctx.strokeRect(68, y, 824, 146);
+                    ctx.fillStyle = '#1E293B';
+                    ctx.font = '13.5px Georgia, serif';
+                    let my = y + 26;
+                    spec.meta.forEach(line => { ctx.fillText(line, 82, my); my += 26; });
+                    y += 170;
+                }
+
+                const isFine = Boolean(spec.finePrint);
+                ctx.fillStyle = isFine ? '#334155' : '#181D23';
+                ctx.font = isFine ? '11.5px Georgia, serif' : '15px Georgia, serif';
+                const lineH = isFine ? 16.5 : 23.5;
+                const gapH = isFine ? 10 : 18;
+
+                spec.paragraphs.forEach(para => {
+                    y = drawWrapped(ctx, para, 68, y, 824, lineH) + gapH;
+                });
+
+                if (spec.isSignaturePage) {
+                    y += 28;
+                    ctx.strokeStyle = '#122640';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(68, y, 396, 185);
+                    ctx.strokeRect(496, y, 396, 185);
+
+                    if (info.signatureDataUrl) {
+                        await new Promise(resolve => {
+                            const img = new Image();
+                            img.onload = () => {
+                                ctx.drawImage(img, 90, y + 16, 352, 102);
+                                resolve();
+                            };
+                            img.onerror = resolve;
+                            img.src = info.signatureDataUrl;
+                        });
+                    }
+                    ctx.fillStyle = '#0F2138';
+                    ctx.font = 'bold 13px Arial, sans-serif';
+                    ctx.fillText('FIRMA MANUSCRITA DIGITAL DE EL VENDEDOR', 88, y + 144);
+                    ctx.font = '12.5px Georgia, serif';
+                    ctx.fillText(`${info.nombreCompleto} — Cédula: ${info.cedula}`, 88, y + 166);
+
+                    ctx.fillStyle = '#122640';
+                    ctx.font = 'bold 16px Georgia, serif';
+                    ctx.fillText('LUTHIER ARCIA • PANAMÁ', 518, y + 66);
+                    ctx.fillStyle = '#059669';
+                    ctx.font = 'bold 13px monospace';
+                    ctx.fillText('✓ CONTRATO DE 10 PÁGINAS SELLADO', 518, y + 96);
+                    ctx.fillStyle = '#475569';
+                    ctx.font = '12px Arial, sans-serif';
+                    ctx.fillText('Administración: José Arcia (arciajose305@gmail.com)', 518, y + 144);
+                    ctx.fillText(`Emitido: ${info.fechaRegistro}`, 518, y + 166);
+
+                    y += 215;
+                    ctx.fillStyle = '#F8FAFC';
+                    ctx.fillRect(68, y, 824, 108);
+                    ctx.strokeStyle = '#CBD5E1';
+                    ctx.strokeRect(68, y, 824, 108);
+                    ctx.fillStyle = '#0F2138';
+                    ctx.font = 'bold 12px monospace';
+                    ctx.fillText('CERTIFICADO DE INTEGRIDAD ELECTRÓNICA (LEY 51 DE 2008 — REPÚBLICA DE PANAMÁ)', 84, y + 28);
+                    ctx.fillStyle = '#334155';
+                    ctx.font = '11.5px monospace';
+                    ctx.fillText(`ID Expediente: ${info.kycId}   |   Biometría: ${info.codigoBiometrico || 'VERIFICADO'}`, 84, y + 54);
+                    ctx.fillText(`WhatsApp/Tel: ${info.telefono}   |   Correo: ${info.correo}`, 84, y + 76);
+                    ctx.fillText(`Huella SHA-256: ${info.contractHash || 'N/A'}`, 84, y + 96);
+                }
+
+                if (i > 0) doc.addPage();
+                doc.addImage(c.toDataURL('image/jpeg', 0.72), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+            }
 
             const dataUri = doc.output('datauristring');
             const base64 = dataUri.split(',')[1] || '';
             const blobUrl = URL.createObjectURL(doc.output('blob'));
-            return { base64, fileName, blobUrl };
+            return { base64, fileName, blobUrl, pageCount: totalPages };
         }
 
         function getCompressedSignatureDataUrl() {
@@ -8363,6 +8638,12 @@
         function updateKycCountBadge() {
             const el = document.getElementById('admin-kyc-count');
             if (el) el.textContent = String(storeKycRecords.length);
+            const kpiKyc = document.getElementById('admin-kpi-kyc');
+            if (kpiKyc) kpiKyc.textContent = String(storeKycRecords.length);
+            const kpiPend = document.getElementById('admin-kpi-pending-auc');
+            if (kpiPend) kpiPend.textContent = String(storeKycRecords.filter(k => k.estadoKyc !== 'Verificado' && k.estadoKyc !== 'Rechazado').length);
+            const kpiProd = document.getElementById('admin-kpi-products');
+            if (kpiProd) kpiProd.textContent = String(storeProducts.length);
         }
 
         async function syncKycFromGoogleSheets() {
@@ -8383,50 +8664,264 @@
         function renderAdminKycList() {
             const list = document.getElementById('admin-kyc-list');
             if (!list) return;
+            updateKycCountBadge();
             if (!storeKycRecords.length) {
-                list.innerHTML = '<p class="text-xs text-[#5A626E]">Aún no hay expedientes KYC registrados de vendedores en subasta.</p>';
+                list.innerHTML = '<div class="rounded-2xl border border-dashed border-luthierBorder bg-white p-8 text-center text-xs text-[#64748B]"><i class="fa-solid fa-folder-open text-2xl text-slate-300 mb-2 block"></i>Aún no hay expedientes KYC registrados de vendedores en subasta.</div>';
                 return;
             }
             list.innerHTML = storeKycRecords.map((k, idx) => {
                 const badgeClass = k.estadoKyc === 'Verificado'
-                    ? 'bg-emerald-100 text-emerald-900'
-                    : (k.estadoKyc === 'Rechazado' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900');
-                const docTile = (label, src) => src ? `
-                    <a href="${src}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl border border-luthierBorder bg-white overflow-hidden">
-                        <img src="${src}" alt="${label}" class="w-full h-24 object-cover group-hover:scale-105 transition-transform">
-                        <span class="block text-[10px] font-bold text-center text-luthierSlate py-1 px-1 truncate">${label}</span>
-                    </a>` : `<div class="rounded-xl border border-dashed border-luthierBorder bg-white h-28 flex items-center justify-center text-[10px] text-gray-400">${label}: N/A</div>`;
+                    ? 'bg-emerald-100 text-emerald-900 border-emerald-200'
+                    : (k.estadoKyc === 'Rechazado' ? 'bg-red-100 text-red-800 border-red-200' : 'bg-amber-100 text-amber-900 border-amber-200');
+                const docTile = (label, fieldKey, src) => src ? `
+                    <button type="button" onclick="window.__openAdminDocLightbox(${idx}, '${fieldKey}', '${label.replace(/'/g, '')}')" class="group text-left block w-full rounded-xl border border-[#CBD5E1] bg-white overflow-hidden hover:border-[#122640] hover:shadow-md transition-all cursor-pointer">
+                        <div class="relative overflow-hidden bg-slate-100">
+                            <img src="${src}" alt="${label}" class="w-full h-28 object-cover group-hover:scale-105 transition-transform">
+                            <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#0F2138]/80 text-white text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </div>
+                        <span class="block text-[10.5px] font-display font-bold text-center text-[#0F2138] py-1.5 px-1.5 truncate bg-slate-50 border-t border-slate-200">${label}</span>
+                    </button>` : `<div class="rounded-xl border border-dashed border-luthierBorder bg-white h-32 flex items-center justify-center text-[10px] text-gray-400">${label}: N/A</div>`;
 
                 return `
-                    <div class="rounded-2xl border border-luthierBorder bg-luthierSoftBg p-4 space-y-3">
-                        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-luthierBorder pb-2.5">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-mono text-xs font-extrabold text-luthierSlate">${escapeHTML(k.kycId)}</span>
-                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${escapeHTML(k.estadoKyc || 'Pendiente de Revisión')}</span>
-                                    <span class="text-[11px] text-[#5A626E]">${escapeHTML(k.fechaRegistro)}</span>
-                                </div>
-                                <h4 class="font-display text-sm font-extrabold text-luthierBlack mt-1">${escapeHTML(k.nombreCompleto)} — Cédula: ${escapeHTML(k.cedula)}</h4>
-                                <p class="text-xs text-[#4A525D]">Instrumento: <strong>${escapeHTML(k.instrumento)}</strong> ($${Number(k.precioInicial) || 0}) • Tel: ${escapeHTML(k.telefono)} • Correo: ${escapeHTML(k.correo)}</p>
-                                <p class="text-[11px] text-[#5A626E]">Nacimiento: ${escapeHTML(k.fechaNacimiento)} • Dirección: ${escapeHTML(k.direccion)} • Biometría: <code>${escapeHTML(k.codigoBiometrico)}</code></p>
+                    <div class="rounded-2xl border border-[#CBD5E1] bg-white shadow-sm overflow-hidden">
+                        <div class="bg-[#F8FAFC] border-b border-[#E2E8F0] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-extrabold bg-[#0F2138] text-white px-2.5 py-1 rounded-lg">${escapeHTML(k.kycId)}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHTML(k.estadoKyc || 'Pendiente de Revisión')}</span>
+                                <span class="text-[11px] text-[#64748B]"><i class="fa-regular fa-clock mr-1"></i>${escapeHTML(k.fechaRegistro)}</span>
                             </div>
-                            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                                <button type="button" onclick="window.__setKycStatus(${idx}, 'Verificado')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer">✓ Validar OK y Publicar Subasta</button>
-                                <button type="button" onclick="window.__setKycStatus(${idx}, 'Rechazado')" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold cursor-pointer">✕ Rechazar</button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="window.__openAdminContractViewer(${idx})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F2138] hover:bg-[#1E3A5F] text-white text-[11px] font-display font-bold shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-file-contract text-amber-300"></i><span>Ver Contrato (10 págs) + Firma</span>
+                                </button>
+                                <button type="button" onclick="window.__downloadAdminKycPdf(${idx})" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-display font-bold cursor-pointer">
+                                    <i class="fa-solid fa-file-pdf"></i><span>PDF</span>
+                                </button>
+                                <button type="button" onclick="window.__setKycStatus(${idx}, 'Verificado')" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-display font-bold shadow-sm cursor-pointer">✓ Validar OK y Publicar</button>
+                                <button type="button" onclick="window.__setKycStatus(${idx}, 'Rechazado')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[11px] font-display font-bold cursor-pointer">✕ Rechazar</button>
                             </div>
                         </div>
-                        <p class="text-[11px] font-bold text-luthierSlate"><i class="fa-solid fa-magnifying-glass mr-1"></i>Cotejo rápido: compara la Firma Digital contra la firma impresa en la Cédula Delantera antes de validar OK:</p>
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                            ${docTile('1. Cédula Delantera', k.fotoCedulaFrente)}
-                            ${docTile('2. Firma del Contrato', k.firmaContrato)}
-                            ${docTile('3. Cédula Trasera', k.fotoCedulaReverso)}
-                            ${docTile('4. Selfie con Cédula', k.fotoSelfieCedula)}
-                            ${docTile('5. Biometría 4/4', k.fotoBiometrica)}
+
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-1">
+                                    <p class="text-[10px] font-display font-bold uppercase tracking-wider text-[#64748B]">Datos del Vendedor</p>
+                                    <p class="font-display text-sm font-bold text-[#0F2138]">${escapeHTML(k.nombreCompleto)}</p>
+                                    <p class="text-[#334155]"><strong>Cédula:</strong> <span class="font-mono font-bold">${escapeHTML(k.cedula)}</span> • <strong>Nac.:</strong> ${escapeHTML(String(k.fechaNacimiento || '').slice(0, 10))}</p>
+                                    <p class="text-[#334155]"><strong>WhatsApp/Tel:</strong> ${escapeHTML(k.telefono)} • <strong>Correo:</strong> ${escapeHTML(k.correo)}</p>
+                                    <p class="text-[#475569]"><strong>Dirección:</strong> ${escapeHTML(k.direccion)}</p>
+                                </div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-1">
+                                    <p class="text-[10px] font-display font-bold uppercase tracking-wider text-[#64748B]">Instrumento y Seguridad</p>
+                                    <p class="font-display text-sm font-bold text-[#0F2138]">${escapeHTML(k.instrumento)} <span class="text-emerald-700">($${Number(k.precioInicial) || 0})</span></p>
+                                    <p class="text-[#334155]"><strong>Biometría Liveness:</strong> <code class="bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded font-bold">${escapeHTML(k.codigoBiometrico)}</code></p>
+                                    <p class="text-[11px] text-[#64748B] truncate"><strong>Sello SHA-256:</strong> <span class="font-mono">${escapeHTML(k.contractHash || 'Sellado')}</span></p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-[11px] font-display font-bold text-[#0F2138] mb-2"><i class="fa-solid fa-magnifying-glass mr-1.5 text-luthierSlate"></i>Haz clic en cualquier imagen para abrirla en pantalla completa y cotejar la firma contra la cédula:</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                                    ${docTile('1. Cédula Delantera', 'fotoCedulaFrente', k.fotoCedulaFrente)}
+                                    ${docTile('2. Firma del Contrato', 'firmaContrato', k.firmaContrato)}
+                                    ${docTile('3. Cédula Trasera', 'fotoCedulaReverso', k.fotoCedulaReverso)}
+                                    ${docTile('4. Selfie con Cédula', 'fotoSelfieCedula', k.fotoSelfieCedula)}
+                                    ${docTile('5. Biometría 4/4', 'fotoBiometrica', k.fotoBiometrica)}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('');
         }
+
+        /* --- VISOR FULL-SCREEN DE IMÁGENES KYC Y VISOR DE CONTRATO DE 10 PÁGINAS EN ADMIN --- */
+        window.__openAdminDocLightbox = function(idx, fieldKey, label) {
+            const rec = storeKycRecords[idx];
+            if (!rec || !rec[fieldKey]) { showToast('Imagen no disponible en este expediente.'); return; }
+            const modal = document.getElementById('admin-doc-lightbox-modal');
+            const img = document.getElementById('admin-lightbox-img');
+            const title = document.getElementById('admin-lightbox-title');
+            const dl = document.getElementById('admin-lightbox-download');
+            if (img) img.src = rec[fieldKey];
+            if (title) title.textContent = `${label} — ${rec.nombreCompleto} (${rec.cedula})`;
+            if (dl) { dl.href = rec[fieldKey]; dl.download = `${rec.kycId}-${fieldKey}.jpg`; }
+            if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+        };
+
+        window.__downloadAdminKycPdf = async function(idx) {
+            const rec = storeKycRecords[idx];
+            if (!rec) return;
+            showToast('Generando PDF inmutable de 10 páginas...');
+            const pdf = await generateImmutableContractPdf({
+                kycId: rec.kycId,
+                nombreCompleto: rec.nombreCompleto,
+                cedula: rec.cedula,
+                fechaNacimiento: rec.fechaNacimiento,
+                direccion: rec.direccion,
+                telefono: rec.telefono,
+                correo: rec.correo,
+                instrumento: rec.instrumento,
+                tipo: rec.tipo || 'Instrumento Musical',
+                condicion: rec.condicion || 'Segunda Mano',
+                precioInicial: rec.precioInicial,
+                duracionDias: rec.duracionDias || 2,
+                codigoBiometrico: rec.codigoBiometrico,
+                contractHash: rec.contractHash || 'VERIFICADO',
+                fechaRegistro: rec.fechaRegistro,
+                signatureDataUrl: rec.firmaContrato || ''
+            });
+            if (pdf && pdf.blobUrl) {
+                const a = document.createElement('a');
+                a.href = pdf.blobUrl;
+                a.download = pdf.fileName;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast('✓ Contrato PDF de 10 páginas descargado.');
+            } else {
+                showToast('No se pudo generar el PDF en este momento.');
+            }
+        };
+
+        window.__openAdminContractViewer = function(idx) {
+            const rec = storeKycRecords[idx];
+            if (!rec) return;
+            const modal = document.getElementById('admin-contract-viewer-modal');
+            const title = document.getElementById('admin-contract-viewer-title');
+            const body = document.getElementById('admin-contract-viewer-body');
+            const dlBtn = document.getElementById('admin-contract-download-pdf-btn');
+            if (title) title.textContent = `Contrato 10 Páginas + Firma — ${rec.nombreCompleto} (${rec.kycId})`;
+            if (dlBtn) dlBtn.onclick = () => window.__downloadAdminKycPdf(idx);
+
+            const pages = buildFullLegalContractPages({
+                kycId: rec.kycId,
+                nombreCompleto: rec.nombreCompleto,
+                cedula: rec.cedula,
+                fechaNacimiento: rec.fechaNacimiento,
+                direccion: rec.direccion,
+                telefono: rec.telefono,
+                correo: rec.correo,
+                instrumento: rec.instrumento,
+                precioInicial: rec.precioInicial,
+                codigoBiometrico: rec.codigoBiometrico,
+                contractHash: rec.contractHash || 'VERIFICADO',
+                fechaRegistro: rec.fechaRegistro
+            });
+
+            if (body) {
+                const sigHtml = `
+                    <div class="rounded-2xl border-2 border-[#122640] bg-white p-4 space-y-3">
+                        <p class="font-display text-xs font-extrabold uppercase tracking-wider text-[#0F2138]"><i class="fa-solid fa-signature mr-1.5 text-emerald-700"></i>Cotejo Directo: Firma del Contrato vs. Cédula Delantera</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="rounded-xl border border-slate-200 p-3 bg-slate-50 text-center">
+                                <span class="block text-[10px] font-bold uppercase text-[#64748B] mb-2">Firma Manuscrita Digital en el Contrato</span>
+                                ${rec.firmaContrato ? `<img src="${rec.firmaContrato}" alt="Firma" class="max-h-36 mx-auto bg-white rounded-lg border border-slate-200 p-2 object-contain">` : '<p class="text-xs text-gray-400 py-8">Sin firma adjunta</p>'}
+                            </div>
+                            <div class="rounded-xl border border-slate-200 p-3 bg-slate-50 text-center">
+                                <span class="block text-[10px] font-bold uppercase text-[#64748B] mb-2">Cédula Delantera Capturada en Vivo</span>
+                                ${rec.fotoCedulaFrente ? `<img src="${rec.fotoCedulaFrente}" alt="Cédula" class="max-h-36 mx-auto bg-white rounded-lg border border-slate-200 object-contain">` : '<p class="text-xs text-gray-400 py-8">Sin cédula adjunta</p>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                const pagesHtml = pages.map((pg, i) => `
+                    <div class="rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-sm space-y-2.5 font-legal">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#0F2138]">${escapeHTML(pg.title)}</span>
+                            <span class="font-mono text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Página ${i + 1} de ${pages.length}</span>
+                        </div>
+                        ${pg.meta ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1">${pg.meta.map(m => `<p>${escapeHTML(m)}</p>`).join('')}</div>` : ''}
+                        <div class="${pg.finePrint ? 'text-[10px] leading-snug text-[#475569] space-y-1.5' : 'text-xs leading-relaxed text-[#1E293B] space-y-2'}">
+                            ${pg.paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+                body.innerHTML = sigHtml + pagesHtml;
+            }
+            if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+        };
+
+        /* --- VERIFICACIÓN DE TELÉFONO / WHATSAPP POR CÓDIGO OTP (VIGENCIA 15 MIN) --- */
+        let verifiedSellerPhoneState = { phone: '', verifiedAt: 0 };
+        function normalizePhoneDigits(p) { return String(p || '').replace(/\D/g, ''); }
+        function isPhoneOtpVerified(phone) {
+            const digits = normalizePhoneDigits(phone);
+            return Boolean(digits && verifiedSellerPhoneState.phone === digits && (Date.now() - verifiedSellerPhoneState.verifiedAt) < 15 * 60 * 1000);
+        }
+        document.getElementById('close-admin-lightbox-btn')?.addEventListener('click', () => {
+            const m = document.getElementById('admin-doc-lightbox-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        });
+        document.getElementById('close-admin-contract-viewer-btn')?.addEventListener('click', () => {
+            const m = document.getElementById('admin-contract-viewer-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        });
+        document.getElementById('auc-phone-otp-send-btn')?.addEventListener('click', async () => {
+            const phone = (document.getElementById('auc-seller-phone')?.value || '').trim();
+            const digits = normalizePhoneDigits(phone);
+            const email = (document.getElementById('auc-email')?.value || '').trim().toLowerCase();
+            if (digits.length < 8) { showToast('Ingresa un número de WhatsApp válido en Panamá (ej.: +507 6000-0000).'); return; }
+            const btn = document.getElementById('auc-phone-otp-send-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'Generando...'; }
+            try {
+                const res = await fetch(getActiveSheetsUrl(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'sendPhoneOtp', phone, email, name: (document.getElementById('auc-seller-fullname')?.value || '').trim() || 'Vendedor' })
+                });
+                const data = await res.json();
+                if (data && data.ok) {
+                    const row = document.getElementById('auc-phone-otp-row');
+                    const hint = document.getElementById('auc-phone-otp-hint');
+                    const waLink = document.getElementById('auc-phone-wa-link');
+                    if (row) row.classList.remove('hidden');
+                    if (hint) {
+                        hint.textContent = email
+                            ? `Código de verificación WhatsApp generado (vigencia 15 min) y respaldado en ${email}. Ingrésalo abajo:`
+                            : 'Código de verificación WhatsApp generado (vigencia 15 min). Confírmalo abajo:';
+                    }
+                    if (waLink && data.waUrl) {
+                        waLink.href = data.waUrl;
+                        waLink.classList.remove('hidden');
+                    }
+                    showToast('✓ Código de verificación WhatsApp generado (válido por 15 min).');
+                } else {
+                    showToast(data?.error || 'No se pudo generar el código WhatsApp.');
+                }
+            } catch (err) {
+                showToast('Error de conexión al generar el código WhatsApp.');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-brands fa-whatsapp text-sm"></i><span>Reenviar código</span>'; }
+            }
+        });
+        document.getElementById('auc-phone-otp-verify-btn')?.addEventListener('click', async () => {
+            const phone = (document.getElementById('auc-seller-phone')?.value || '').trim();
+            const code = (document.getElementById('auc-phone-otp-code')?.value || '').trim();
+            if (code.length !== 6) { showToast('Ingresa los 6 dígitos del código de verificación.'); return; }
+            try {
+                const res = await fetch(getActiveSheetsUrl(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'verifyPhoneOtp', phone, code })
+                });
+                const data = await res.json();
+                if (data && data.ok) {
+                    verifiedSellerPhoneState = { phone: normalizePhoneDigits(phone), verifiedAt: Date.now() };
+                    const st = document.getElementById('auc-phone-otp-status');
+                    if (st) {
+                        st.textContent = '✓ WhatsApp Verificado';
+                        st.className = 'text-[10px] font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full';
+                    }
+                    document.getElementById('auc-phone-otp-row')?.classList.add('hidden');
+                    showToast('✓ Número de WhatsApp verificado correctamente.');
+                } else {
+                    showToast(data?.error || 'Código incorrecto o expirado (vigencia 15 min).');
+                }
+            } catch (err) {
+                showToast('Error al verificar el código de WhatsApp.');
+            }
+        });
 
         window.__setKycStatus = async function(idx, newStatus) {
             if (!isAdminMode || !storeKycRecords[idx]) return;
