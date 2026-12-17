@@ -2,7 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Luthier Arcia | Taller, Guitarras Nuevas y Usadas, y Accesorios en Panamá</title>
     <meta name="description" content="Taller especializado de luthería y tienda de guitarras nuevas, instrumentos de segunda mano y accesorios en Ciudad de Panamá por José Arcia. Calibración desde $15 y delivery gratis desde $15.">
     <meta name="theme-color" content="#122640">
@@ -268,54 +268,142 @@
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
-            .featured-glow, .glint-card::after, .animate-slide-up, .auction-urgent-pulse, .chat-msg-enter, .typing-dot {
+            .featured-glow, .glint-card::after, .animate-slide-up, .auction-urgent-pulse, .chat-msg-enter, .typing-dot, .luthier-marquee-track {
                 animation: none !important;
             }
             .reveal-on-scroll { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
+
+        /* =====================================================================
+           OPTIMIZACIÓN MULTI-DISPOSITIVO (iOS, Android, Tablets, Laptops y Monitores 2K/4K)
+        ====================================================================== */
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+        }
+        /* Escala fluida y equilibrada en monitores grandes y ultrawide */
+        @media (min-width: 1536px) {
+            .max-w-7xl {
+                max-width: 88rem;
+            }
+        }
+        /* Ajuste fino en móviles pequeños (320px - 430px iPhone / Android) */
+        @media (max-width: 639px) {
+            input, select, textarea {
+                font-size: 16px !important; /* Evita zoom forzado en Safari iOS al tocar campos */
+            }
+            #home-live-search-input {
+                font-size: 14px !important;
+            }
+        }
+
+        /* =====================================================================
+           ENCABEZADO INTELIGENTE CON FONDO DE GUITARRA + DIFUMINADO AL BAJAR/SUBIR
+        ====================================================================== */
+        #smart-sticky-header-wrap {
+            --guitar-bg-opacity: 0.46;
+            --guitar-bg-blur: 0px;
+            --guitar-bg-scale: 1.02;
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease;
+            transform-origin: top center;
+            will-change: transform, opacity, filter;
+        }
+        #smart-sticky-header-wrap.header-retracted {
+            transform: translateY(-104%) scaleY(0.95);
+            opacity: 0;
+            filter: blur(7px);
+            pointer-events: none;
+        }
+        #header-guitar-backdrop-img {
+            opacity: var(--guitar-bg-opacity);
+            filter: blur(var(--guitar-bg-blur)) saturate(1.08) contrast(1.04);
+            transform: scale(var(--guitar-bg-scale));
+            transition: opacity 0.25s ease-out, filter 0.25s ease-out, transform 0.35s ease-out;
+        }
+
+        /* =====================================================================
+           CINTILLO SIN FIN (MARQUEE INFINITO DE PRODUCTOS EN VENTA)
+        ====================================================================== */
+        @keyframes luthierMarqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .luthier-marquee-mask {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+        }
+        .luthier-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: luthierMarqueeScroll 38s linear infinite;
+            will-change: transform;
+        }
+        .luthier-marquee-mask:hover .luthier-marquee-track,
+        .luthier-marquee-mask:focus-within .luthier-marquee-track {
+            animation-play-state: paused;
         }
     </style>
 </head>
 <body class="text-luthierBlack font-sans antialiased selection:bg-luthierSlate selection:text-white pb-16">
 
     <!-- =====================================================================
-         1. FRANJA SUPERIOR INFORMATIVA
+         BLOQUE SUPERIOR PEGAJOSO INTELIGENTE (SE RECOGE Y DIFUMINA AL BAJAR / VUELVE AL SUBIR)
+         1. CINTILLO SUPERIOR SIMÉTRICO (DELIVERY + HORARIO + WHATSAPP & INSTAGRAM)
+         2. ENCABEZADO CON FONDO DE GUITARRA REAL Y BUSCADOR MULTIDISPOSITIVO
     ====================================================================== -->
-    <div class="bg-[#122640] text-[#F5F4F0] text-xs py-2 px-4 border-b border-white/10">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3 sm:gap-4">
-                <span class="inline-flex items-center gap-1.5 font-medium bg-white/10 px-2.5 py-0.5 rounded-full text-[#F5F4F0]">
-                    <i class="fa-solid fa-truck-fast text-emerald-300"></i>
-                    <span>Delivery gratis en Ciudad de Panamá desde <strong class="text-amber-200">$15</strong></span>
-                </span>
-                <span class="hidden md:inline-flex items-center gap-1.5 text-blue-100">
-                    <i class="fa-solid fa-clock text-amber-300"></i>
-                    <span>Lun–Sáb 9:00 a.m. – 6:00 p.m. • Atención directa por José Arcia</span>
-                </span>
-            </div>
-            <div class="flex items-center gap-4 ml-auto">
-                <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20consultar%20sobre%20Luthier%20Arcia." target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition-colors inline-flex items-center gap-1.5 font-semibold">
-                    <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                    <span>6453-7911</span>
-                </a>
-                <a href="https://www.instagram.com/Luthier_arcia/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-200 transition-colors inline-flex items-center gap-1 font-semibold">
-                    <i class="fa-brands fa-instagram"></i>
-                    <span class="hidden sm:inline">@Luthier_arcia</span>
-                </a>
+    <div id="smart-sticky-header-wrap" class="sticky top-0 z-40">
+        <!-- 1. Cintillo Superior Simétrico y Profesional -->
+        <div class="bg-[#0D1E33] text-[#F5F4F0] text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-white/10">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center gap-1.5 sm:gap-3">
+                <!-- Izquierda: Delivery -->
+                <div class="flex items-center justify-center sm:justify-start">
+                    <span class="inline-flex items-center gap-1.5 font-medium bg-white/10 border border-white/10 px-2.5 py-0.5 rounded-full text-[#F5F4F0]">
+                        <i class="fa-solid fa-truck-fast text-emerald-400"></i>
+                        <span>Delivery gratis en Ciudad de Panamá desde <strong class="text-amber-300">$15</strong></span>
+                    </span>
+                </div>
+                <!-- Centro: Horario y Atención (visible en pantallas grandes para simetría perfecta de 3 columnas) -->
+                <div class="hidden lg:flex items-center justify-center text-slate-200 font-medium tracking-tight">
+                    <i class="fa-regular fa-clock text-amber-300 mr-1.5"></i>
+                    <span>Lun–Sáb 9:00 a.m. – 6:00 p.m. • José Arcia</span>
+                </div>
+                <!-- Derecha: Cápsulas Simétricas Gemelas de WhatsApp e Instagram -->
+                <div class="flex items-center justify-center sm:justify-end gap-2">
+                    <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20consultar%20sobre%20Luthier%20Arcia." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-6 px-2.5 rounded-full bg-[#25D366]/15 hover:bg-[#25D366]/30 border border-[#25D366]/40 text-white font-display font-semibold text-[11px] transition-all">
+                        <i class="fa-brands fa-whatsapp text-[#25D366] text-xs"></i>
+                        <span>+507 6453-7911</span>
+                    </a>
+                    <a href="https://www.instagram.com/Luthier_arcia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-6 px-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-display font-semibold text-[11px] transition-all">
+                        <i class="fa-brands fa-instagram text-amber-300 text-xs"></i>
+                        <span>@Luthier_arcia</span>
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- =====================================================================
-         2. ENCABEZADO PRINCIPAL + BUSCADOR + CARRITO + MENÚ DE 3 PUNTOS (⋮) EN ESQUINA
-         (Sin enlaces visibles de administrador para los clientes)
-    ====================================================================== -->
-    <header class="sticky top-0 z-40 bg-[#EFF2F6]/95 backdrop-blur-md border-b border-luthierBorder shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
-            <div class="flex items-center justify-between gap-2.5 sm:gap-4">
-                <!-- Logotipo Original Luthier Arcia (Arte Original Optimizado en Nitidez y Tamaño) -->
-                <button type="button" data-action="nav-view" data-view="inicio" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus:outline-none text-left cursor-pointer">
-                    <div class="bg-[#FCFBF9] rounded-xl overflow-hidden flex items-center justify-center border-2 border-[#122640]/20 shadow-sm px-2 py-1">
-                        <svg viewBox="122 34 206 250" class="h-14 sm:h-16 w-auto transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Logotipo original de Luthier Arcia">
+        <!-- 2. Encabezado Principal con Guitarra Real de Fondo + Difuminado Dinámico -->
+        <header id="main-site-header" class="relative bg-[#EFF3F8]/92 backdrop-blur-md border-b border-[#C5D1DF] shadow-[0_6px_24px_rgba(15,33,56,0.08)]">
+            <!-- Capa atmosférica de guitarra real acorde al catálogo (se difumina suavemente al bajar) -->
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+                <img id="header-guitar-backdrop-img" src="img/strat_nueva.jpg" alt="" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-r from-[#EFF3F8]/90 via-[#EFF3F8]/62 to-[#E2ECF7]/84"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-[#EFF3F8]/68"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+                <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2.5 gap-x-2.5 sm:gap-x-4">
+                    <!-- Logotipo Original Luthier Arcia -->
+                    <button type="button" data-action="nav-view" data-view="inicio" class="order-1 flex items-center gap-2 sm:gap-3 shrink-0 group focus:outline-none text-left cursor-pointer">
+                        <div class="bg-[#FCFBF9] rounded-xl overflow-hidden flex items-center justify-center border-2 border-[#122640]/20 shadow-sm px-1.5 sm:px-2 py-1">
+                            <svg viewBox="122 34 206 250" class="h-12 sm:h-15 md:h-16 w-auto transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Logotipo original de Luthier Arcia">
                             <rect x="122" y="34" width="206" height="250" fill="#FCFBF9"/>
                             <!-- Pentagrama y notas musicales originales (trazos nítidos) -->
                             <g stroke="#122640" stroke-width="2.6" fill="none" stroke-linecap="round">
@@ -357,9 +445,9 @@
                     </div>
                 </button>
 
-                <!-- Buscador Central Profesional de Alta Precisión -->
-                <div class="relative flex-1 max-w-xl">
-                    <div class="group flex items-center bg-white border border-[#C6D1DE] hover:border-[#8FA3BA] focus-within:border-[#122640] focus-within:ring-4 focus-within:ring-[#122640]/10 rounded-full pl-4 pr-1.5 py-1 shadow-[0_2px_10px_rgba(18,38,64,0.06)] transition-all">
+                    <!-- Buscador Central Profesional de Alta Precisión (2da fila limpia en móvil / central en PC y monitores) -->
+                    <div class="order-3 md:order-2 relative w-full md:w-auto md:flex-1 md:max-w-xl 2xl:max-w-2xl">
+                        <div class="group flex items-center bg-white/95 backdrop-blur-sm border border-[#B8C6D6] hover:border-[#7B93AE] focus-within:border-[#122640] focus-within:ring-4 focus-within:ring-[#122640]/10 rounded-full pl-3.5 sm:pl-4 pr-1.5 py-1 shadow-[0_3px_14px_rgba(18,38,64,0.08)] transition-all">
                         <i class="fa-solid fa-magnifying-glass text-[#6B7A8C] group-focus-within:text-[#122640] text-xs sm:text-sm mr-2.5 shrink-0 transition-colors"></i>
                         <input type="search"
                                id="home-live-search-input"
@@ -411,8 +499,8 @@
                     </div>
                 </div>
 
-                <!-- Acciones Derecha: Insignia privada + Mi Actividad + Carrito + Menú 3 puntos (⋮) + Avatar Circular de Cuenta al final -->
-                <div class="flex items-center gap-2 shrink-0 relative">
+                    <!-- Acciones Derecha: Insignia privada + Mi Actividad + Carrito + Menú 3 puntos (⋮) + Avatar Circular -->
+                    <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
                     <button type="button" id="header-admin-badge" data-action="nav-view" data-view="admin" class="hidden items-center gap-1.5 text-xs font-bold bg-amber-400 text-luthierBlack px-3 py-2.5 rounded-xl hover:bg-amber-300 shadow-sm transition-colors cursor-pointer" title="Ir a tu Panel Administrador">
                         <i class="fa-solid fa-user-check"></i>
                         <span class="hidden lg:inline">José Arcia</span>
@@ -440,7 +528,7 @@
                             <i class="fa-solid fa-ellipsis-vertical"></i>
                         </button>
 
-                        <div id="corner-dots-dropdown" class="hidden absolute right-0 top-full mt-2.5 w-80 bg-white border border-[#CBD5E1] rounded-2xl shadow-[0_20px_50px_rgba(15,23,42,0.18)] overflow-hidden z-50 animate-slide-up">
+                        <div id="corner-dots-dropdown" class="hidden absolute right-0 top-full mt-2.5 w-[calc(100vw-1.5rem)] max-w-80 bg-white border border-[#CBD5E1] rounded-2xl shadow-[0_20px_50px_rgba(15,23,42,0.18)] overflow-hidden z-50 animate-slide-up">
                             <div class="px-4 py-3 bg-[#0F2138] text-white flex items-center justify-between">
                                 <div>
                                     <p class="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-white/95">Catálogo Ejecutivo</p>
@@ -544,7 +632,7 @@
                         </button>
 
                         <!-- Cuadro desplegable de Cuenta Conectada + Cambiar Contraseña + Cerrar Sesión -->
-                        <div id="customer-account-menu" class="hidden absolute right-0 top-full mt-2 w-68 bg-[#FCFBF9] border border-luthierBorder rounded-2xl shadow-2xl p-3 z-50 animate-slide-up space-y-2.5">
+                        <div id="customer-account-menu" class="hidden absolute right-0 top-full mt-2 w-[calc(100vw-1.5rem)] max-w-[272px] bg-[#FCFBF9] border border-luthierBorder rounded-2xl shadow-2xl p-3 z-50 animate-slide-up space-y-2.5">
                             <div class="flex items-center gap-2.5 pb-2.5 border-b border-luthierBorder">
                                 <img id="cust-menu-avatar" alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-luthierBlueBorder shrink-0">
                                 <div class="min-w-0">
@@ -570,8 +658,8 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </header>
+        </header>
+    </div>
 
     <!-- =====================================================================
          BARRA DE RETORNO CUANDO SE ABRE UN CATÁLOGO COMPLETO
@@ -2148,62 +2236,113 @@
     </main>
 
     <!-- =====================================================================
-         PIE DE PÁGINA COMPLETO DE 3 COLUMNAS
+         CINTILLO SIN FIN DE PRODUCTOS EN VENTA (MARQUEE INFINITO INTERACTIVO)
+         Justo antes del bloque simétrico de WhatsApp e Instagram
+    ====================================================================== -->
+    <section id="infinite-products-belt" aria-label="Vitrinas de productos en movimiento" class="py-5 sm:py-6 bg-[#0F2138] border-t border-b border-[#1E3A5F] overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-amber-300">Catálogo en Movimiento • Stock Real y Taller</span>
+            </div>
+            <button type="button" data-action="nav-view" data-view="seguir-comprando" class="text-[11px] sm:text-xs font-display font-semibold text-slate-200 hover:text-amber-300 inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                <span>Explorar todo el catálogo</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+        </div>
+
+        <div class="luthier-marquee-mask w-full overflow-hidden">
+            <div id="infinite-products-track" class="luthier-marquee-track gap-3.5 px-2">
+                <!-- Se genera dinámicamente con todos los productos y servicios destacados -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BLOQUE EJECUTIVO SIMÉTRICO DE 3 COLUMNAS: WHATSAPP • INSTAGRAM • PEDIDO
          (Sin botón visible de Administrador; acceso oculto con 3 clics en © o #acceso o Ctrl+Shift+A)
     ====================================================================== -->
-    <footer id="contacto" class="reveal-on-scroll pt-8 sm:pt-9 pb-6 bg-[#EAEFF5]">
+    <footer id="contacto" class="reveal-on-scroll pt-8 sm:pt-10 pb-6 bg-[#E6ECF3]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="rounded-2xl border border-luthierBorder bg-[#FCFBF9] p-6 flex flex-col justify-between shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+                <!-- Columna 1: Taller Luthier Arcia (WhatsApp solo ícono en barra simétrica) -->
+                <div class="rounded-2xl border border-[#C8D4E2] bg-[#FCFBF9] p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(15,33,56,0.05)] hover:border-[#122640] transition-all h-full">
                     <div>
-                        <div class="w-11 h-11 rounded-xl bg-[#122640] text-white flex items-center justify-center text-lg mb-4">
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-[#0F2138] text-white flex items-center justify-center text-lg shadow-sm">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Atención Directa</span>
                         </div>
-                        <h3 class="font-display text-base font-extrabold text-luthierBlack mb-1">Taller Luthier Arcia</h3>
-                        <p class="text-xs font-semibold text-luthierSlate mb-3">Atención directa por José Arcia • Ciudad de Panamá</p>
-                        <ul class="text-xs text-[#4A525D] space-y-1.5 leading-relaxed mb-4">
-                            <li><strong class="text-luthierBlack">Horario:</strong> Lunes a sábado, 9:00 a.m. a 6:00 p.m.</li>
-                            <li><strong class="text-luthierBlack">Pagos aceptados:</strong> Tarjeta, Yappy y Efectivo.</li>
-                            <li><strong class="text-luthierBlack">Entrega:</strong> Delivery gratis desde $15 en Ciudad de Panamá o recepción en taller previa cita.</li>
+                        <h3 class="font-display text-base font-extrabold text-[#0F2138] mb-1">Taller Luthier Arcia</h3>
+                        <p class="text-xs font-semibold text-luthierSlate mb-3">José Arcia • Ciudad de Panamá</p>
+                        <ul class="text-xs text-[#475569] space-y-1.5 leading-relaxed">
+                            <li><strong class="text-[#0F2138]">Horario:</strong> Lun a sáb, 9:00 a.m. – 6:00 p.m.</li>
+                            <li><strong class="text-[#0F2138]">Pagos:</strong> Tarjeta, Yappy y Efectivo.</li>
+                            <li><strong class="text-[#0F2138]">Entrega:</strong> Delivery gratis desde $15 o taller previa cita.</li>
                         </ul>
                     </div>
-                    <div class="flex items-center justify-end pt-1">
-                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20agendar%20un%20servicio%20en%20Luthier%20Arcia." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp al +507 6453-7911" title="WhatsApp +507 6453-7911" class="w-12 h-12 rounded-full inline-flex items-center justify-center bg-[#25D366] text-white text-2xl shadow-md hover:bg-[#1EBE5D] hover:scale-105 transition-all">
+                    <div class="pt-4 mt-5 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
+                        <div class="text-[11px] leading-tight">
+                            <span class="block font-display font-bold text-[#0F2138]">WhatsApp Oficial</span>
+                            <span class="text-[#64748B]">+507 6453-7911</span>
+                        </div>
+                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20agendar%20un%20servicio%20en%20Luthier%20Arcia." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp al +507 6453-7911" title="WhatsApp +507 6453-7911" class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-[#25D366] text-white text-xl shadow-md hover:bg-[#1EBE5D] hover:scale-105 transition-all shrink-0">
                             <i class="fa-brands fa-whatsapp"></i>
                         </a>
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-luthierBorder bg-[#FCFBF9] p-6 flex flex-col justify-between shadow-sm">
+                <!-- Columna 2: Trabajos en Instagram (Idéntica geometría y simetría) -->
+                <div class="rounded-2xl border border-[#C8D4E2] bg-[#FCFBF9] p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(15,33,56,0.05)] hover:border-[#122640] transition-all h-full">
                     <div>
-                        <div class="w-11 h-11 rounded-xl bg-luthierSlate text-white flex items-center justify-center text-lg mb-4">
-                            <i class="fa-brands fa-instagram"></i>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-[#0F2138] text-white flex items-center justify-center text-lg shadow-sm">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-[#0F2138] border border-slate-200">Portafolio Real</span>
                         </div>
-                        <h3 class="font-display text-base font-extrabold text-luthierBlack mb-1">Trabajos en Instagram</h3>
+                        <h3 class="font-display text-base font-extrabold text-[#0F2138] mb-1">Trabajos en Instagram</h3>
                         <p class="text-xs font-semibold text-luthierSlate mb-3">@Luthier_arcia</p>
-                        <p class="text-xs text-[#4A525D] leading-relaxed mb-4">
-                            Revisa fotos y videos reales de calibraciones, coronado de trastes, blindaje electrónico, guitarras nuevas e instrumentos disponibles.
+                        <p class="text-xs text-[#475569] leading-relaxed">
+                            Revisa fotos y videos reales de calibraciones, coronado de trastes, blindaje electrónico, guitarras nuevas e instrumentos verificados en banco.
                         </p>
                     </div>
-                    <a href="https://www.instagram.com/Luthier_arcia/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#122640] text-white font-bold text-xs py-3 px-4 rounded-xl hover:bg-luthierBlack transition-colors">
-                        <i class="fa-brands fa-instagram text-sm"></i><span>Seguir en @Luthier_arcia</span>
-                    </a>
+                    <div class="pt-4 mt-5 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
+                        <div class="text-[11px] leading-tight">
+                            <span class="block font-display font-bold text-[#0F2138]">Instagram Oficial</span>
+                            <span class="text-[#64748B]">Seguir @Luthier_arcia</span>
+                        </div>
+                        <a href="https://www.instagram.com/Luthier_arcia/" target="_blank" rel="noopener noreferrer" aria-label="Seguir en Instagram @Luthier_arcia" title="Instagram @Luthier_arcia" class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-[#0F2138] text-white text-xl shadow-md hover:bg-luthierSlate hover:scale-105 transition-all shrink-0">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="rounded-2xl border border-luthierBorder p-6 flex flex-col justify-between bg-luthierSoftBg shadow-sm">
+                <!-- Columna 3: Tu Pedido Actual (Idéntica geometría y simetría) -->
+                <div class="rounded-2xl border border-[#C8D4E2] bg-[#FCFBF9] p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(15,33,56,0.05)] hover:border-[#122640] transition-all h-full">
                     <div>
-                        <div class="w-11 h-11 rounded-xl bg-luthierSlate text-white flex items-center justify-center text-lg mb-4">
-                            <i class="fa-solid fa-cart-shopping"></i>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-[#0F2138] text-white flex items-center justify-center text-lg shadow-sm">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">Compra Rápida</span>
                         </div>
-                        <h3 class="font-display text-base font-extrabold text-luthierBlack mb-1">Tu Pedido Actual</h3>
+                        <h3 class="font-display text-base font-extrabold text-[#0F2138] mb-1">Tu Pedido Actual</h3>
                         <p class="text-xs font-semibold text-luthierSlate mb-3"><span id="contact-cart-count">0</span> artículos seleccionados</p>
-                        <p class="text-xs text-[#4A525D] leading-relaxed mb-4">
-                            Combina servicios de taller, guitarras nuevas o seminuevas y repuestos, y envía tu pedido listo por WhatsApp.
+                        <p class="text-xs text-[#475569] leading-relaxed">
+                            Combina servicios de taller, guitarras nuevas o seminuevas y repuestos desde $5, y envía tu orden detallada en segundos.
                         </p>
                     </div>
-                    <button type="button" id="open-cart-footer-btn" class="w-full inline-flex items-center justify-center gap-2 bg-luthierSlate text-white font-bold text-xs py-3 px-4 rounded-xl hover:bg-luthierSlateDark transition-colors cursor-pointer">
-                        <i class="fa-solid fa-bag-shopping text-sm"></i><span>Abrir Carrito de Pedido</span>
-                    </button>
+                    <div class="pt-4 mt-5 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
+                        <div class="text-[11px] leading-tight">
+                            <span class="block font-display font-bold text-[#0F2138]">Resumen de Carrito</span>
+                            <span class="text-[#64748B]">Abrir y finalizar orden</span>
+                        </div>
+                        <button type="button" id="open-cart-footer-btn" aria-label="Abrir Carrito de Pedido" title="Abrir Carrito de Pedido" class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-[#122640] text-amber-300 text-lg shadow-md hover:bg-luthierSlate hover:scale-105 transition-all cursor-pointer shrink-0">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -3851,6 +3990,7 @@
                     `;
                 }).join('') + `<span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-display font-bold px-3 py-1 rounded-full shadow-md z-10">3 • Repuestos Reales</span>`;
             }
+            if (typeof renderInfiniteProductsMarquee === 'function') renderInfiniteProductsMarquee();
         }
 
         function refreshAllProductViews() {
@@ -10131,9 +10271,142 @@
             });
         }
 
+        /* CINTILLO SIN FIN DE PRODUCTOS + ENCABEZADO INTELIGENTE QUE SE RECOGE/DIFUMINA AL BAJAR Y REAPARECE AL SUBIR */
+        function renderInfiniteProductsMarquee() {
+            const track = document.getElementById('infinite-products-track');
+            if (!track) return;
+            const activeProducts = (Array.isArray(storeProducts) ? storeProducts : []).filter(p => p.estado !== 'Agotado');
+            const featuredServices = (typeof WORKSHOP_SERVICES !== 'undefined' && Array.isArray(WORKSHOP_SERVICES) ? WORKSHOP_SERVICES : []).slice(0, 3).map(s => ({
+                id: s.id,
+                isService: true,
+                titulo: s.name,
+                badge: s.popular ? 'Más Pedido' : 'Taller',
+                badgeCls: s.popular ? 'bg-amber-400 text-[#0F2138]' : 'bg-sky-100 text-[#0F2138]',
+                precio: s.isEvaluation ? 'Eval.' : ('$' + Number(s.price)),
+                photo: s.photo || 'img/paquete_completo.jpg'
+            }));
+
+            const items = activeProducts.map(p => ({
+                id: p.id,
+                isService: false,
+                categoria: p.categoria || 'Instrumento',
+                titulo: p.titulo,
+                badge: p.categoria === 'Accesorio' ? 'Repuesto' : (p.condicion === 'Nuevo' ? 'Nuevo' : 'Seminuevo'),
+                badgeCls: p.categoria === 'Accesorio'
+                    ? 'bg-emerald-400 text-[#0F2138]'
+                    : (p.condicion === 'Nuevo' ? 'bg-amber-300 text-[#0F2138]' : 'bg-slate-200 text-[#0F2138]'),
+                precio: '$' + Number(p.precio),
+                photo: (Array.isArray(p.photos) && p.photos[0]) ? p.photos[0] : (typeof p.photos === 'string' && p.photos ? p.photos.split(',')[0].trim() : 'img/strat_nueva.jpg')
+            })).concat(featuredServices);
+
+            if (!items.length) return;
+
+            const buildCard = (it) => `
+                <button type="button"
+                        data-marquee-id="${escapeHTML(it.id)}"
+                        data-marquee-kind="${it.isService ? 'service' : (it.categoria === 'Accesorio' ? 'accesorios' : 'instrumentos')}"
+                        class="marquee-product-card group shrink-0 w-64 sm:w-72 rounded-2xl bg-white/95 hover:bg-white border border-white/20 p-2.5 flex items-center gap-3 text-left shadow-md hover:shadow-xl transition-all cursor-pointer">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
+                        <img src="${escapeHTML(it.photo)}" alt="${escapeHTML(it.titulo)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1.5 mb-0.5">
+                            <span class="text-[9.5px] font-display font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${it.badgeCls}">${escapeHTML(it.badge)}</span>
+                            <span class="font-display text-sm font-extrabold text-[#0F2138]">${escapeHTML(it.precio)}</span>
+                        </div>
+                        <p class="font-display text-xs font-bold text-[#141B24] line-clamp-2 leading-snug group-hover:text-luthierSlate transition-colors">${escapeHTML(it.titulo)}</p>
+                    </div>
+                </button>
+            `;
+
+            const singlePass = items.map(buildCard).join('');
+            track.innerHTML = singlePass + singlePass;
+        }
+
+        function initSmartHeaderAndGuitarBackdrop() {
+            const headerWrap = document.getElementById('smart-sticky-header-wrap');
+            const track = document.getElementById('infinite-products-track');
+
+            if (track && !track.__marqueeBound) {
+                track.__marqueeBound = true;
+                track.addEventListener('click', (ev) => {
+                    const card = ev.target.closest('[data-marquee-id]');
+                    if (!card) return;
+                    const kind = card.getAttribute('data-marquee-kind');
+                    const id = card.getAttribute('data-marquee-id');
+                    if (kind === 'service') {
+                        navigateToView('taller');
+                    } else if (kind === 'accesorios') {
+                        navigateToView('accesorios');
+                    } else {
+                        navigateToView('instrumentos');
+                    }
+                    setTimeout(() => {
+                        const targetCard = document.querySelector(`[data-prod-id="${CSS.escape(id)}"], #srv-${CSS.escape(id)}`);
+                        if (targetCard) {
+                            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            targetCard.classList.add('search-target-highlight');
+                            setTimeout(() => targetCard.classList.remove('search-target-highlight'), 2400);
+                        }
+                    }, 160);
+                });
+            }
+
+            if (!headerWrap || headerWrap.__smartScrollBound) return;
+            headerWrap.__smartScrollBound = true;
+
+            let lastScrollY = window.scrollY || 0;
+            let ticking = false;
+
+            const isAnyHeaderOverlayActive = () => {
+                const searchInp = document.getElementById('home-live-search-input');
+                if (searchInp && document.activeElement === searchInp) return true;
+                const ids = ['search-dropdown-panel', 'corner-dots-dropdown', 'customer-account-menu'];
+                return ids.some(id => {
+                    const el = document.getElementById(id);
+                    return el && !el.classList.contains('hidden');
+                });
+            };
+
+            const updateHeaderOnScroll = () => {
+                const currentY = Math.max(0, window.scrollY || 0);
+                const delta = currentY - lastScrollY;
+
+                // 1. Difuminado progresivo del fondo de guitarra en el buscador a medida que se baja
+                const progress = Math.min(1, currentY / 240);
+                const opacity = (0.46 * (1 - progress * 0.72)).toFixed(3);
+                const blurPx = (progress * 7.5).toFixed(1) + 'px';
+                const scale = (1.02 + progress * 0.06).toFixed(3);
+                headerWrap.style.setProperty('--guitar-bg-opacity', opacity);
+                headerWrap.style.setProperty('--guitar-bg-blur', blurPx);
+                headerWrap.style.setProperty('--guitar-bg-scale', scale);
+
+                // 2. Ocultar recogiéndose/difuminando al bajar y reaparecer suavemente al subir
+                if (currentY <= 55 || isAnyHeaderOverlayActive()) {
+                    headerWrap.classList.remove('header-retracted');
+                } else if (delta > 7 && currentY > 105) {
+                    headerWrap.classList.add('header-retracted');
+                } else if (delta < -6) {
+                    headerWrap.classList.remove('header-retracted');
+                }
+
+                lastScrollY = currentY;
+                ticking = false;
+            };
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateHeaderOnScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+        }
+
         /* TRANSICIONES SUAVES AL BAJAR EN LA PÁGINA PRINCIPAL */
         function initScrollReveal() {
             initEnterpriseUpgrades();
+            renderInfiniteProductsMarquee();
+            initSmartHeaderAndGuitarBackdrop();
             const nodes = document.querySelectorAll('.reveal-on-scroll');
             if (!('IntersectionObserver' in window)) {
                 nodes.forEach(n => n.classList.add('is-visible'));
