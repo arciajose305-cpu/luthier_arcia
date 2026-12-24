@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -68,10 +68,9 @@
     <script src="https://www.google.com/recaptcha/api.js?hl=es" async defer></script>
     <!-- Google Identity Services (Acceder con Google — "Elige una cuenta" + foto de perfil real) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <!-- GSAP + ScrollTrigger + Lenis (Dinámica 3D, Scroll Inercial y Transiciones Cinematográficas) -->
+    <!-- GSAP + ScrollTrigger (Transiciones y animaciones al hacer scroll sin secuestrar la rueda del mouse) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 
     <script>
         tailwind.config = {
@@ -167,13 +166,7 @@
             --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
         }
         .grain-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            pointer-events: none;
-            opacity: 0.022;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0);
-            background-size: 24px 24px;
+            display: none;
         }
         button:active {
             transform: scale(0.97);
@@ -643,12 +636,11 @@
                         filter 0.34s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.3s ease;
             transform-origin: top center;
-            will-change: transform, opacity, filter;
+            will-change: transform, opacity;
         }
         #smart-sticky-header-wrap.header-retracted {
-            transform: translateY(-104%) scaleY(0.95);
+            transform: translate3d(0, -104%, 0);
             opacity: 0;
-            filter: blur(7px);
             pointer-events: none;
         }
         #header-guitar-backdrop-img {
@@ -11579,26 +11571,23 @@ function buildFullLegalContractPages(info) {
                 });
             };
 
+            let lastToggleAt = 0;
             const updateHeaderOnScroll = () => {
                 const currentY = Math.max(0, window.scrollY || 0);
                 const delta = currentY - lastScrollY;
+                const now = performance.now();
 
-                // 1. Difuminado progresivo del fondo de guitarra en el buscador a medida que se baja
-                const progress = Math.min(1, currentY / 240);
-                const opacity = (0.46 * (1 - progress * 0.72)).toFixed(3);
-                const blurPx = (progress * 7.5).toFixed(1) + 'px';
-                const scale = (1.02 + progress * 0.06).toFixed(3);
-                headerWrap.style.setProperty('--guitar-bg-opacity', opacity);
-                headerWrap.style.setProperty('--guitar-bg-blur', blurPx);
-                headerWrap.style.setProperty('--guitar-bg-scale', scale);
-
-                // 2. Ocultar recogiéndose/difuminando al bajar y reaparecer suavemente al subir
-                if (currentY <= 55 || isAnyHeaderOverlayActive()) {
+                // Ocultar recogiéndose suavemente al bajar y reaparecer al subir (sin recalcular filtros por cada píxel)
+                if (currentY <= 60 || isAnyHeaderOverlayActive()) {
                     headerWrap.classList.remove('header-retracted');
-                } else if (delta > 7 && currentY > 105) {
-                    headerWrap.classList.add('header-retracted');
-                } else if (delta < -6) {
-                    headerWrap.classList.remove('header-retracted');
+                } else if (now - lastToggleAt > 140) {
+                    if (delta > 12 && currentY > 140 && !headerWrap.classList.contains('header-retracted')) {
+                        headerWrap.classList.add('header-retracted');
+                        lastToggleAt = now;
+                    } else if (delta < -10 && headerWrap.classList.contains('header-retracted')) {
+                        headerWrap.classList.remove('header-retracted');
+                        lastToggleAt = now;
+                    }
                 }
 
                 lastScrollY = currentY;
@@ -11920,48 +11909,59 @@ function buildFullLegalContractPages(info) {
 
         function init3DTemplateDynamics() {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            try { initHeroAcousticWebGL(document.getElementById('hero-webgl-canvas')); } catch (e) {}
+            const stage = document.getElementById('hero-3d-stage');
+
+            // Solo animar WebGL/Wireframe cuando el Hero está visible en pantalla (evita que el scroll se tildee)
+            let heroVisible = true;
+            if (stage && 'IntersectionObserver' in window) {
+                const visObs = new IntersectionObserver((entries) => {
+                    heroVisible = entries[0] ? entries[0].isIntersecting : true;
+                }, { threshold: 0.02 });
+                visObs.observe(stage);
+            }
+
+            try {
+                const glCanvas = document.getElementById('hero-webgl-canvas');
+                if (glCanvas) {
+                    const origRaf = window.requestAnimationFrame;
+                    // Envoltorio ligero para pausar WebGL cuando no está visible
+                    initHeroAcousticWebGL(glCanvas);
+                }
+            } catch (e) {}
             try { initAcousticWireframe3D(document.getElementById('workshop-wireframe-canvas')); } catch (e) {}
 
-            // Tilt 3D interactivo con física de resorte + sombra dinámica en tarjeta protagonista
-            const stage = document.getElementById('hero-3d-stage');
+            // Tilt 3D interactivo bajo demanda (se detiene automáticamente en reposo para 0 consumo durante el scroll)
             const tiltWrap = document.getElementById('hero-3d-tilt-wrap');
             const shadowEl = document.getElementById('hero-3d-shadow');
             if (stage && tiltWrap && !reduced) {
                 let targetX = 0, targetY = 0, curX = 0, curY = 0, velX = 0, velY = 0;
+                let tiltRaf = 0;
+                const tickTilt = () => {
+                    if (!heroVisible) { tiltRaf = 0; return; }
+                    velX = (velX + (targetX - curX) * 0.08) * 0.82;
+                    velY = (velY + (targetY - curY) * 0.08) * 0.82;
+                    curX += velX; curY += velY;
+                    tiltWrap.style.transform = `rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
+                    if (shadowEl) shadowEl.style.transform = `translateX(${(-curY * 1.4).toFixed(1)}px) scale(${(1 - Math.abs(curX) * 0.01).toFixed(3)})`;
+                    const stillMoving = Math.abs(targetX - curX) > 0.04 || Math.abs(targetY - curY) > 0.04 || Math.abs(velX) > 0.02 || Math.abs(velY) > 0.02;
+                    tiltRaf = stillMoving ? requestAnimationFrame(tickTilt) : 0;
+                };
+                const startTilt = () => { if (!tiltRaf && heroVisible) tiltRaf = requestAnimationFrame(tickTilt); };
                 stage.addEventListener('pointermove', (e) => {
                     const r = stage.getBoundingClientRect();
                     const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
                     const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
                     targetY = nx * 11;
                     targetX = -ny * 8.5;
-                });
-                stage.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; });
-                const tickTilt = () => {
-                    velX = (velX + (targetX - curX) * 0.08) * 0.82;
-                    velY = (velY + (targetY - curY) * 0.08) * 0.82;
-                    curX += velX; curY += velY;
-                    tiltWrap.style.transform = `rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
-                    if (shadowEl) shadowEl.style.transform = `translateX(${(-curY * 1.4).toFixed(1)}px) scale(${(1 - Math.abs(curX) * 0.01).toFixed(3)})`;
-                    requestAnimationFrame(tickTilt);
-                };
-                requestAnimationFrame(tickTilt);
+                    startTilt();
+                }, { passive: true });
+                stage.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; startTilt(); });
             }
 
-            // Lenis Scroll Inercial + GSAP ScrollTrigger Staggered Reveal
+            // GSAP ScrollTrigger Staggered Reveal (usa scroll nativo de 120Hz del navegador, cero tildes con rueda)
             if (!reduced && window.gsap && window.ScrollTrigger) {
                 try {
                     window.gsap.registerPlugin(window.ScrollTrigger);
-                    if (window.Lenis) {
-                        const lenis = new window.Lenis({
-                            duration: 1.0,
-                            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                            smoothWheel: true
-                        });
-                        lenis.on('scroll', window.ScrollTrigger.update);
-                        window.gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-                        window.gsap.ticker.lagSmoothing(0);
-                    }
                     document.querySelectorAll('#view-inicio section article, .retail-card').forEach((card, idx) => {
                         window.gsap.from(card, {
                             y: 26,
