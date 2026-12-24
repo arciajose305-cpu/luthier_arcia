@@ -1291,68 +1291,97 @@
                 </div>
             </section>
 
-            <!-- BANNERS EDITORIALES DOBLES ESTILO JBL ("ESCUCHA LA DIFERENCIA" / TEXTO SOBRE FOTO EN ALTO CONTRASTE) -->
-            <section class="py-8 sm:py-10 bg-[#F4F4F3] border-b border-neutral-300">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                        <!-- Banner JBL 1: Subastas en Vivo -->
-                        <article data-action="nav-view" data-view="subastas" class="group relative h-[340px] sm:h-[380px] overflow-hidden bg-black cursor-pointer shadow-md">
-                            <img src="img/lespaul_usada.jpg" alt="Subastas en Vivo de Instrumentos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 jbl-hero-scrim"></div>
-                            <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
-                                <span class="bg-[#C9302C] text-white text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-3 py-1">
-                                    <i class="fa-solid fa-gavel mr-1"></i>Subasta en Vivo • KYC
-                                </span>
-                                <div class="bg-black/85 backdrop-blur-sm border border-white/25 px-3 py-1 text-right">
-                                    <span id="home-auction-urgent-pill" class="hidden"></span>
-                                    <span class="block text-[9px] uppercase tracking-widest text-[#D4AF37] font-bold">Próximo cierre</span>
-                                    <span id="home-next-auction-timer" class="font-mono text-xs font-extrabold text-white tabular-nums">--d --h --m --s</span>
-                                </div>
+            <!-- BANNERS EDITORIALES PANTALLA COMPLETA ESTILO JBL (3 COLUMNAS FULL-BLEED) -->
+            <section class="w-full bg-[#111111] border-b border-neutral-800">
+                <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-0.5 bg-neutral-900">
+                    <!-- Banner 1: Subastas en Vivo -->
+                    <article data-action="nav-view" data-view="subastas" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
+                        <img src="img/lespaul_usada.jpg" alt="Subastas en Vivo de Instrumentos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 jbl-hero-scrim"></div>
+                        <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
+                            <span class="bg-[#C9302C] text-white text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-3 py-1">
+                                <i class="fa-solid fa-gavel mr-1"></i>Subasta en Vivo • KYC
+                            </span>
+                            <div class="bg-black/85 backdrop-blur-sm border border-white/25 px-3 py-1 text-right">
+                                <span id="home-auction-urgent-pill" class="hidden"></span>
+                                <span class="block text-[9px] uppercase tracking-widest text-[#D4AF37] font-bold">Próximo cierre</span>
+                                <span id="home-next-auction-timer" class="font-mono text-xs font-extrabold text-white tabular-nums">--d --h --m --s</span>
                             </div>
-                            <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-7 z-10 space-y-2">
-                                <h3 class="marshall-headline text-3xl sm:text-4xl font-bold text-white jbl-text-shadow">
-                                    SUBASTAS EN VIVO BLINDADAS
-                                </h3>
-                                <p class="text-xs sm:text-sm text-neutral-100 max-w-lg leading-relaxed jbl-text-shadow">
-                                    Puja o consigna tu guitarra con verificación biométrica, protocolo antifraude y contrato legal firmado. <span data-active-auctions-count class="font-bold text-[#D4AF37]">Subastas activas hoy</span>.
-                                </p>
-                                <div class="pt-2">
-                                    <span class="inline-block bg-white group-hover:bg-neutral-200 text-black font-display font-extrabold text-xs px-5 py-2.5 transition-colors">
-                                        Ver Más Detalles
-                                    </span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Banner JBL 2: Beneficio 10% Primera Compra al Iniciar Sesión -->
-                        <article id="home-first-purchase-banner" class="group relative h-[340px] sm:h-[380px] overflow-hidden bg-black cursor-pointer shadow-md">
-                            <img src="img/acustica_nueva.jpg" alt="10% de descuento en tu primera compra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 jbl-hero-scrim"></div>
-                            <div class="absolute top-4 left-4 z-10">
-                                <span class="bg-[#D4AF37] text-black text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-3 py-1">
-                                    Beneficio Membresía • Primera Fila
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
+                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">
+                                SUBASTAS EN VIVO BLINDADAS
+                            </h3>
+                            <p class="text-xs text-neutral-100 leading-relaxed jbl-text-shadow">
+                                Puja o consigna tu guitarra con verificación biométrica, protocolo antifraude y contrato legal firmado. <span data-active-auctions-count class="font-bold text-[#D4AF37]">Subastas activas hoy</span>.
+                            </p>
+                            <div class="pt-2">
+                                <span class="inline-flex items-center gap-2 bg-white group-hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
+                                    <span>Ver Más Detalles</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                 </span>
                             </div>
-                            <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-7 z-10 space-y-2">
-                                <h3 class="marshall-headline text-3xl sm:text-4xl font-bold text-white jbl-text-shadow">
-                                    ESCUCHA LA DIFERENCIA • 10 % OFF
-                                </h3>
-                                <p class="text-xs sm:text-sm text-neutral-100 max-w-lg leading-relaxed jbl-text-shadow">
-                                    Inicia sesión o crea tu cuenta gratis y recibe automáticamente un <strong>10 % de descuento en tu primera compra</strong> de instrumentos, repuestos o servicios de taller.
-                                </p>
-                                <div class="pt-2">
-                                    <span class="inline-block bg-[#C9302C] group-hover:bg-[#a92320] text-white font-display font-extrabold text-xs px-5 py-2.5 transition-colors">
-                                        Activar mi 10 % Ahora
-                                    </span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+                        </div>
+                    </article>
 
-                    <!-- Banda sobria de marcas atendidas -->
-                    <div class="bg-white border border-neutral-300 px-5 py-3.5 flex flex-col md:flex-row items-center justify-between gap-2.5">
-                        <span class="text-[10.5px] font-display font-extrabold uppercase tracking-[0.2em] text-black shrink-0">Calibramos y trabajamos todas las marcas</span>
-                        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 font-serifLogo text-xs font-bold text-neutral-600 tracking-widest">
+                    <!-- Banner 2: Beneficio 10% Primera Compra al Iniciar Sesión -->
+                    <article id="home-first-purchase-banner" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
+                        <img src="img/acustica_nueva.jpg" alt="10% de descuento en tu primera compra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 jbl-hero-scrim"></div>
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-[#D4AF37] text-black text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-3 py-1">
+                                Beneficio Membresía • Primera Fila
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
+                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">
+                                ESCUCHA LA DIFERENCIA • 10 % OFF
+                            </h3>
+                            <p class="text-xs text-neutral-100 leading-relaxed jbl-text-shadow">
+                                Inicia sesión o crea tu cuenta gratis y recibe automáticamente un <strong>10 % de descuento en tu primera compra</strong> de instrumentos, repuestos o servicios de taller.
+                            </p>
+                            <div class="pt-2">
+                                <span class="inline-flex items-center gap-2 bg-[#C9302C] group-hover:bg-[#a92320] text-white font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
+                                    <span>Activar mi 10 % Ahora</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Banner 3 (Nueva Sección): Diagnóstico IA y Delivery Express -->
+                    <article onclick="document.getElementById('wa-chat-toggle')?.click()" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
+                        <img src="img/paquete_completo.jpg" alt="Diagnóstico IA y Delivery Express en Panamá" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 jbl-hero-scrim"></div>
+                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
+                            <span class="bg-black/80 backdrop-blur-sm text-white border border-white/20 text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-2.5 py-1">
+                                <i class="fa-brands fa-whatsapp text-[#25D366] mr-1"></i>Asistente IA • 24/7
+                            </span>
+                            <span class="bg-[#D4AF37] text-black text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1">
+                                Delivery Gratis ≥ $15
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
+                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">
+                                DIAGNÓSTICO IA Y DELIVERY EXPRESS
+                            </h3>
+                            <p class="text-xs text-neutral-100 leading-relaxed jbl-text-shadow">
+                                ¿Tu guitarra trastea, desafina o mete ruido? Cotiza al instante con nuestro luthier virtual o agenda entrega a domicilio en Ciudad de Panamá.
+                            </p>
+                            <div class="pt-2">
+                                <span class="inline-flex items-center gap-2 bg-white group-hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
+                                    <span>Diagnosticar Ahora</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Banda sobria de marcas atendidas a pantalla completa -->
+                <div class="w-full bg-white border-t border-neutral-300 px-4 sm:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-2.5">
+                    <span class="text-[10.5px] font-display font-extrabold uppercase tracking-[0.2em] text-black shrink-0">Calibramos y trabajamos todas las marcas</span>
+                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 font-serifLogo text-xs font-bold text-neutral-600 tracking-widest">
                             <span>FENDER</span>
                             <span>GIBSON</span>
                             <span>MARSHALL</span>
@@ -1363,7 +1392,6 @@
                             <span>PRS</span>
                         </div>
                     </div>
-                </div>
             </section>
         </div>
 
@@ -7943,10 +7971,21 @@
                         firmaContrato: signatureDataUrl
                     };
 
+                    const aucRecaptchaToken = (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function')
+                        ? String(window.grecaptcha.getResponse() || '')
+                        : '';
                     storeKycRecords.unshift(kycRecord);
                     saveKycRecordsLocal();
                     storeAuctions.unshift(newAuction);
-                    await persistAuctions('submitAuction', newAuction, '', kycRecord, pdfResult.base64, pdfResult.fileName, contractHash);
+                    const aucServerRes = await persistAuctions('submitAuction', newAuction, '', kycRecord, pdfResult.base64, pdfResult.fileName, contractHash, aucRecaptchaToken);
+                    if (aucServerRes && aucServerRes.recaptchaFailed) {
+                        storeAuctions.shift();
+                        storeKycRecords.shift();
+                        saveKycRecordsLocal();
+                        resetHumanShield();
+                        showToast('Verificación reCAPTCHA rechazada por el servidor. Marca «No soy un robot» nuevamente.');
+                        return;
+                    }
 
                     // Descargar copia local del PDF inmutable al vendedor
                     if (pdfResult.blobUrl) {
@@ -8316,7 +8355,7 @@
             renderAuctionsGrid();
         }
 
-        async function persistAuctions(actionName = 'saveAuctions', singleAuction = null, bidderEmail = '', kycRecord = null, contractPdfBase64 = '', contractPdfName = '', contractHash = '') {
+        async function persistAuctions(actionName = 'saveAuctions', singleAuction = null, bidderEmail = '', kycRecord = null, contractPdfBase64 = '', contractPdfName = '', contractHash = '', recaptchaToken = '') {
             try { localStorage.setItem(STORAGE_KEYS.AUCTIONS, JSON.stringify(storeAuctions)); } catch (e) {}
             renderAuctionsGrid();
             if (isAdminMode) renderAdminAuctionsList();
@@ -8325,7 +8364,7 @@
             const sheetsUrl = getActiveSheetsUrl();
             if (sheetsUrl && !sheetsUrl.includes('output=csv') && !sheetsUrl.endsWith('.csv')) {
                 try {
-                    await fetch(sheetsUrl, {
+                    const res = await fetch(sheetsUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
@@ -8337,12 +8376,15 @@
                             contractPdfBase64,
                             contractPdfName,
                             contractHash,
+                            recaptchaToken,
                             allAuctions: storeAuctions,
                             auctions: storeAuctions
                         })
                     });
+                    return await res.json().catch(() => null);
                 } catch (e) {}
             }
+            return null;
         }
 
         /* Fórmula transparente: duración según precio + escala móvil 15%–30% + tarjeta 2.5%–3.5% (35% tope para $100) */
@@ -11427,7 +11469,10 @@ function buildFullLegalContractPages(info) {
                     showToast('Demasiados intentos fallidos. Espera 60 segundos por seguridad.');
                     return;
                 }
-                if (!window.grecaptcha || window.__custLoginRecaptchaId === undefined || !window.grecaptcha.getResponse(window.__custLoginRecaptchaId)) {
+                const loginRecaptchaToken = (window.grecaptcha && window.__custLoginRecaptchaId !== undefined)
+                    ? String(window.grecaptcha.getResponse(window.__custLoginRecaptchaId) || '')
+                    : '';
+                if (!loginRecaptchaToken) {
                     showToast('Completa la verificación oficial de Google reCAPTCHA («No soy un robot»).');
                     return;
                 }
@@ -11441,9 +11486,16 @@ function buildFullLegalContractPages(info) {
                     const res = await fetch(getActiveSheetsUrl(), {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'loginCustomer', email: em, passHash: hash })
+                        body: JSON.stringify({ action: 'loginCustomer', email: em, passHash: hash, recaptchaToken: loginRecaptchaToken })
                     });
                     const data = await res.json();
+                    if (data && data.recaptchaFailed) {
+                        if (window.grecaptcha && window.__custLoginRecaptchaId !== undefined) {
+                            try { window.grecaptcha.reset(window.__custLoginRecaptchaId); } catch (err) {}
+                        }
+                        showToast('Verificación reCAPTCHA rechazada por el servidor. Marca «No soy un robot» nuevamente.');
+                        return;
+                    }
                     if (data && data.ok && data.customer) match = data.customer;
                 } catch (err) {}
 
@@ -11484,7 +11536,10 @@ function buildFullLegalContractPages(info) {
             document.getElementById('customer-register-form')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if ((document.getElementById('cust-hp-trap')?.value || '').trim()) return;
-                if (!window.grecaptcha || window.__custRegRecaptchaId === undefined || !window.grecaptcha.getResponse(window.__custRegRecaptchaId)) {
+                const regRecaptchaToken = (window.grecaptcha && window.__custRegRecaptchaId !== undefined)
+                    ? String(window.grecaptcha.getResponse(window.__custRegRecaptchaId) || '')
+                    : '';
+                if (!regRecaptchaToken) {
                     showToast('Completa la verificación oficial de Google reCAPTCHA («No soy un robot»).');
                     return;
                 }
@@ -11509,9 +11564,16 @@ function buildFullLegalContractPages(info) {
                     const res = await fetch(getActiveSheetsUrl(), {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'registerCustomer', customer: { name: `${fn} ${ln}`.trim(), email: em, phone: ph, province: pr, passHash, address: buyerProfile.address, paymentSummary: buyerProfile.paymentSummary } })
+                        body: JSON.stringify({ action: 'registerCustomer', recaptchaToken: regRecaptchaToken, customer: { name: `${fn} ${ln}`.trim(), email: em, phone: ph, province: pr, passHash, address: buyerProfile.address, paymentSummary: buyerProfile.paymentSummary } })
                     });
                     const data = await res.json();
+                    if (data && data.recaptchaFailed) {
+                        if (window.grecaptcha && window.__custRegRecaptchaId !== undefined) {
+                            try { window.grecaptcha.reset(window.__custRegRecaptchaId); } catch (err) {}
+                        }
+                        showToast('Verificación reCAPTCHA rechazada por el servidor. Marca «No soy un robot» nuevamente.');
+                        return;
+                    }
                     if (data && data.duplicate) {
                         showToast('Ese correo ya existe en Luthier Arcia. Usa la pestaña «Recuperar» para acceder o cambiar tu clave.');
                         openCustomerAuthModal('recover');
