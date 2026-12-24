@@ -1343,27 +1343,29 @@
         <!-- =====================================================================
              CATÁLOGO 4: SUBASTA EN VIVO (CALCULADORA DE COMISIÓN + GOOGLE SHEETS)
         ====================================================================== -->
-        <section id="view-subastas" class="hidden py-7 sm:py-9 bg-luthierSoftBg border-b border-luthierBorder animate-slide-up">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-                <!-- Cabecera Editorial Profesional de Subasta en Vivo -->
-                <div class="rounded-2xl bg-[#0F2138] text-white p-6 sm:p-7 border border-[#1E3A5F] shadow-[0_14px_38px_rgba(15,33,56,0.16)] relative overflow-hidden">
+        <section id="view-subastas" class="hidden py-7 sm:py-9 bg-[#F4F4F3] border-b border-neutral-300 animate-slide-up">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-7">
+                <!-- Cabecera Editorial Marshall Negro & Dorado de Subasta en Vivo -->
+                <div class="bg-[#0A0A0A] text-white p-6 sm:p-8 border border-neutral-800 shadow-[0_18px_48px_rgba(0,0,0,0.28)] relative overflow-hidden">
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                        <div class="space-y-2 max-w-2xl">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-display font-semibold tracking-[0.12em] uppercase text-amber-300">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <div class="space-y-2.5 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-[#C9A24D]/40 text-[10.5px] font-display font-bold tracking-[0.18em] uppercase text-[#F3D98B]">
+                                <span class="w-2 h-2 rounded-full bg-[#B91C1C] animate-pulse"></span>
                                 <span>Sala de Subastas Verificadas • República de Panamá</span>
                             </div>
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white leading-tight">Subasta en Vivo de Instrumentos</h2>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Pujas en tiempo real con identidad verificada, respaldo contractual bajo leyes de Panamá y pago seguro exclusivamente con tarjeta.
+                            <h2 class="marshall-headline text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[0.98]">
+                                SUBASTA EN VIVO DE INSTRUMENTOS
+                            </h2>
+                            <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                                Pujas en tiempo real con identidad verificada, respaldo contractual bajo leyes de Panamá y pago seguro exclusivamente con <strong class="text-[#F3D98B]">Tarjeta Visa / Mastercard</strong>.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                            <button type="button" id="toggle-sell-auction-btn" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-[#0F2138] font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all cursor-pointer">
-                                <i class="fa-solid fa-gavel text-[#9F1D27]"></i>
+                            <button type="button" id="toggle-sell-auction-btn" class="inline-flex items-center gap-2 bg-[#C9A24D] hover:bg-[#F3D98B] text-[#0A0A0A] font-display font-extrabold uppercase tracking-[0.12em] text-xs px-5 py-3.5 shadow-md transition-colors cursor-pointer">
+                                <i class="fa-solid fa-gavel"></i>
                                 <span>Subastar mi instrumento</span>
                             </button>
-                            <button type="button" data-action="sync-sheets" title="Actualizar pujas en tiempo real" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-display font-semibold text-xs px-4 py-3 rounded-xl transition-all cursor-pointer">
+                            <button type="button" data-action="sync-sheets" title="Actualizar pujas en tiempo real" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-display font-bold uppercase tracking-[0.1em] text-xs px-4 py-3.5 transition-colors cursor-pointer">
                                 <i class="fa-solid fa-rotate"></i>
                                 <span>Actualizar</span>
                             </button>
@@ -2482,46 +2484,136 @@
         <!-- =====================================================================
              SECCIÓN LEGAL: TÉRMINOS Y CONDICIONES, POLÍTICA DE PRIVACIDAD Y POLÍTICA DE EMPRESA (PANAMÁ)
         ====================================================================== -->
-        <section id="view-legal" class="hidden py-7 sm:py-9 bg-luthierSoftBg border-b border-luthierBorder animate-slide-up">
+        <section id="view-legal" class="hidden py-7 sm:py-10 bg-[#F4F4F3] border-b border-neutral-300 animate-slide-up">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-                <div class="rounded-2xl bg-[#122640] text-white p-6 flex flex-wrap items-center justify-between gap-4 shadow-md">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 bg-amber-400 text-luthierBlack text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-                            <i class="fa-solid fa-scale-balanced"></i> Marco Legal Vigente • República de Panamá
+                <!-- Cabecera Editorial Marshall Negro & Dorado -->
+                <div class="bg-[#0A0A0A] text-white p-6 sm:p-8 border border-neutral-800 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center gap-1.5 bg-[#C9A24D] text-[#0A0A0A] text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-2.5 py-1">
+                            <i class="fa-solid fa-scale-balanced"></i> Marco Jurídico Oficial • República de Panamá
                         </span>
-                        <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Términos, Condiciones, Política de Privacidad y Política de Empresa</h2>
-                        <p class="text-xs text-blue-100 mt-1">Diseñados para proteger la integridad de Luthier Arcia y ofrecer total transparencia y seguridad a nuestros clientes.</p>
+                        <h2 class="marshall-headline text-2xl sm:text-4xl font-bold text-white mt-1">
+                            AVISO DE PRIVACIDAD, TÉRMINOS DE USO Y CONDICIONES DE PAGO
+                        </h2>
+                        <p class="text-xs sm:text-sm text-neutral-300">
+                            Documento vinculante de <strong class="text-white">Luthier Arcia</strong> (administrado por José Arcia) • Vigencia permanente • Ley 81/2019, Ley 51/2008, Ley 45/2007 y Código Penal de Panamá.
+                        </p>
                     </div>
-                    <button type="button" id="download-policies-pdf-btn" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-luthierBlack font-display font-extrabold text-xs px-5 py-3 rounded-xl shadow-md transition-colors cursor-pointer shrink-0">
-                        <i class="fa-solid fa-file-pdf"></i><span>Descargar Políticas en PDF</span>
+                    <button type="button" id="download-policies-pdf-btn" class="inline-flex items-center gap-2 bg-[#C9A24D] hover:bg-[#F3D98B] text-[#0A0A0A] font-display font-extrabold uppercase tracking-wider text-xs px-5 py-3.5 shadow-md transition-colors cursor-pointer shrink-0">
+                        <i class="fa-solid fa-file-pdf"></i><span>Descargar Políticas PDF</span>
                     </button>
                 </div>
 
-                <div class="bg-[#FCFBF9] rounded-2xl border border-luthierBorder p-6 sm:p-8 shadow-sm font-legal text-xs sm:text-[13px] text-[#222A33] leading-relaxed space-y-5">
-                    <div>
-                        <h3 class="font-display text-base font-extrabold text-luthierSlate uppercase border-b border-luthierBorder pb-1.5 mb-2.5">I. Términos y Condiciones Generales de Uso y Subastas</h3>
-                        <p class="mb-2"><strong>1. Naturaleza del Servicio:</strong> <strong>Luthier Arcia</strong> (Ciudad de Panamá, administrado por José Arcia) opera como taller especializado de luthería, tienda de instrumentos musicales y plataforma intermediaria de <strong>Subasta en Vivo</strong>. Al navegar, comprar, pujar o consignar un instrumento, el usuario acepta íntegramente estos términos.</p>
-                        <p class="mb-2"><strong>2. Elegibilidad y Verificación Antifraude (KYC):</strong> Para vender o subastar instrumentos es obligatorio ser mayor de edad, validar el correo electrónico mediante código OTP (vigencia de 15 minutos), presentar fotografías en vivo de cédula panameña original (con guiones obligatorios), superar la prueba biométrica de vida en 4 etapas y firmar digitalmente el contrato vinculante. Ninguna subasta se publica sin validación previa de Luthier Arcia.</p>
-                        <p class="mb-2"><strong>3. Medios de Pago Seguros en Subastas:</strong> Por política estricta de prevención de fraude, en las Subastas en Vivo únicamente se aceptan pagos trazables mediante <strong>Tarjeta de Crédito/Débito</strong> o plataforma <strong>Yappy</strong> (no se acepta efectivo). Los fondos se resguardan hasta verificar la entrega conforme del instrumento.</p>
-                        <p class="mb-2"><strong>4. Comisiones, Penalidad del 25 % y Bloqueo Permanente:</strong> Las ventas en subasta están sujetas a la escala móvil operativa (15 % a 30 % más 2.5 % a 3.5 % por procesamiento de tarjeta, con tope máximo de 35 % para artículos hasta $150). Cualquier incumplimiento del vendedor (retiro indebido tras pujas, negativa de entrega, falsedad de descripción o firma discordante) genera una <strong>penalidad obligatoria del 25 %</strong> a favor de Luthier Arcia y la <strong>denegación definitiva de acceso futuro</strong>, además de las acciones penales aplicables por delitos contra el patrimonio económico (estafa) y contra la fe pública (falsedad documental) conforme al <strong>Código Penal de la República de Panamá</strong>.</p>
-                        <p class="mb-2"><strong>5. Beneficio de 10 % en Primera Compra y Política de Cookies:</strong> Todo cliente que inicie sesión o cree su cuenta recibe automáticamente un <strong>10 % de descuento en su primera compra</strong> (intransferible y válido una única vez por correo registrado). Al ingresar al sitio, el usuario puede aceptar o configurar las cookies esenciales, funcionales y promocionales conforme a la Ley 81 de 2019.</p>
-                        <p><strong>5. Exoneración de Responsabilidad y Artículos Prohibidos:</strong> Queda prohibido ofrecer instrumentos robados, falsificados o de procedencia ilícita. Luthier Arcia se reserva el derecho de suspender, rechazar o cancelar publicaciones sospechosas sin responsabilidad alguna. El vendedor responde exclusiva y directamente ante cualquier reclamo legal de propiedad o vicio oculto.</p>
-                    </div>
+                <!-- Índice Rápido estilo Uber Legal -->
+                <div class="bg-white border border-neutral-300 p-3 flex flex-wrap items-center gap-2 text-[11px] font-display font-bold uppercase tracking-wider">
+                    <a href="#legal-sec-privacidad" class="px-3 py-2 bg-[#0A0A0A] text-white hover:bg-[#C9A24D] hover:text-black transition-colors">1. Aviso de Privacidad</a>
+                    <a href="#legal-sec-terminos" class="px-3 py-2 bg-neutral-100 text-black hover:bg-[#0A0A0A] hover:text-white transition-colors">2. Términos Generales de Uso</a>
+                    <a href="#legal-sec-pagos" class="px-3 py-2 bg-neutral-100 text-black hover:bg-[#0A0A0A] hover:text-white transition-colors">3. Condiciones de Pago y Cargos</a>
+                    <a href="#legal-sec-taller" class="px-3 py-2 bg-neutral-100 text-black hover:bg-[#0A0A0A] hover:text-white transition-colors">4. Política de Taller y Garantía</a>
+                </div>
 
-                    <div>
-                        <h3 class="font-display text-base font-extrabold text-luthierSlate uppercase border-b border-luthierBorder pb-1.5 mb-2.5">II. Política de la Empresa (Taller, Tienda, Garantía y Cupones)</h3>
-                        <p class="mb-2"><strong>1. Garantía de Taller:</strong> Todo trabajo de calibración, electrónica y pulido realizado por José Arcia cuenta con <strong>7 días calendario de garantía técnica</strong> para ajustes finos derivados del servicio contratado, siempre que el instrumento no haya sido golpeado, expuesto a humedad extrema o manipulado por terceros.</p>
-                        <p class="mb-2"><strong>2. Custodia y Retiro de Instrumentos:</strong> Una vez notificada la finalización del trabajo, el cliente dispone de <strong>15 días calendario</strong> para coordinar su retiro o delivery sin costo de almacenaje. Pasados 30 días sin respuesta comprobable, Luthier Arcia podrá aplicar cargos razonables de resguardo.</p>
-                        <p class="mb-2"><strong>3. Precios, Stock y Cambios:</strong> Los precios de instrumentos nuevos y seminuevos pueden variar según disponibilidad e importación. Los instrumentos usados se entregan probados y calibrados; no aplican devoluciones por cambio de opinión una vez recibido conforme el instrumento, salvo defecto oculto no informado (conforme a la <strong>Ley 45 de 2007 — ACODECO</strong>).</p>
-                        <p><strong>4. Códigos Promocionales Intransferibles:</strong> Los códigos de descuento emitidos por Luthier Arcia son de <strong>uso único, irrepetibles e intransferibles</strong>, aplican exclusivamente a los artículos o categorías indicados y no son acumulables con otras promociones ni canjeables por efectivo.</p>
-                    </div>
+                <!-- CUERPO JURÍDICO EXTENSO ESTILO UBER A FAVOR DE LUTHIER ARCIA -->
+                <div class="bg-white border border-neutral-300 p-6 sm:p-9 shadow-sm font-legal text-xs sm:text-[13.5px] text-[#1E1E1E] leading-[1.72] space-y-8">
 
-                    <div>
-                        <h3 class="font-display text-base font-extrabold text-luthierSlate uppercase border-b border-luthierBorder pb-1.5 mb-2.5">III. Política de Privacidad y Protección de Datos (Ley 81 de 2019 — Panamá)</h3>
-                        <p class="mb-2"><strong>1. Datos Recopilados y Finalidad:</strong> Recopilamos datos de contacto (nombre, teléfono, correo) para procesar pedidos, alertas y seguimiento de subastas; y, exclusivamente para vendedores en subasta, documentos de identidad (cédula, selfie, biometría y firma) con el único fin de prevenir estafas y proteger a compradores y a Luthier Arcia.</p>
-                        <p class="mb-2"><strong>2. Confidencialidad y No Divulgación:</strong> Los expedientes KYC nunca se muestran públicamente ni se venden a terceros. Únicamente podrán ser entregados al <strong>Ministerio Público</strong> o autoridad judicial competente de la República de Panamá en caso de denuncia formal por presunto fraude o incumplimiento contractual grave.</p>
-                        <p><strong>3. Derechos ARCO y Baja de Correos:</strong> En cumplimiento de la <strong>Ley 81 de 26 de marzo de 2019 (ANTAI)</strong>, todo cliente puede solicitar acceso, rectificación o cancelación de sus datos escribiendo a <strong>arciajose305@gmail.com</strong>, o cancelar los boletines promocionales en 1 clic desde el enlace «Anular suscripción» al pie de cada correo.</p>
-                    </div>
+                    <!-- SECCIÓN I: AVISO DE PRIVACIDAD EXTENSO ESTILO UBER -->
+                    <article id="legal-sec-privacidad" class="space-y-4">
+                        <div class="border-b-2 border-[#0A0A0A] pb-2">
+                            <span class="font-display text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#C9A24D]">Sección I • Ley 81 de 26 de marzo de 2019 (ANTAI)</span>
+                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-[#0A0A0A] mt-0.5">AVISO DE PRIVACIDAD Y TRATAMIENTO DE DATOS PERSONALES</h3>
+                        </div>
+
+                        <p><strong>1. Alcance, Responsable y Aceptación Vinculante:</strong> El presente Aviso de Privacidad describe cómo <strong>LUTHIER ARCIA</strong> (taller especializado, tienda de instrumentos musicales y plataforma digital administrada por <strong>José Arcia</strong>, domiciliado en la Ciudad de Panamá, República de Panamá, correo oficial <code>arciajose305@gmail.com</code>, teléfono <code>+507 6453-7911</code>, en adelante <strong>«LA EMPRESA»</strong> o <strong>«LUTHIER ARCIA»</strong>) recopila, utiliza, verifica, resguarda, comparte y protege los datos personales de clientes, compradores, postores, vendedores, suscriptores y visitantes del sitio web y aplicación móvil. Al registrarse, navegar, realizar compras, agendar reparaciones o participar en Subastas en Vivo, el usuario otorga su consentimiento expreso, informado e irrevocable conforme a la <strong>Ley 81 de 2019 sobre Protección de Datos Personales</strong> de la República de Panamá.</p>
+
+                        <p><strong>2. Categorías de Datos que Recopilamos:</strong> Dependiendo de los servicios que utilices, LUTHIER ARCIA recopila: <strong>(a) Datos de Identificación y Cuenta:</strong> nombre completo, correo electrónico único, teléfono o WhatsApp, provincia, contraseña cifrada mediante algoritmo SHA-256 o credenciales de autenticación externa (Google / Apple, incluida fotografía de perfil pública); <strong>(b) Datos de Verificación Antifraude y KYC (obligatorios para vendedores en Subastas en Vivo):</strong> número de cédula de identidad personal con guiones, fecha de nacimiento, dirección residencial exacta, fotografías capturadas en tiempo real de cédula delantera y trasera, selfie sosteniendo el documento, registro biométrico facial de prueba de vida (Liveness 4/4) y firma manuscrita digital cotejable; <strong>(c) Datos de Ubicación y Logística:</strong> coordenadas GPS o pin interactivo de mapa y dirección de entrega; <strong>(d) Datos Transaccionales y de Pago:</strong> historial de compras, pujas, servicios contratados, cupones utilizados y referencia tokenizada de tarjeta (últimos 4 dígitos y vencimiento; nunca almacenamos CVV en texto plano); y <strong>(e) Datos Técnicos y de Seguridad:</strong> registros de conexión, marca de tiempo, verificaciones Google reCAPTCHA, códigos OTP de correo/WhatsApp y sellos criptográficos SHA-256 de documentos contractuales.</p>
+
+                        <p><strong>3. Cómo Utilizamos la Información:</strong> LUTHIER ARCIA trata los datos recabados para: (i) prestar servicios de luthería, venta de guitarras nuevas y seminuevas, repuestos y entrega a domicilio; (ii) autenticar la identidad real de compradores y vendedores y prevenir estafas, suplantación de identidad, manipulación de pujas (<em>shill bidding</em>) y contracargos bancarios; (iii) emitir y resguardar contratos jurídicos inmutables de 10 páginas; (iv) gestionar notificaciones transaccionales, alertas de subastas y boletines promocionales; y (v) ejercer la defensa jurídica, administrativa, civil o penal de LUTHIER ARCIA ante cualquier autoridad.</p>
+
+                        <p><strong>4. Intercambio, Divulgación y Remisión Legal a Autoridades:</strong> LUTHIER ARCIA <strong>no vende ni alquila</strong> datos personales a terceros. Sin embargo, el usuario autoriza expresamente a LA EMPRESA a compartir o remitir la información necesaria con: (a) proveedores tecnológicos de nube, alojamiento, correo electrónico y pasarelas bancarias necesarios para operar la plataforma; (b) entidades procesadoras de tarjetas en caso de disputas o contracargos; y (c) el <strong>Ministerio Público de la República de Panamá, la Dirección de Investigación Judicial (DIJ), ACODECO, ANTAI y Tribunales de Justicia</strong>, incluyendo el expediente KYC íntegro, cédula, biometría, firma digital y contrato PDF, ante cualquier indicio de estafa, falsedad o incumplimiento contractual grave, sin necesidad de notificación previa al infractor.</p>
+
+                        <p><strong>5. Conservación, Bloqueo Antifraude y Seguridad de Datos:</strong> Los datos se resguardan bajo control exclusivo de la administración de LUTHIER ARCIA mediante cifrado, validación OTP y restricciones de acceso. Los expedientes contractuales y registros antifraude se conservarán durante toda la relación comercial y por el plazo máximo de prescripción de las acciones civiles y penales en la República de Panamá. <strong>No procederá la supresión o cancelación de datos</strong> mientras existan pedidos pendientes, disputas bancarias, penalidades impagas del 25 %, investigaciones de fraude o registros de bloqueo definitivo vigentes.</p>
+
+                        <p><strong>6. Derechos del Titular (ARCO) y Baja de Comunicaciones:</strong> Salvo las excepciones legales de retención probatoria descritas en el numeral anterior, el usuario puede solicitar acceso, rectificación o actualización de sus datos escribiendo a <code>arciajose305@gmail.com</code>, o cancelar correos promocionales en cualquier momento mediante el enlace «Anular suscripción».</p>
+                    </article>
+
+                    <!-- SECCIÓN II: TÉRMINOS Y CONDICIONES GENERALES ESTILO UBER -->
+                    <article id="legal-sec-terminos" class="space-y-4 pt-4 border-t border-neutral-200">
+                        <div class="border-b-2 border-[#0A0A0A] pb-2">
+                            <span class="font-display text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#C9A24D]">Sección II • Contrato General de Uso</span>
+                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-[#0A0A0A] mt-0.5">TÉRMINOS Y CONDICIONES GENERALES DE USO</h3>
+                        </div>
+
+                        <p><strong>1. Relación Contractual:</strong> Los presentes Términos regulan el acceso y uso del sitio web, la aplicación móvil, los servicios de taller, la tienda en línea y la Sala de Subastas en Vivo operados por <strong>LUTHIER ARCIA</strong> (José Arcia) en la República de Panamá. Al acceder o utilizar cualquier servicio, el usuario acepta obligarse jurídicamente por estos Términos. Si no está de acuerdo, deberá abstenerse de utilizar la plataforma. LUTHIER ARCIA podrá modificar o actualizar estos Términos en cualquier momento sin responsabilidad alguna, entrando en vigor desde su publicación.</p>
+
+                        <p><strong>2. Naturaleza de los Servicios e Intermediación:</strong> En la tienda y el taller, LUTHIER ARCIA comercializa instrumentos y presta servicios técnicos directos. En el módulo de <strong>Subasta en Vivo</strong>, cuando el bien pertenece a un tercero consignante, LUTHIER ARCIA actúa exclusivamente como plataforma intermediaria tecnológica y verificadora, sin asumir propiedad ni garantía solidaria sobre bienes consignados por terceros vendedores. LUTHIER ARCIA se reserva el derecho absoluto e inapelable de aprobar, pausar, extender, rechazar o cancelar cualquier publicación o cuenta sin expresión de causa ni obligación indemnizatoria.</p>
+
+                        <p><strong>3. Cuentas Únicas, Seguridad y Conducta Prohibida:</strong> Solo se permite <strong>una (1) cuenta por correo electrónico registrado</strong>. El usuario es responsable absoluto de la confidencialidad de su contraseña y de toda actividad realizada desde su cuenta. Queda estrictamente prohibido: (i) crear cuentas múltiples o suplantar identidades; (ii) realizar pujas ficticias o coordinadas (<em>shill bidding</em>); (iii) retirar un instrumento tras recibir pujas o negarse a entregarlo al postor ganador; (iv) publicar bienes robados, falsificados o con vicios ocultos; o (v) intentar vulnerar controles de seguridad, CAPTCHA, OTP o biometría. Toda infracción conlleva <strong>bloqueo permanente e irrevocable</strong>.</p>
+                    </article>
+
+                    <!-- SECCIÓN 4 DE PAGO ESTILO TABLA CON ICONOS (REFERENCIA DIRECTA A UBER) -->
+                    <article id="legal-sec-pagos" class="space-y-4 pt-4 border-t border-neutral-200">
+                        <div class="border-b-2 border-[#0A0A0A] pb-2">
+                            <span class="font-display text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#C9A24D]">Sección III • Cláusula Esencial de Pagos</span>
+                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-[#0A0A0A] mt-0.5">4. CONDICIONES DE PAGO, COMISIONES, PENALIDADES Y CARGOS</h3>
+                        </div>
+                        <p>El usuario entiende y acepta que la compra de instrumentos, contratación de servicios de luthería y participación en Subastas en Vivo puede generar cargos, comisiones o penalidades aplicables a favor de <strong>LUTHIER ARCIA</strong> («Cargos»). Dichos Cargos se rigen estrictamente por la siguiente tabla operativa:</p>
+
+                        <div class="border border-neutral-300 divide-y divide-neutral-300 bg-[#FAFAFA]">
+                            <div class="flex items-start gap-4 p-4">
+                                <div class="w-10 h-10 bg-[#0A0A0A] text-[#F3D98B] flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-store"></i></div>
+                                <div>
+                                    <p class="font-display font-bold text-xs uppercase tracking-wider text-black">Pagos en Tienda y Taller (Ventas Directas)</p>
+                                    <p class="mt-0.5">Aceptamos <strong>Tarjeta (Visa / Mastercard), Yappy y Efectivo</strong>. El delivery en Ciudad de Panamá es gratis en pedidos desde <strong>$15.00 USD</strong>; montos menores o envíos al interior del país causan tarifa de mensajería o encomienda comunicada previamente.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4">
+                                <div class="w-10 h-10 bg-[#0A0A0A] text-[#F3D98B] flex items-center justify-center text-base shrink-0"><i class="fa-regular fa-credit-card"></i></div>
+                                <div>
+                                    <p class="font-display font-bold text-xs uppercase tracking-wider text-black">Pagos Exclusivos en Subasta en Vivo (Solo Tarjeta)</p>
+                                    <p class="mt-0.5">Por seguridad bancaria antifraude, en las <strong>Subastas en Vivo únicamente se acepta Tarjeta de Crédito o Débito (Visa / Mastercard)</strong>. Queda excluido Yappy y efectivo en subastas. Al ganar la subasta al cierre, el cargo se procesa automáticamente sobre la tarjeta vinculada más el recargo bancario de procesamiento (<strong>2.5 % a 3.5 %</strong>).</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4">
+                                <div class="w-10 h-10 bg-[#0A0A0A] text-[#F3D98B] flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-percent"></i></div>
+                                <div>
+                                    <p class="font-display font-bold text-xs uppercase tracking-wider text-black">Comisiones de Escala Móvil por Venta en Subasta</p>
+                                    <p class="mt-0.5">Todo vendedor consignante acepta de forma irrevocable la comisión operativa de <strong>15 % a 30 %</strong> según el valor del instrumento (con tope integrado de hasta <strong>35 %</strong> para artículos hasta $150 USD, incluyendo procesamiento con tarjeta, fotografía, verificación técnica, seguro y gestión de catálogo).</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4">
+                                <div class="w-10 h-10 bg-[#B91C1C] text-white flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-gavel"></i></div>
+                                <div>
+                                    <p class="font-display font-bold text-xs uppercase tracking-wider text-[#B91C1C]">Penalidad Irrevocable del 25 % por Incumplimiento</p>
+                                    <p class="mt-0.5">Si un vendedor se retracta tras recibir pujas, se niega a entregar el bien al ganador, entrega un artículo distinto, falsificado o con daños ocultos, o presenta documentación discordante, queda obligado a pagar a LUTHIER ARCIA una <strong>penalidad indemnizatoria líquida del 25 %</strong> sobre el valor final o base de la subasta, más costas y honorarios legales.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4">
+                                <div class="w-10 h-10 bg-[#0A0A0A] text-[#F3D98B] flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-warehouse"></i></div>
+                                <div>
+                                    <p class="font-display font-bold text-xs uppercase tracking-wider text-black">Cargos por Demora, Custodia y Almacenaje ($5.00/día)</p>
+                                    <p class="mt-0.5">Todo instrumento reparado o consignado en taller que no sea retirado dentro de los treinta (30) días calendario posteriores al aviso de disponibilidad devengará un cargo de custodia y almacenaje de <strong>$5.00 USD diarios</strong>, pudiendo ser retenido en garantía hasta su cancelación.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4">
+                                <div class="w-10 h-10 bg-[#0A0A0A] text-[#F3D98B] flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div>
+                                    <p class="font-display font-bold text-xs uppercase tracking-wider text-black">Contracargos, Retención Preferente y Compensación</p>
+                                    <p class="mt-0.5">LUTHIER ARCIA podrá retener liquidaciones, compensar saldos y cobrar de forma preferente cualquier suma derivada de contracargos bancarios (<em>chargebacks</em>), devoluciones imputables al vendedor, comisiones bancarias o gastos legales. Las compras pagadas y servicios ejecutados no son reembolsables salvo defecto oculto comprobado conforme a la Ley 45 de 2007.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p><strong>5. Exoneración de Responsabilidad, Indemnidad y Jurisdicción:</strong> En la máxima medida permitida por la ley panameña, LUTHIER ARCIA y José Arcia no responderán por daños indirectos, lucro cesante, fallas de red, pasarelas de pago o actos de terceros; cualquier eventual responsabilidad queda limitada al importe neto de la comisión o servicio efectivamente percibido por LA EMPRESA en la transacción específica. El usuario se obliga a mantener indemne a LUTHIER ARCIA frente a toda reclamación, multa ante ACODECO/ANTAI o demanda originada en su conducta o en los bienes que publique. Toda controversia se rige exclusivamente por las leyes de la <strong>República de Panamá</strong> y se somete a los tribunales competentes de la <strong>Ciudad de Panamá</strong>.</p>
+                    </article>
+
+                    <!-- SECCIÓN IV: POLÍTICA DE TALLER Y GARANTÍA -->
+                    <article id="legal-sec-taller" class="space-y-3 pt-4 border-t border-neutral-200">
+                        <div class="border-b-2 border-[#0A0A0A] pb-2">
+                            <span class="font-display text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#C9A24D]">Sección IV • Taller y Promociones</span>
+                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-[#0A0A0A] mt-0.5">POLÍTICA OPERATIVA DE TALLER, GARANTÍA Y CUPONES</h3>
+                        </div>
+                        <p><strong>1. Garantía Técnica de Taller (7 Días):</strong> Todo trabajo de calibración, electrónica y pulido realizado por José Arcia cuenta con <strong>7 días calendario de garantía técnica</strong> para ajustes finos derivados del servicio contratado, siempre que el instrumento no haya sido golpeado, expuesto a humedad extrema o manipulado por terceros.</p>
+                        <p><strong>2. Códigos Promocionales y Beneficio de Primera Compra (-10 %):</strong> Los cupones emitidos por LUTHIER ARCIA y el beneficio automático de 10 % en la primera compra por cuenta registrada son de <strong>uso único, irrepetibles e intransferibles</strong>, no acumulables ni canjeables por efectivo.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -2826,19 +2918,19 @@
     ====================================================================== -->
     <div id="cart-backdrop" class="hidden fixed inset-0 bg-[#122640]/50 backdrop-blur-sm z-50"></div>
     <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#FCFBF9] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-[#122640] text-white">
+        <div class="px-5 py-4 border-b border-[#C9A24D]/35 flex items-center justify-between bg-[#0A0A0A] text-white">
             <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-lg bg-amber-400 text-luthierBlack flex items-center justify-center font-extrabold text-sm">
+                <span class="w-8 h-8 bg-[#C9A24D] text-[#0A0A0A] flex items-center justify-center font-extrabold text-sm">
                     <i class="fa-solid fa-cart-shopping"></i>
                 </span>
                 <div>
                     <h2 id="cart-drawer-title" class="font-display text-sm sm:text-base font-extrabold leading-none">Tu Carrito Luthier Arcia</h2>
-                    <p class="text-[11px] text-emerald-300 mt-1"><i class="fa-solid fa-shield-halved mr-1"></i>Garantía directa por José Arcia</p>
+                    <p class="text-[11px] text-[#F3D98B] mt-1"><i class="fa-solid fa-shield-halved mr-1"></i>Garantía directa por José Arcia</p>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
-                <button type="button" id="clear-cart-btn" class="hidden text-xs font-semibold text-red-300 hover:text-red-200 hover:underline cursor-pointer">Vaciar</button>
-                <button type="button" id="close-cart-btn" aria-label="Cerrar carrito" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+                <button type="button" id="clear-cart-btn" class="hidden text-xs font-semibold text-red-400 hover:text-red-300 hover:underline cursor-pointer">Vaciar</button>
+                <button type="button" id="close-cart-btn" aria-label="Cerrar carrito" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -2861,15 +2953,15 @@
 
             <div id="delivery-goal-banner" class="rounded-2xl p-4 border-2 border-amber-400/90 bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A]/65 text-amber-950 shadow-sm"></div>
             <div id="cart-items-container" class="space-y-3"></div>
-            <div id="cart-smart-deal-banner" class="hidden rounded-2xl p-3.5 bg-gradient-to-r from-[#122640] to-[#16355B] text-white border border-amber-400/60 shadow-sm"></div>
+            <div id="cart-smart-deal-banner" class="hidden rounded-xl p-3.5 bg-[#0A0A0A] text-white border border-[#C9A24D]/60 shadow-sm"></div>
 
-            <div id="cart-cross-sell-box" class="hidden rounded-2xl border border-luthierBlueBorder bg-luthierBlueBg/80 p-4 space-y-2.5 animate-slide-up">
+            <div id="cart-cross-sell-box" class="hidden rounded-xl border border-neutral-300 bg-white p-4 space-y-2.5 animate-slide-up">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-display font-extrabold uppercase tracking-wider text-luthierSlate">
-                        <i class="fa-solid fa-fire text-amber-600"></i>
-                        <span>Aprovecha tu envío</span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-display font-extrabold uppercase tracking-wider text-black">
+                        <i class="fa-solid fa-fire text-[#C9A24D]"></i>
+                        <span>Completa tu compra</span>
                     </span>
-                    <span class="text-[11px] text-[#4A525D] font-semibold">Añade en 1 clic</span>
+                    <span class="text-[10px] font-display font-bold uppercase tracking-wider bg-[#0A0A0A] text-[#F3D98B] px-2 py-0.5">Añade en 1 clic</span>
                 </div>
                 <div id="cart-cross-sell-list" class="space-y-2"></div>
             </div>
@@ -5670,21 +5762,44 @@
             }
 
             const inCartIds = new Set(cart.map(c => c.serviceId));
-            const accSuggestions = getAccessoriesList().filter(a => !inCartIds.has(a.id) && getProductStock(a.id) > 0).slice(0, 2);
-            if (crossSellBox && crossSellList && accSuggestions.length > 0) {
+            const accSuggestions = getAccessoriesList().filter(a => !inCartIds.has(a.id) && getProductStock(a.id) > 0).slice(0, 3);
+            const srvUpsells = WORKSHOP_SERVICES.filter(s => !inCartIds.has(s.id) && (s.id === 'paquete-completo-50' || s.id === 'calibracion-15')).slice(0, 2);
+            if (crossSellBox && crossSellList && (accSuggestions.length > 0 || srvUpsells.length > 0)) {
                 crossSellBox.classList.remove('hidden');
-                crossSellList.innerHTML = accSuggestions.map(acc => `
-                    <div class="flex items-center justify-between gap-2.5 bg-[#FCFBF9] border border-luthierBorder rounded-xl p-2.5">
-                        <div class="min-w-0">
-                            <span class="inline-block text-[10px] font-display font-bold uppercase tracking-wider text-luthierSlate bg-luthierBlueBg px-1.5 py-0.5 rounded mb-0.5">Complemento Ideal</span>
-                            <p class="text-xs font-bold text-luthierBlack truncate">${escapeHTML(acc.titulo)}</p>
-                            <p class="text-xs font-extrabold text-luthierSlate">Solo $${Number(acc.precio)}</p>
+                const accHtml = accSuggestions.map(acc => {
+                    const thumb = (acc.photos && acc.photos[0]) || 'img/cuerdas.jpg';
+                    return `
+                        <div class="flex items-center justify-between gap-2.5 bg-[#FAFAFA] hover:bg-white border border-neutral-200 hover:border-[#C9A24D] rounded-xl p-2 transition-all">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="${escapeHTML(thumb)}" alt="${escapeHTML(acc.titulo)}" class="w-10 h-10 rounded-lg object-cover border border-neutral-200 shrink-0">
+                                <div class="min-w-0">
+                                    <span class="inline-block text-[9px] font-display font-bold uppercase tracking-wider text-[#0A0A0A] bg-[#F3D98B]/50 px-1.5 py-0.5 mb-0.5">Repuesto • +Venta</span>
+                                    <p class="text-xs font-bold text-black truncate">${escapeHTML(acc.titulo)}</p>
+                                    <p class="text-xs font-extrabold text-[#B48A36]">Solo $${Number(acc.precio)}</p>
+                                </div>
+                            </div>
+                            <button type="button" data-action="add-product" data-prod-id="${escapeHTML(acc.id)}" class="shrink-0 inline-flex items-center gap-1 bg-[#0A0A0A] hover:bg-[#C9A24D] text-white hover:text-black font-display font-bold text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                                <i class="fa-solid fa-plus text-[10px]"></i><span>Sumar</span>
+                            </button>
                         </div>
-                        <button type="button" data-action="add-product" data-prod-id="${escapeHTML(acc.id)}" class="shrink-0 inline-flex items-center gap-1 bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-bold text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                    `;
+                }).join('');
+                const srvHtml = srvUpsells.map(srv => `
+                    <div class="flex items-center justify-between gap-2.5 bg-[#0A0A0A] text-white border border-[#C9A24D]/50 rounded-xl p-2 transition-all">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${escapeHTML(srv.photo || 'img/paquete_completo.jpg')}" alt="${escapeHTML(srv.name)}" class="w-10 h-10 rounded-lg object-cover border border-white/20 shrink-0">
+                            <div class="min-w-0">
+                                <span class="inline-block text-[9px] font-display font-extrabold uppercase tracking-wider text-black bg-[#C9A24D] px-1.5 py-0.5 mb-0.5">Taller Recomendado</span>
+                                <p class="text-xs font-bold text-white truncate">${escapeHTML(srv.name)}</p>
+                                <p class="text-xs font-extrabold text-[#F3D98B]">$${Number(srv.price)}</p>
+                            </div>
+                        </div>
+                        <button type="button" data-action="add-service" data-service-id="${escapeHTML(srv.id)}" class="shrink-0 inline-flex items-center gap-1 bg-[#C9A24D] hover:bg-[#F3D98B] text-black font-display font-extrabold text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
                             <i class="fa-solid fa-plus text-[10px]"></i><span>Sumar</span>
                         </button>
                     </div>
                 `).join('');
+                crossSellList.innerHTML = accHtml + srvHtml;
             } else if (crossSellBox) crossSellBox.classList.add('hidden');
 
             if (isCiudadPanama) {
