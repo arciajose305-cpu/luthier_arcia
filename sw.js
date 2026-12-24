@@ -1,11 +1,11 @@
-const CACHE_NAME = 'luthier-arcia-app-v1';
+const CACHE_NAME = 'luthier-arcia-app-v3';
 const STATIC_ASSETS = [
-  './',
-  './index.html',
   './manifest.json',
   './img/paquete_completo.jpg',
   './img/calibracion.jpg',
   './img/pulido.jpg',
+  './img/pulido_espejo.jpg',
+  './img/reparacion_madera.jpg',
   './img/pintura.jpg',
   './img/strat_nueva.jpg',
   './img/acustica_nueva.jpg',
@@ -34,6 +34,26 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   if (event.request.url.includes('script.google.com')) return;
+
+  const accept = event.request.headers.get('accept') || '';
+  const isHtmlNav = event.request.mode === 'navigate' || accept.includes('text/html') || event.request.url.endsWith('/index.html') || event.request.url.endsWith('/luthier_arcia/');
+
+  // Siempre traer el HTML más reciente sin caché obsoleta (con respaldo offline si no hay internet)
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {

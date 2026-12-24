@@ -68,6 +68,10 @@
     <script src="https://www.google.com/recaptcha/api.js?hl=es" async defer></script>
     <!-- Google Identity Services (Acceder con Google — "Elige una cuenta" + foto de perfil real) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- GSAP + ScrollTrigger + Lenis (Dinámica 3D, Scroll Inercial y Transiciones Cinematográficas) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 
     <script>
         tailwind.config = {
@@ -153,6 +157,227 @@
         }
         .marshall-ticker-wrap:hover .marshall-ticker-track {
             animation-play-state: paused;
+        }
+
+        /* =====================================================================
+           DINÁMICA 3D Y TRANSICIONES DE ALTA GAMA (GSAP + LENIS + WEBGL + TILT 3D)
+        ====================================================================== */
+        :root {
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+            opacity: 0.022;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+        #cart-drawer {
+            transition: transform 340ms var(--ease-drawer) !important;
+        }
+        .hero-3d-stage {
+            perspective: 1200px;
+        }
+        .hero-3d-tilt {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: box-shadow 320ms var(--ease-out);
+        }
+        #hero-3d-shadow {
+            position: absolute;
+            left: 12%;
+            right: 12%;
+            bottom: 18px;
+            height: 26px;
+            border-radius: 9999px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+            filter: blur(12px);
+            pointer-events: none;
+            will-change: transform;
+        }
+        @keyframes wipeBlurReveal {
+            0% {
+                opacity: 0;
+                clip-path: inset(0 0 0 8%);
+                filter: blur(6px);
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                clip-path: inset(0 0 0 0%);
+                filter: blur(0px);
+                transform: translateY(0);
+            }
+        }
+        .view-wipe-enter {
+            animation: wipeBlurReveal 0.45s var(--ease-out) forwards;
+        }
+
+        /* =====================================================================
+           MODO DÍA / NOCHE AUTOMÁTICO + CAMBIO MANUAL (ESTILO MARSHALL STUDIO)
+        ====================================================================== */
+        html, body, #main-site-header, #cart-drawer {
+            transition: background-color 280ms var(--ease-out), color 280ms var(--ease-out), border-color 280ms var(--ease-out);
+        }
+        html[data-theme="light"] #theme-icon-sun { display: none; }
+        html[data-theme="dark"] #theme-icon-moon { display: none; }
+
+        html[data-theme="dark"] body {
+            background: #0B0C0E !important;
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] #main-site-header {
+            background: #121417 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] #main-site-header nav,
+        html[data-theme="dark"] #main-site-header .text-\[\#111111\],
+        html[data-theme="dark"] #main-site-header .text-\[\#0A0A0A\],
+        html[data-theme="dark"] #main-site-header .text-black {
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] #main-site-header .text-neutral-500 {
+            color: #A1A1AA !important;
+        }
+        html[data-theme="dark"] #main-site-header nav button:hover {
+            color: #F3D98B !important;
+        }
+        html[data-theme="dark"] #main-site-header nav button::after {
+            background: #C9A24D !important;
+        }
+        html[data-theme="dark"] #header-search-toggle-btn,
+        html[data-theme="dark"] #header-customer-auth-btn,
+        html[data-theme="dark"] #theme-toggle-btn,
+        html[data-theme="dark"] #corner-dots-menu-btn {
+            background: #1B1E23 !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] #header-search-toggle-btn:hover,
+        html[data-theme="dark"] #header-customer-auth-btn:hover,
+        html[data-theme="dark"] #theme-toggle-btn:hover,
+        html[data-theme="dark"] #corner-dots-menu-btn:hover {
+            border-color: #C9A24D !important;
+            color: #F3D98B !important;
+        }
+        html[data-theme="dark"] #main-site-header [data-proxy-search] {
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] #main-site-header .bg-\[\#F5F5F4\] {
+            background: #1B1E23 !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+        }
+        html[data-theme="dark"] #hero-3d-tilt-wrap {
+            background: #15171B !important;
+            color: #F2F2F0 !important;
+            border-color: rgba(201, 162, 77, 0.4) !important;
+        }
+        html[data-theme="dark"] #hero-3d-tilt-wrap .text-black,
+        html[data-theme="dark"] #hero-3d-tilt-wrap .text-\[\#111111\] {
+            color: #F5F5F4 !important;
+        }
+        html[data-theme="dark"] #hero-3d-tilt-wrap .text-neutral-600,
+        html[data-theme="dark"] #hero-3d-tilt-wrap .text-neutral-700,
+        html[data-theme="dark"] #hero-3d-tilt-wrap .text-neutral-500 {
+            color: #B4B8C0 !important;
+        }
+        html[data-theme="dark"] #hero-3d-tilt-wrap .border-neutral-200,
+        html[data-theme="dark"] #hero-3d-tilt-wrap .divide-neutral-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+        html[data-theme="dark"] #hero-3d-tilt-wrap button[data-action="quick-add-service"] {
+            background: #C9A24D !important;
+            color: #0A0A0A !important;
+        }
+        html[data-theme="dark"] .bg-white,
+        html[data-theme="dark"] .bg-\[\#FCFBF9\],
+        html[data-theme="dark"] .bg-\[\#F5F5F4\],
+        html[data-theme="dark"] .bg-\[\#F4F4F3\],
+        html[data-theme="dark"] .bg-luthierSoftBg {
+            background-color: #15171B !important;
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] .border-neutral-200,
+        html[data-theme="dark"] .border-neutral-300,
+        html[data-theme="dark"] .border-luthierBorder {
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+        html[data-theme="dark"] .text-luthierBlack,
+        html[data-theme="dark"] .text-\[\#111111\],
+        html[data-theme="dark"] .text-black {
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] .text-\[\#4A525D\],
+        html[data-theme="dark"] .text-\[\#5A626E\],
+        html[data-theme="dark"] .text-neutral-600,
+        html[data-theme="dark"] .text-neutral-500 {
+            color: #A8ADB8 !important;
+        }
+        html[data-theme="dark"] input,
+        html[data-theme="dark"] select,
+        html[data-theme="dark"] textarea {
+            background-color: #1C1F25 !important;
+            color: #F2F2F0 !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+        }
+
+        /* =====================================================================
+           MULTICHAT PROFESIONAL (CONTRASTE PERFECTO EN MODO DÍA Y MODO NOCHE)
+        ====================================================================== */
+        #wa-chat-window {
+            background: #F6F6F4;
+            border: 1px solid #D4D4D0;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+        }
+        #wa-chat-messages {
+            background: #F3F4F6;
+        }
+        .wa-bubble-user {
+            background: #0F2138;
+            color: #FFFFFF !important;
+            border-radius: 16px 4px 16px 16px;
+        }
+        .wa-bubble-user * { color: #FFFFFF !important; }
+        .wa-bubble-ai {
+            background: #FFFFFF;
+            color: #141414 !important;
+            border: 1px solid #E2E4E8;
+            border-radius: 4px 16px 16px 16px;
+        }
+        html[data-theme="dark"] #wa-chat-window {
+            background: #121418 !important;
+            border-color: rgba(201, 162, 77, 0.35) !important;
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72) !important;
+        }
+        html[data-theme="dark"] #wa-chat-messages {
+            background: #0D0F12 !important;
+        }
+        html[data-theme="dark"] .wa-bubble-user {
+            background: #C9A24D !important;
+            color: #0A0A0A !important;
+        }
+        html[data-theme="dark"] .wa-bubble-user * {
+            color: #0A0A0A !important;
+        }
+        html[data-theme="dark"] .wa-bubble-ai {
+            background: #1A1D23 !important;
+            color: #F2F2F0 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+        html[data-theme="dark"] #wa-quick-replies {
+            background: #14161B !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        html[data-theme="dark"] #wa-chat-form {
+            background: #16181E !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
         }
 
         /* Hojas jurídicas del Protocolo de Seguridad Antifraude (16 Hojas numeradas) */
@@ -457,6 +682,8 @@
     </style>
 </head>
 <body class="text-luthierBlack font-sans antialiased selection:bg-luthierSlate selection:text-white pb-16">
+    <!-- Textura sutil de estudio (zero impacto en clics) -->
+    <div class="grain-overlay" aria-hidden="true"></div>
 
     <!-- =====================================================================
          CABECERA EJECUTIVA ESTILO MARSHALL / JBL
@@ -507,10 +734,10 @@
 
             <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6">
                 <div class="min-h-[68px] py-2 flex items-center justify-between gap-3 sm:gap-5">
-                    <!-- LOGOTIPO DE AUTOR MEJORADO: EMBLEMA CREST DE LUTHERÍA + WORDMARK EDITORIAL -->
+                    <!-- LOGOTIPO OFICIAL LUTHIER ARCIA (SVG Violín + Guitarra Acústica + Pentagrama) -->
                     <button type="button" data-action="nav-view" data-view="inicio" class="flex items-center gap-3 sm:gap-3.5 shrink-0 group focus:outline-none text-left cursor-pointer">
-                        <div class="relative w-12 h-12 sm:w-[52px] sm:h-[52px] bg-[#0A0A0A] flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.22)] shrink-0 overflow-hidden">
-                            <svg viewBox="0 0 120 120" class="w-full h-full transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Emblema Oficial Luthier Arcia">
+                        <div class="relative w-12 h-12 sm:w-[54px] sm:h-[54px] bg-[#0A0A0A] flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.28)] border border-[#C9A24D]/60 shrink-0 overflow-hidden p-1">
+                            <svg viewBox="0 0 185 176" class="w-full h-full transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Emblema Oficial Luthier Arcia">
                                 <defs>
                                     <linearGradient id="laBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#F3D98B"/>
@@ -518,34 +745,57 @@
                                         <stop offset="100%" stop-color="#9A7428"/>
                                     </linearGradient>
                                 </defs>
-                                <!-- Marco doble de placa de amplificador clásico -->
-                                <rect x="5" y="5" width="110" height="110" fill="none" stroke="url(#laBrassGrad)" stroke-width="2.2"/>
-                                <rect x="10" y="10" width="100" height="100" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
-                                <!-- Esquinas remachadas en latón -->
-                                <circle cx="15" cy="15" r="1.7" fill="url(#laBrassGrad)"/>
-                                <circle cx="105" cy="15" r="1.7" fill="url(#laBrassGrad)"/>
-                                <circle cx="15" cy="105" r="1.7" fill="url(#laBrassGrad)"/>
-                                <circle cx="105" cy="105" r="1.7" fill="url(#laBrassGrad)"/>
-
-                                <!-- Silueta de pala y cuerpo de guitarra de alta precisión -->
-                                <path d="M55 17 L65 17 L67 24 L64 31 L64 56 C74 58 82 65 80 76 C79 82 75 85 75 89 C75 94 84 98 82 105 L38 105 C36 98 45 94 45 89 C45 85 41 82 40 76 C38 65 46 58 56 56 L56 31 L53 24 Z"
-                                      fill="#121212" stroke="url(#laBrassGrad)" stroke-width="2.4" stroke-linejoin="round"/>
-                                <!-- Clavijas simétricas -->
-                                <line x1="49" y1="20" x2="54" y2="20" stroke="#F5F5F4" stroke-width="2" stroke-linecap="round"/>
-                                <line x1="49" y1="25" x2="54" y2="25" stroke="#F5F5F4" stroke-width="2" stroke-linecap="round"/>
-                                <line x1="66" y1="20" x2="71" y2="20" stroke="#F5F5F4" stroke-width="2" stroke-linecap="round"/>
-                                <line x1="66" y1="25" x2="71" y2="25" stroke="#F5F5F4" stroke-width="2" stroke-linecap="round"/>
-                                <!-- Roseta acústica y puente -->
-                                <circle cx="60" cy="74" r="8.5" fill="none" stroke="url(#laBrassGrad)" stroke-width="1.8"/>
-                                <circle cx="60" cy="74" r="5.2" fill="#0A0A0A" stroke="#F5F5F4" stroke-opacity="0.45" stroke-width="0.9"/>
-                                <rect x="50" y="92" width="20" height="3.2" fill="url(#laBrassGrad)"/>
-                                <!-- Cuerdas finas centrales -->
-                                <line x1="58.2" y1="28" x2="58.2" y2="92" stroke="#F5F5F4" stroke-opacity="0.7" stroke-width="0.8"/>
-                                <line x1="60" y1="28" x2="60" y2="92" stroke="#F5F5F4" stroke-opacity="0.85" stroke-width="0.8"/>
-                                <line x1="61.8" y1="28" x2="61.8" y2="92" stroke="#F5F5F4" stroke-opacity="0.7" stroke-width="0.8"/>
-                                <!-- Monograma L / A lateral sutil -->
-                                <text x="25" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="13" fill="#F5F5F4" opacity="0.9">L</text>
-                                <text x="95" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="13" fill="url(#laBrassGrad)">A</text>
+                                <!-- Pentagrama musical -->
+                                <g stroke="url(#laBrassGrad)" stroke-width="2" fill="none" stroke-linecap="round">
+                                    <line x1="78" y1="45" x2="174" y2="45"/>
+                                    <line x1="78" y1="53" x2="174" y2="53"/>
+                                    <line x1="78" y1="61" x2="174" y2="61"/>
+                                    <line x1="78" y1="69" x2="174" y2="69"/>
+                                    <line x1="78" y1="77" x2="174" y2="77"/>
+                                    <line x1="174" y1="45" x2="174" y2="83"/>
+                                    <ellipse cx="144" cy="69" rx="4.6" ry="3.1" transform="rotate(-24 144 69)" fill="#F3D98B" stroke="none"/>
+                                    <ellipse cx="163" cy="61" rx="4.6" ry="3.1" transform="rotate(-24 163 61)" fill="#F3D98B" stroke="none"/>
+                                    <path d="M 148 68 L 160 40 L 167 60" stroke-width="2.4" stroke-linejoin="round"/>
+                                    <path d="M 157 46 L 165 55" stroke-width="2"/>
+                                    <line x1="138" y1="108" x2="174" y2="108"/>
+                                    <line x1="138" y1="116" x2="174" y2="116"/>
+                                    <line x1="138" y1="124" x2="174" y2="124"/>
+                                    <line x1="138" y1="132" x2="174" y2="132"/>
+                                    <ellipse cx="152" cy="96" rx="4.2" ry="2.8" transform="rotate(-20 152 96)" fill="#F3D98B" stroke="none"/>
+                                    <path d="M 156 96 L 156 83 C 162 84 166 86 173 83" stroke-width="2.1"/>
+                                    <path d="M 150 112 C 154 118 158 122 152 128" stroke-width="2.1"/>
+                                </g>
+                                <!-- Guitarra Acústica derecha -->
+                                <g stroke="url(#laBrassGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M 99 78 C 84 78 74 88 74 100 C 74 110 81 116 81 121 C 81 127 71 134 71 146 C 71 159 84 165 103 165 C 123 165 137 158 137 144 C 137 132 127 125 127 120 C 127 114 134 108 134 99 C 134 89 125 84 118 90 C 113 94 110 92 108 82 Z" fill="#141414"/>
+                                    <circle cx="104" cy="116" r="11" fill="url(#laBrassGrad)" stroke="none"/>
+                                    <rect x="92" y="143" width="24" height="5" rx="1" fill="url(#laBrassGrad)" stroke="none"/>
+                                    <path d="M 96 15 L 112 15 L 110 34 L 98 34 Z" fill="#F3D98B" stroke="none"/>
+                                    <rect x="99" y="34" width="10" height="68" fill="#F3D98B" stroke="none"/>
+                                    <g stroke="#F3D98B" stroke-width="2">
+                                        <line x1="92" y1="19" x2="96" y2="19"/><line x1="92" y1="24" x2="96" y2="24"/><line x1="92" y1="29" x2="96" y2="29"/>
+                                        <line x1="112" y1="19" x2="116" y2="19"/><line x1="112" y1="24" x2="116" y2="24"/><line x1="112" y1="29" x2="116" y2="29"/>
+                                    </g>
+                                </g>
+                                <!-- Violín / Chelo izquierdo (primer plano) -->
+                                <g stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="52" cy="10" r="4.5" fill="#F3D98B" stroke="none"/>
+                                    <path d="M 48 13 L 56 13 L 55 32 L 49 32 Z" fill="#F3D98B" stroke="none"/>
+                                    <circle cx="42" cy="17" r="2.2" fill="#F3D98B" stroke="none"/><line x1="44" y1="17" x2="49" y2="17" stroke="#F3D98B" stroke-width="1.8"/>
+                                    <circle cx="42" cy="25" r="2.2" fill="#F3D98B" stroke="none"/><line x1="44" y1="25" x2="49" y2="25" stroke="#F3D98B" stroke-width="1.8"/>
+                                    <circle cx="62" cy="17" r="2.2" fill="#F3D98B" stroke="none"/><line x1="55" y1="17" x2="60" y2="17" stroke="#F3D98B" stroke-width="1.8"/>
+                                    <circle cx="62" cy="25" r="2.2" fill="#F3D98B" stroke="none"/><line x1="55" y1="25" x2="60" y2="25" stroke="#F3D98B" stroke-width="1.8"/>
+                                    <path d="M 48 73 C 33 74 22 86 22 98 C 22 108 30 111 30 116 C 30 121 15 128 15 144 C 15 161 31 168 52 168 C 73 168 89 161 89 144 C 89 128 74 121 74 116 C 74 111 82 108 82 98 C 82 86 71 74 56 73 Z" fill="#0A0A0A"/>
+                                    <polygon points="48.5,32 55.5,32 57.5,112 46.5,112" fill="#F3D98B" stroke="none"/>
+                                    <path d="M 35 122 C 33 128 38 134 35 140" stroke="#F3D98B" stroke-width="1.8" fill="none"/>
+                                    <path d="M 69 122 C 71 128 66 134 69 140" stroke="#F3D98B" stroke-width="1.8" fill="none"/>
+                                    <line x1="44" y1="130" x2="60" y2="130" stroke="#F3D98B" stroke-width="2"/>
+                                    <line x1="49" y1="112" x2="49" y2="142" stroke="#FFFFFF" stroke-width="1"/>
+                                    <line x1="52" y1="112" x2="52" y2="142" stroke="#FFFFFF" stroke-width="1"/>
+                                    <line x1="55" y1="112" x2="55" y2="142" stroke="#FFFFFF" stroke-width="1"/>
+                                    <polygon points="46,142 58,142 54.5,166 49.5,166" fill="#F3D98B" stroke="none"/>
+                                    <line x1="52" y1="166" x2="52" y2="173" stroke="#F3D98B" stroke-width="2.6"/>
+                                </g>
                             </svg>
                         </div>
                         <div class="leading-none">
@@ -584,6 +834,12 @@
                                        class="w-full bg-transparent text-xs font-medium text-[#111111] placeholder:text-neutral-500 focus:outline-none">
                             </div>
                         </div>
+
+                        <!-- CUADRITO MODO DÍA / NOCHE (Automático según hora/sistema + Cambio Manual) -->
+                        <button type="button" id="theme-toggle-btn" aria-label="Cambiar entre Modo Día y Modo Noche" title="Modo Día / Noche" class="w-10 h-10 bg-white hover:bg-black text-black hover:text-white border border-neutral-300 hover:border-black flex items-center justify-center text-sm transition-colors cursor-pointer shrink-0">
+                            <i id="theme-icon-moon" class="fa-solid fa-moon"></i>
+                            <i id="theme-icon-sun" class="fa-solid fa-sun text-amber-400"></i>
+                        </button>
 
                         <button type="button" id="header-search-toggle-btn" aria-label="Abrir buscador" title="Buscar en el catálogo" class="xl:hidden w-10 h-10 bg-white hover:bg-black text-black hover:text-white border border-neutral-300 hover:border-black flex items-center justify-center text-sm transition-colors cursor-pointer">
                             <i class="fa-solid fa-magnifying-glass"></i>
@@ -868,9 +1124,12 @@
                         </div>
                     </div>
 
-                    <!-- Columna Derecha Estilo Tarjeta Blanca Flotante Marshall (Paquete Estrella $50) -->
-                    <div class="lg:col-span-5 bg-[#171717] p-5 sm:p-8 lg:p-10 flex items-center justify-center relative">
-                        <div class="bg-white text-[#111111] w-full max-w-md p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] border border-neutral-200">
+                    <!-- Columna Derecha Estilo Tarjeta Blanca Flotante Marshall (Con Escenario 3D Tilt + WebGL2 + Wireframe) -->
+                    <div id="hero-3d-stage" class="lg:col-span-5 bg-[#171717] p-5 sm:p-8 lg:p-10 flex items-center justify-center relative overflow-hidden hero-3d-stage">
+                        <canvas id="hero-webgl-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-65"></canvas>
+                        <canvas id="workshop-wireframe-canvas" aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-4 w-48 h-48 opacity-45"></canvas>
+                        <div id="hero-3d-shadow" aria-hidden="true"></div>
+                        <div id="hero-3d-tilt-wrap" class="hero-3d-tilt relative z-10 bg-white text-[#111111] w-full max-w-md p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] border border-neutral-200">
                             <div class="flex items-start justify-between gap-3 pb-3 border-b border-neutral-200">
                                 <div>
                                     <span class="text-[10px] font-display font-extrabold uppercase tracking-[0.18em] text-neutral-500">Servicio Insignia de Taller</span>
@@ -2744,23 +3003,30 @@
         </button>
     </div>
 
-    <!-- VENTANA DE CHAT: DOBLE MODO (ASISTENTE IA PARA CLIENTES / LISTA PLEGABLE MULTICHAT PARA JOSÉ ARCIA) -->
-    <div id="wa-chat-window" role="dialog" aria-label="Chat Luthier Arcia" class="hidden fixed bottom-20 right-4 z-50 w-[370px] max-w-[calc(100vw-1.5rem)] bg-[#EFEAE2] rounded-2xl shadow-2xl border border-luthierBorder overflow-hidden animate-slide-up flex flex-col max-h-[80vh]">
-        <!-- Cabecera del chat -->
-        <div class="bg-[#0E6258] text-white px-4 py-3 flex items-center justify-between shrink-0">
+    <!-- VENTANA DE CHAT: ASISTENTE CONCIERGE IA + BANDEJA MULTICHAT PROFESIONAL -->
+    <div id="wa-chat-window" role="dialog" aria-label="Chat Luthier Arcia" class="hidden fixed bottom-20 right-4 z-50 w-[395px] max-w-[calc(100vw-1.5rem)] rounded-2xl overflow-hidden animate-slide-up flex flex-col max-h-[82vh]">
+        <!-- Cabecera Editorial Oscura + Dorado -->
+        <div class="bg-[#0A0A0A] text-white px-4 py-3 flex items-center justify-between border-b border-[#C9A24D]/40 shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center font-display font-bold text-xs shrink-0" id="wa-header-avatar">IA</div>
+                <div class="relative w-9 h-9 rounded-full bg-[#18181B] border border-[#C9A24D] flex items-center justify-center font-display font-extrabold text-xs text-[#F3D98B] shrink-0" id="wa-header-avatar">LA</div>
                 <div class="min-w-0">
-                    <p id="wa-header-title" class="font-display text-xs font-bold leading-none truncate">Asistente IA — Luthier Arcia</p>
-                    <p id="wa-header-status" class="text-[11px] text-emerald-200 mt-1 truncate">Ayuda experta al instante • Panamá</p>
+                    <p id="wa-header-title" class="font-display text-xs font-extrabold tracking-wide leading-none truncate">Asesor Luthier Arcia</p>
+                    <p id="wa-header-status" class="text-[11px] text-emerald-400 mt-1 truncate flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
+                        <span>En línea • Asesoría y compras al instante</span>
+                    </p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="wa-open-cart-shortcut" onclick="closeWaChatWindow(); openCartDrawer();" title="Ver carrito y procesar pedido" class="inline-flex items-center gap-1 text-[10px] font-display font-extrabold bg-[#C9A24D] hover:bg-[#F3D98B] text-black px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="wa-chat-cart-pill">Carrito</span>
+                </button>
                 <!-- Si José Arcia inició sesión, puede alternar entre Bandeja de Agente y Vista Cliente -->
-                <button type="button" id="wa-toggle-agent-view-btn" class="hidden text-[10px] font-bold bg-amber-400 text-luthierBlack px-2 py-1 rounded-lg hover:bg-amber-300 cursor-pointer">
+                <button type="button" id="wa-toggle-agent-view-btn" class="hidden text-[10px] font-bold bg-white/15 text-white px-2 py-1 rounded-lg hover:bg-white/25 cursor-pointer">
                     Modo Agente
                 </button>
-                <button type="button" id="close-wa-chat-btn" aria-label="Cerrar chat" class="text-white/80 hover:text-white cursor-pointer px-1"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" id="close-wa-chat-btn" aria-label="Cerrar chat" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark text-xs"></i></button>
             </div>
         </div>
 
@@ -2811,12 +3077,14 @@
         </div>
 
         <!-- Opciones rápidas interactivas de la IA -->
-        <div id="wa-quick-replies" class="px-3 py-2 flex flex-wrap gap-1.5 bg-black/5 shrink-0 max-h-28 overflow-y-auto"></div>
+        <div id="wa-quick-replies" class="px-3 py-2 flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar bg-neutral-100 border-t border-neutral-200 shrink-0 max-h-24"></div>
 
         <!-- Entrada de texto -->
-        <form id="wa-chat-form" class="p-2 bg-[#FCFBF9] border-t border-luthierBorder flex items-center gap-1.5 shrink-0">
-            <input type="text" id="wa-chat-input" placeholder="Escribe tu duda o síntoma aquí..." class="flex-1 bg-luthierSoftBg rounded-full px-3.5 py-2 text-xs focus:outline-none">
-            <button type="submit" aria-label="Enviar mensaje" class="w-8 h-8 rounded-full bg-[#0E6258] hover:bg-[#0A4D45] text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+        <form id="wa-chat-form" class="p-2.5 bg-white border-t border-neutral-200 flex items-center gap-2 shrink-0">
+            <input type="text" id="wa-chat-input" placeholder="Cuéntame qué buscas o qué le pasa a tu guitarra..." class="flex-1 bg-neutral-100 border border-neutral-200 rounded-full px-3.5 py-2 text-xs focus:outline-none focus:border-[#C9A24D]">
+            <button type="submit" aria-label="Enviar mensaje" class="w-9 h-9 rounded-full bg-[#0A0A0A] hover:bg-[#C9A24D] text-white hover:text-black flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
         </form>
     </div>
 
@@ -3929,7 +4197,15 @@
 
             ALL_VIEW_KEYS.forEach(k => {
                 const el = document.getElementById(`view-${k}`);
-                if (el) el.classList.toggle('hidden', k !== targetView);
+                if (el) {
+                    const isTarget = k === targetView;
+                    el.classList.toggle('hidden', !isTarget);
+                    el.classList.remove('view-wipe-enter');
+                    if (isTarget) {
+                        void el.offsetWidth;
+                        el.classList.add('view-wipe-enter');
+                    }
+                }
             });
 
             const breadcrumbBar = document.getElementById('catalog-breadcrumb-bar');
@@ -5926,36 +6202,158 @@
             ]
         };
         let currentAiChipSet = 'root';
+        let lastAiSuggestedItems = [];
+
+        function updateChatCartPill() {
+            const pill = document.getElementById('wa-chat-cart-pill');
+            if (!pill) return;
+            const count = (Array.isArray(cart) ? cart : []).reduce((s, c) => s + (Number(c.quantity) || 0), 0);
+            const total = (Array.isArray(cart) ? cart : []).reduce((s, c) => s + ((Number(c.price) || 0) * (Number(c.quantity) || 0)), 0);
+            pill.textContent = count > 0 ? `${count} ($${total})` : 'Carrito';
+        }
+
+        window.__aiAddToCart = function(kind, id) {
+            if (kind === 'service') addServiceById(id);
+            else addStoreProductById(id);
+            updateChatCartPill();
+            const myThread = getMyCustomerThread();
+            const itemObj = kind === 'service'
+                ? WORKSHOP_SERVICES.find(s => s.id === id)
+                : storeProducts.find(p => p.id === id);
+            const title = itemObj ? (itemObj.name || itemObj.titulo) : 'Artículo';
+            myThread.messages.push({
+                sender: 'ai',
+                text: `Agregado al carrito: ${title}`,
+                html: buildChatCartSummaryCard(`¡Listo! Ya agregué <strong>${escapeHTML(title)}</strong> a tu carrito.`),
+                time: nowTimeLabel()
+            });
+            saveAllChats();
+            renderCustomerConversation();
+        };
+
+        function buildChatCartSummaryCard(introHtml = '') {
+            const items = Array.isArray(cart) ? cart : [];
+            if (!items.length) {
+                return `<p>${introHtml || 'Tu carrito aún está vacío.'}</p><p class="mt-1 text-[11px] opacity-80">Dime qué guitarra, repuesto o servicio buscas y lo agrego por ti.</p>`;
+            }
+            const subtotal = items.reduce((s, c) => s + (Number(c.price) || 0) * (Number(c.quantity) || 0), 0);
+            const deliveryFree = subtotal >= 15;
+            const rows = items.map(c => `
+                <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-black/10 last:border-b-0">
+                    <span class="truncate font-medium">${Number(c.quantity)}x ${escapeHTML(c.name)}</span>
+                    <span class="font-bold shrink-0">$${(Number(c.price) * Number(c.quantity)).toFixed(2)}</span>
+                </div>
+            `).join('');
+            return `
+                ${introHtml ? `<p class="mb-2">${introHtml}</p>` : ''}
+                <div class="rounded-xl bg-black/5 border border-black/10 p-2.5 space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-display font-extrabold uppercase tracking-wider opacity-80 pb-1 border-b border-black/10">
+                        <span>Resumen de Tu Carrito</span>
+                        <span>${deliveryFree ? '✓ Delivery Gratis' : 'Delivery $3'}</span>
+                    </div>
+                    ${rows}
+                    <div class="flex items-center justify-between pt-1.5 text-xs font-extrabold">
+                        <span>Total estimado</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    <p class="text-[10px] opacity-75">Pagos: Tarjeta, Yappy o Efectivo • Ciudad de Panamá</p>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 mt-2">
+                    <button type="button" onclick="closeWaChatWindow(); openCartDrawer();" class="bg-[#0A0A0A] hover:bg-[#C9A24D] text-white hover:text-black font-display font-extrabold text-[10.5px] py-2 px-2.5 rounded-lg transition-colors cursor-pointer">
+                        Procesar Pedido →
+                    </button>
+                    <button type="button" onclick="handleCustomerChatInput('__MENU_REPUESTOS__')" class="bg-black/10 hover:bg-black/20 font-display font-bold text-[10.5px] py-2 px-2.5 rounded-lg transition-colors cursor-pointer">
+                        + Añadir algo más
+                    </button>
+                </div>
+            `;
+        }
 
         function buildChatMiniProductCards(items, isService = false) {
-            return items.slice(0, 3).map(item => {
+            const slice = items.slice(0, 3);
+            lastAiSuggestedItems = slice.map(it => ({
+                kind: isService ? 'service' : 'product',
+                id: it.id,
+                title: isService ? it.name : it.titulo,
+                price: isService ? Number(it.price || 0) : Number(it.precio || 0)
+            }));
+            return slice.map((item, idx) => {
                 const img = isService ? item.photo : ((item.photos && item.photos[0]) || 'img/strat_nueva.jpg');
                 const title = isService ? item.name : item.titulo;
                 const price = isService ? (item.isEvaluation ? 'A cotizar' : `$${item.price}`) : `$${item.precio}`;
-                const btnAttr = isService
-                    ? `data-action="add-service" data-service-id="${escapeHTML(item.id)}"`
-                    : `data-action="add-product" data-prod-id="${escapeHTML(item.id)}"`;
+                const kind = isService ? 'service' : 'product';
+                const condTag = !isService && item.condicion ? `<span class="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#C9A24D]/20 font-bold">${escapeHTML(item.condicion)}</span>` : '';
                 return `
-                    <div class="flex items-center gap-2.5 bg-luthierSoftBg border border-luthierBorder rounded-xl p-2 mt-1.5">
-                        <img src="${escapeHTML(img)}" alt="${escapeHTML(title)}" class="w-11 h-11 rounded-lg object-cover border border-luthierBorder shrink-0">
+                    <div class="flex items-center gap-2.5 bg-black/5 border border-black/10 rounded-xl p-2 mt-1.5">
+                        <img src="${escapeHTML(img)}" alt="${escapeHTML(title)}" class="w-12 h-12 rounded-lg object-cover border border-black/10 shrink-0">
                         <div class="min-w-0 flex-1">
-                            <p class="text-[11px] font-bold text-luthierBlack truncate">${escapeHTML(title)}</p>
-                            <p class="text-[11px] font-extrabold text-luthierSlate">${price}</p>
+                            <div class="flex items-center gap-1 mb-0.5">${condTag}<span class="text-[10px] font-bold opacity-70">#${idx + 1}</span></div>
+                            <p class="text-[11px] font-bold truncate">${escapeHTML(title)}</p>
+                            <p class="text-[11px] font-extrabold text-[#B48A36]">${price}</p>
                         </div>
-                        <button type="button" ${btnAttr} class="shrink-0 bg-luthierSlate hover:bg-luthierSlateDark text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">+ Carrito</button>
+                        <button type="button" onclick="window.__aiAddToCart('${kind}', '${escapeHTML(item.id)}')" class="shrink-0 bg-[#0A0A0A] hover:bg-[#C9A24D] text-white hover:text-black text-[10px] font-display font-bold px-2.5 py-2 rounded-lg transition-colors cursor-pointer">+ Carrito</button>
                     </div>
                 `;
             }).join('');
         }
 
         function generateSmartLuthierAiReply(userInput) {
-            const norm = normalizeText(userInput);
+            const rawNorm = normalizeText(userInput);
+            // Tolerancia automática a errores de escritura frecuentes (ej. "elecctrica", "calivrar", "kuertas")
+            const norm = rawNorm
+                .replace(/ele+c+t+r+i+c+a+s?/g, 'electrica')
+                .replace(/eletrica/g, 'electrica')
+                .replace(/akustica|acustika/g, 'acustica')
+                .replace(/stratocaste?r?|strato/g, 'stratocaster')
+                .replace(/les\s*pol/g, 'les paul')
+                .replace(/calivra\w*/g, 'calibrar')
+                .replace(/kuerda\w*|cuerta\w*/g, 'cuerdas')
+                .replace(/potensio\w*/g, 'potenciometro')
+                .replace(/carito/g, 'carrito');
+
+            const firstName = (typeof buyerProfile !== 'undefined' && buyerProfile.loggedIn && buyerProfile.customerName)
+                ? buyerProfile.customerName.split(' ')[0]
+                : '';
+            const saludoNombre = firstName ? `, ${escapeHTML(firstName)}` : '';
+
+            // 1. Procesar compra / abrir carrito / añadir selección anterior por voz natural
+            if (/\b(procesa|procesar|finaliza|finalizar|pagar|ver carrito|abrir carrito|mi pedido|resumen del pedido|checkout)\b/.test(norm)) {
+                currentAiChipSet = 'root';
+                return {
+                    text: 'Resumen y procesamiento de pedido al carrito',
+                    html: buildChatCartSummaryCard(`¡Con mucho gusto${saludoNombre}! Aquí tienes todo listo para procesar tu pedido con los detalles exactos:`)
+                };
+            }
+
+            if (/\b(agrega|agregala|agregalo|añade|anade|ponla|ponlo|quiero esa|quiero ese|me llevo|la primera|el primero|la segunda|el segundo|la 1|la 2)\b/.test(norm) && lastAiSuggestedItems.length > 0) {
+                let pickIdx = 0;
+                if (/\b(segunda|segundo|2)\b/.test(norm) && lastAiSuggestedItems[1]) pickIdx = 1;
+                else if (/\b(tercera|tercero|3)\b/.test(norm) && lastAiSuggestedItems[2]) pickIdx = 2;
+                else if (norm.includes('les paul')) {
+                    const f = lastAiSuggestedItems.findIndex(x => normalizeText(x.title).includes('les paul'));
+                    if (f >= 0) pickIdx = f;
+                } else if (norm.includes('strat')) {
+                    const f = lastAiSuggestedItems.findIndex(x => normalizeText(x.title).includes('strat'));
+                    if (f >= 0) pickIdx = f;
+                }
+                const chosen = lastAiSuggestedItems[pickIdx];
+                if (chosen) {
+                    if (chosen.kind === 'service') addServiceById(chosen.id);
+                    else addStoreProductById(chosen.id);
+                    updateChatCartPill();
+                    return {
+                        text: `Añadido al carrito: ${chosen.title}`,
+                        html: buildChatCartSummaryCard(`¡Excelente elección${saludoNombre}! Ya te dejé agregada la <strong>${escapeHTML(chosen.title)}</strong> ($${chosen.price}) en tu carrito.`) +
+                              `<p class="mt-2 text-[11px] opacity-80">¿Quieres que te sume un <strong>Juego de Cuerdas Nuevas ($5)</strong> o el <strong>Paquete Integral 360° ($50)</strong>, o ya pasamos a procesar tu pedido?</p>`
+                    };
+                }
+            }
 
             if (userInput === '__MENU_ROOT__') {
                 currentAiChipSet = 'root';
                 return {
                     text: 'Menú principal del asistente',
-                    html: 'Con gusto. ¿Qué te gustaría revisar ahora? Selecciona una categoría o escríbeme tu pregunta:'
+                    html: `¡Claro${saludoNombre}! Cuéntame qué necesitas hoy: puedo recomendarte una guitarra, cotizarte reparación, resolver fallas de tu instrumento o armarte el pedido directo en el carrito.`
                 };
             }
 
@@ -5963,18 +6361,29 @@
                 currentAiChipSet = 'diagnostico';
                 return {
                     text: 'Diagnóstico de instrumento',
-                    html: '🔍 <strong>Diagnóstico Técnico IA:</strong> Cuéntame qué síntoma notas en tu guitarra o bajo (puedes tocar uno abajo o describirlo con tus palabras):'
+                    html: 'Con gusto revisamos qué tiene tu instrumento. ¿Qué le estás notando exactamente? (por ejemplo: trastea, cuerdas altas, ruido en el cable o se desafina):'
                 };
             }
 
-            if (userInput === '__MENU_GUITARRAS__') {
+            if (userInput === '__MENU_GUITARRAS__' || /\b(electrica|stratocaster|les paul|nueva|nuevas|usada|usadas|segunda mano|seminueva|acustica|electroacustica|bajo|comprar guitarra|quiero una guitarra|busco guitarra|tienen guitarras)\b/.test(norm)) {
                 currentAiChipSet = 'guitarras';
-                const allInst = getInstrumentsList().filter(i => i.estado !== 'Vendido' && Number(i.stock) > 0);
+                let matches = getInstrumentsList().filter(i => i.estado !== 'Vendido' && Number(i.stock) > 0);
+                if (norm.includes('electrica') || norm.includes('stratocaster') || norm.includes('les paul')) {
+                    matches = matches.filter(i => normalizeText(i.tipo).includes('electrica'));
+                } else if (norm.includes('acustica') || norm.includes('electroacustica')) {
+                    matches = matches.filter(i => normalizeText(i.tipo).includes('acustica'));
+                } else if (norm.includes('bajo')) {
+                    matches = matches.filter(i => normalizeText(i.tipo).includes('bajo'));
+                }
+                if (norm.includes('nueva') && !norm.includes('seminueva')) matches = matches.filter(i => i.condicion === 'Nuevo');
+                else if (norm.includes('usada') || norm.includes('segunda') || norm.includes('seminueva')) matches = matches.filter(i => i.condicion !== 'Nuevo');
+                if (matches.length === 0) matches = getInstrumentsList().filter(i => i.estado !== 'Vendido');
+
                 return {
-                    text: 'Catálogo de guitarras y bajos',
-                    html: `🎸 Actualmente tenemos <strong>${allInst.length} instrumentos calibrados</strong> listos para entrega (tanto nuevos de paquete como de segunda mano):` +
-                          buildChatMiniProductCards(allInst, false) +
-                          `<p class="mt-2 text-[11px] text-[#4A525D]">¿Prefieres ver solo <strong>Nuevas</strong>, de <strong>Segunda Mano</strong> o buscas algún sonido en especial (rock, versátil, acústico, bajo)?</p>`
+                    text: 'Instrumentos recomendados en Luthier Arcia',
+                    html: `¡Con muchísimo gusto${saludoNombre}! Aquí en el taller tenemos disponibles estas opciones ya <strong>calibradas por José Arcia</strong> y listas para entrega hoy (con <strong>delivery gratis</strong> en Ciudad de Panamá):` +
+                          buildChatMiniProductCards(matches, false) +
+                          `<p class="mt-2 text-[11px] opacity-85">Puedes tocar <strong>«+ Carrito»</strong> en la que te guste, o escribirme <em>«agrega la #1»</em> y te la proceso al carrito de una vez. ¿Buscas algún estilo de música en particular?</p>`
                 };
             }
 
@@ -5990,136 +6399,105 @@
                 });
                 return {
                     text: 'Repuestos y accesorios disponibles',
-                    html: `⚙️ Aquí tienes nuestros <strong>repuestos en stock ($5 c/u)</strong>. Puedes añadirlos directo a tu carrito desde aquí:` +
+                    html: `Claro${saludoNombre}, tenemos estos <strong>repuestos originales a $5 c/u</strong> listos para instalar o llevar:` +
                           buildChatMiniProductCards(filtered.length ? filtered : accs, false) +
-                          `<p class="mt-2 text-[11px] text-[#4A525D]">💡 <em>Tip:</em> Si sumas $15 o más (por ejemplo, Calibración $15 + Cuerdas $5), el <strong>delivery en Ciudad de Panamá te sale totalmente gratis</strong>.</p>`
+                          `<p class="mt-2 text-[11px] opacity-85">💡 Si tu pedido suma $15 o más (por ejemplo Calibración $15 + Cuerdas $5), el delivery en Ciudad de Panamá te queda <strong>gratis</strong>.</p>`
                 };
             }
 
-            if (userInput === '__MENU_TARIFAS__' || /\b(precio|tarifa|cuanto cuesta|costo|servicio|catalogo)\b/.test(norm)) {
+            if (userInput === '__MENU_TARIFAS__' || /\b(precio|tarifa|cuanto cuesta|costo|servicio|catalogo|paquete|360)\b/.test(norm)) {
                 currentAiChipSet = 'root';
                 return {
-                    text: 'Resumen de tarifas de taller',
-                    html: `💰 <strong>Tarifas oficiales del Taller Luthier Arcia:</strong><br>` +
-                          `• <strong>Calibración Profesional ($15):</strong> Alma, altura cómoda y quintaje (24–48 h).<br>` +
+                    text: 'Tarifas del Taller Luthier Arcia',
+                    html: `Te paso nuestras tarifas oficiales del taller${saludoNombre}:<br>` +
+                          `• <strong>Calibración Profesional ($15):</strong> Alma, acción cómoda y quintaje (24–48 h).<br>` +
                           `• <strong>Pulido Básico ($35):</strong> Limpieza profunda y brillo.<br>` +
-                          `• <strong>★ Paquete Integral ($50):</strong> Pulido + Electrónica sin ruido + Limpieza + Calibración + <em>Delivery gratis</em>.<br>` +
-                          `• <strong>Pulido Espejo + Encerado + Calibración ($75)</strong>.<br>` +
-                          `• <strong>Reentrastado Completo ($150)</strong>.<br>` +
-                          buildChatMiniProductCards([WORKSHOP_SERVICES[0], WORKSHOP_SERVICES[2]], true) +
-                          `<p class="mt-2 text-[11px]">¿Para qué instrumento lo necesitas (eléctrica, acústica o bajo)?</p>`
+                          `• <strong>★ Mantenimiento Integral 360° ($50):</strong> Calibración + Electrónica + Pulido + <em>Delivery gratis</em>.<br>` +
+                          `• <strong>Pulido Espejo + Encerado ($75)</strong> y <strong>Reentrastado ($150)</strong>.` +
+                          buildChatMiniProductCards([WORKSHOP_SERVICES[2], WORKSHOP_SERVICES[0]], true) +
+                          `<p class="mt-2 text-[11px] opacity-85">¿Te agrego alguno al carrito para agendar tu instrumento?</p>`
                 };
             }
 
-            if (userInput === '__MENU_DELIVERY__' || /\b(donde|ubicacion|direccion|horario|hora|delivery|envio|pago|yappy|efectivo)\b/.test(norm)) {
+            if (userInput === '__MENU_DELIVERY__' || /\b(donde|ubicacion|direccion|horario|hora|delivery|envio|pago|yappy|efectivo|tarjeta)\b/.test(norm)) {
                 currentAiChipSet = 'root';
                 return {
-                    text: 'Información de delivery, horarios y pagos',
-                    html: `🚚 <strong>Logística, Horarios y Pagos:</strong><br>` +
+                    text: 'Delivery, horarios y formas de pago',
+                    html: `Te cuento cómo trabajamos en Ciudad de Panamá${saludoNombre}:<br>` +
                           `• <strong>Horario:</strong> Lunes a sábado de 9:00 a.m. a 6:00 p.m.<br>` +
-                          `• <strong>Ciudad de Panamá:</strong> Retiro y entrega a domicilio <strong>GRATIS</strong> en pedidos desde <strong>$15</strong> (o entrega personal en taller previa cita).<br>` +
-                          `• <strong>Panamá Oeste e Interior:</strong> Envíos seguros por encomienda.<br>` +
-                          `• <strong>Pagos:</strong> Aceptamos <strong>Yappy</strong> y <strong>Efectivo</strong> (no pagas por adelantado en la web).<br><br>¿Deseas que te ayude a armar tu pedido o tienes otra consulta?`
+                          `• <strong>Delivery GRATIS</strong> desde $15 en Ciudad de Panamá (o entrega en taller previa cita).<br>` +
+                          `• <strong>Pagos en tienda/taller:</strong> Tarjeta, Yappy y Efectivo (en Subastas Live solo Tarjeta).<br><br>¿Quieres que procesemos tu pedido ahora mismo?`
                 };
             }
 
-            // Saludos: NUNCA envía directo a un agente; conversa y ofrece ayuda real
             if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey|que tal|hola buenas)[!\s,.?]*$/.test(norm)) {
                 currentAiChipSet = 'root';
                 return {
-                    text: 'Saludo y opciones de asistencia IA',
-                    html: `¡Hola! Qué gusto saludarte 😊. Soy el asistente inteligente de <strong>Luthier Arcia</strong>.<br><br>Puedo ayudarte ahora mismo a:<br>1️⃣ <strong>Diagnosticar</strong> por qué tu guitarra o bajo trastea, desafina o mete ruido.<br>2️⃣ Mostrarte <strong>guitarras nuevas y de 2da mano</strong> disponibles.<br>3️⃣ Cotizar <strong>calibración ($15), paquete completo ($50)</strong> o repuestos ($5).<br><br>¿Qué instrumento tienes o qué estás buscando hoy?`
+                    text: 'Saludo y bienvenida personalizada',
+                    html: `¡Hola${saludoNombre}! Qué gusto saludarte 😊. Aquí te atiende el asesor de <strong>Luthier Arcia</strong>.<br><br>Dime con confianza qué buscas hoy: ¿estás viendo alguna <strong>guitarra o bajo para comprar</strong>, necesitas <strong>calibrar o reparar</strong> tu instrumento, o buscas algún <strong>repuesto ($5)</strong>? Yo me encargo de recomendarte lo mejor y dejarte todo listo en el carrito.`
                 };
             }
 
-            // Diagnóstico experto: Trasteo / acción alta / octavación
             if (/\b(trastea|trasteo|alta|altas|dura|duras|octava|quintaje|alma|calibrar|calibracion)\b/.test(norm)) {
                 currentAiChipSet = 'root';
                 return {
-                    text: 'Diagnóstico de trasteo y altura de cuerdas',
-                    html: `🛠️ <strong>Diagnóstico de Luthería:</strong> Cuando las cuerdas se sienten duras/altas o trastean al pisar, normalmente se debe a desajuste en la curvatura del <strong>alma (truss rod)</strong> o altura de las selletas del puente por cambios de humedad en Panamá.<br><br>` +
-                          `✅ <strong>Solución recomendada:</strong> Nuestra <strong>Calibración Profesional ($15)</strong> corrige alma, acción milimétrica y octavación en 24–48 h (¡y ya incluye delivery gratis en Ciudad de Panamá!).` +
-                          buildChatMiniProductCards([WORKSHOP_SERVICES[0]], true) +
-                          buildChatMiniProductCards([storeProducts.find(p => p.id === 'acc-cuerdas')].filter(Boolean), false) +
-                          `<div class="mt-2"><button type="button" data-action="add-service" data-service-id="calibracion-15" class="w-full bg-luthierSlate text-white font-bold text-[11px] py-1.5 px-3 rounded-lg cursor-pointer">+ Agregar Calibración ($15) al carrito</button></div>` +
-                          `<p class="mt-2 text-[11px]">¿También presenta algún ruido en el cable o perillas, o solo es el ajuste de cuerdas?</p>`
+                    text: 'Diagnóstico de trasteo y calibración',
+                    html: `Por lo que me cuentas${saludoNombre}, cuando las cuerdas se sienten duras o trastean casi siempre es por la curvatura del <strong>alma (truss rod)</strong> y la altura de selletas (muy común con la humedad de Panamá).<br><br>Con nuestra <strong>Calibración Profesional ($15)</strong> la dejamos suave, cómoda y afinada en todo el diapasón en 24–48 h:` +
+                          buildChatMiniProductCards([WORKSHOP_SERVICES[0], storeProducts.find(p => p.id === 'acc-cuerdas')].filter(Boolean), false) +
+                          `<div class="mt-2"><button type="button" onclick="window.__aiAddToCart('service', 'calibracion-15')" class="w-full bg-[#0A0A0A] hover:bg-[#C9A24D] text-white hover:text-black font-display font-bold text-[11px] py-2 px-3 rounded-lg cursor-pointer transition-colors">+ Agregar Calibración ($15) al Carrito</button></div>`
                 };
             }
 
-            // Diagnóstico experto: Ruido eléctrico / jack / perillas / pastillas
             if (/\b(ruido|estatica|zumbido|tierra|jack|cable|perilla|selector|pastilla|pickup|electronica)\b/.test(norm)) {
                 currentAiChipSet = 'root';
                 const pot = storeProducts.find(p => p.id === 'acc-potenciometros');
                 return {
-                    text: 'Diagnóstico de ruido electrónico',
-                    html: `⚡ <strong>Diagnóstico Electrónico:</strong> El chasquido al girar perillas o falsos contactos suele venir de sulfatación en los potenciómetros, soldaduras frías en el jack o falta de tierra.<br><br>` +
-                          `✅ <strong>La opción más conveniente:</strong> El <strong>Paquete Integral ($50)</strong> incluye revisión y limpieza electrónica completa + calibración + pulido básico + delivery gratis. Si necesitas reemplazar un potenciómetro dañado, cuesta solo <strong>$5</strong>:` +
+                    text: 'Diagnóstico electrónico',
+                    html: `Ese ruido o falso contacto suele venir de potenciómetros sulfatados o soldadura fría en el jack. Lo ideal es nuestro <strong>Mantenimiento Integral 360° ($50)</strong> porque incluye limpieza/revisión electrónica + calibración + pulido + delivery gratis:` +
                           buildChatMiniProductCards([WORKSHOP_SERVICES[2]], true) +
                           (pot ? buildChatMiniProductCards([pot], false) : '')
                 };
             }
 
-            // Diagnóstico experto: Desafinación
             if (/\b(desafina|afinacion|afinar)\b/.test(norm)) {
                 const clav = storeProducts.find(p => p.id === 'acc-clavijas');
                 return {
-                    text: 'Diagnóstico de estabilidad de afinación',
-                    html: `🎵 <strong>¿Por qué se desafina?</strong> Las 3 causas más comunes son: cuerdas vencidas, fricción en las ranuras de la cejuela o juego mecánico en las clavijas.<br><br>` +
-                          `Con una <strong>Calibración ($15)</strong> lubricamos y ajustamos cejuela y puente; y si alguna clavija ya perdió tensión, tenemos <strong>Clavijas Cromadas Selladas a $5</strong>:` +
+                    text: 'Diagnóstico de afinación',
+                    html: `Cuando desafina seguido casi siempre son cuerdas viejas, fricción en la cejuela o juego en las clavijas. Con una <strong>Calibración ($15)</strong> ajustamos todo, y si necesitas clavijas nuevas las tenemos a solo <strong>$5</strong>:` +
                           (clav ? buildChatMiniProductCards([clav], false) : '')
                 };
             }
 
-            // Diagnóstico experto: Pulido / limpieza
             if (/\b(opaca|opaco|pulir|pulido|limpiar|limpieza|rayones|brillo|encerado)\b/.test(norm)) {
                 return {
-                    text: 'Recomendación de pulido y estética',
-                    html: `✨ Para devolverle el brillo tenemos dos niveles en taller:<br>• <strong>Pulido Básico y Limpieza ($35)</strong> para manchas y marcas suaves.<br>• <strong>Pulido Profundo Espejo + Encerado + Calibración ($75)</strong> si buscas restauración completa:` +
+                    text: 'Pulido y estética',
+                    html: `Para devolverle el brillo de vitrina te recomiendo elegir entre nuestro <strong>Pulido Básico ($35)</strong> o el <strong>Pulido Espejo + Encerado + Calibración ($75)</strong>:` +
                           buildChatMiniProductCards([WORKSHOP_SERVICES[1], WORKSHOP_SERVICES[3]], true)
                 };
             }
 
-            // Diagnóstico experto: Madera / pala rota / puente / trastes / pintura
             if (/\b(madera|rota|roto|fisura|puente|pala|despegado|trastes|reentrastado|pintura|pintar|laca)\b/.test(norm)) {
                 return {
-                    text: 'Asesoría en reparación mayor o pintura',
-                    html: `🪵 <strong>Consejo urgente del taller:</strong> Si hay una fisura en la pala o el puente se está levantando, <strong>afloja las cuerdas de inmediato</strong> para evitar que la tensión abra más la madera.<br><br>` +
-                          `• <strong>Reentrastado completo:</strong> $150.<br>• <strong>Reparación en madera o Pintura:</strong> Se cotiza según el alcance exacto.<br><br>¿Quieres agregar la solicitud de cotización al carrito o prefieres que <strong>José Arcia</strong> te atienda aquí en el chat para evaluarlo?`
+                    text: 'Reparación estructural o pintura',
+                    html: `Ojo con eso${saludoNombre}: si hay una fisura en la madera o el puente levantado, <strong>afloja las cuerdas de inmediato</strong> para que no ceda más. En taller hacemos reentrastado ($150) y reparación de madera/pintura bajo evaluación. ¿Quieres que te conecte directo con José Arcia para ver fotos de tu instrumento?`
                 };
             }
 
-            // Consultas sobre Subastas en Vivo
-            if (/\b(subasta|subastas|subastar|puja|pujar|comision|ebay)\b/.test(norm)) {
+            if (/\b(subasta|subastas|subastar|puja|pujar|comision)\b/.test(norm)) {
                 return {
-                    text: 'Información sobre Subastas en Vivo',
-                    html: `<strong>Subastas en Vivo — Luthier Arcia:</strong><br>` +
-                          `• <strong>Para compradores:</strong> Puja en tiempo real con cuenta regresiva y seguimiento directo a tu correo personal.<br>` +
-                          `• <strong>Para vendedores:</strong> La duración se asigna según el valor (desde 2 días hasta 7 días) con escala móvil transparente del 15% al 30% + 2.5%–3.5% si se paga con tarjeta (para un artículo de $100, el tope total es 35%).<br>` +
-                          `<button type="button" data-action="nav-view" data-view="subastas" class="mt-2 w-full bg-luthierPromo hover:bg-[#A62E36] text-white font-bold text-[11px] py-1.5 px-3 rounded-lg cursor-pointer">Abrir Subastas en Vivo</button>`
+                    text: 'Información sobre Subastas Live',
+                    html: `En nuestras <strong>Subastas en Vivo</strong> puedes pujar con tarjeta Visa/Mastercard o publicar tu propio instrumento con validación antifraude y contrato legal:` +
+                          `<button type="button" data-action="nav-view" data-view="subastas" class="mt-2 w-full bg-[#B91C1C] hover:bg-black text-white font-display font-bold text-[11px] py-2 px-3 rounded-lg cursor-pointer transition-colors">Ir a Subastas Live →</button>`
                 };
             }
 
-            // Consultas de guitarras nuevas, usadas o bajos
-            if (/\b(nueva|nuevas|usada|usadas|segunda mano|seminueva|strat|les paul|acustica|electroacustica|bajo|comprar guitarra)\b/.test(norm)) {
-                let matches = getInstrumentsList().filter(i => i.estado !== 'Vendido' && Number(i.stock) > 0);
-                if (norm.includes('nueva')) matches = matches.filter(i => i.condicion === 'Nuevo');
-                else if (norm.includes('usada') || norm.includes('segunda') || norm.includes('seminueva')) matches = matches.filter(i => i.condicion !== 'Nuevo');
-                if (norm.includes('bajo')) matches = matches.filter(i => normalizeText(i.tipo).includes('bajo'));
-                if (norm.includes('acustica')) matches = matches.filter(i => normalizeText(i.tipo).includes('acustica'));
-                if (matches.length === 0) matches = getInstrumentsList();
-
-                return {
-                    text: 'Instrumentos recomendados en tienda',
-                    html: `🎸 Mira estas opciones disponibles ahora mismo (todas se entregan calibradas en el taller de José Arcia y con <strong>delivery gratis</strong> en Ciudad de Panamá):` +
-                          buildChatMiniProductCards(matches, false) +
-                          `<p class="mt-2 text-[11px]">¿Te gustaría saber más detalles de alguna o que te comunique con José Arcia para probarla/apartarla?</p>`
-                };
-            }
-
-            // Respuesta inteligente general (sigue ayudando sin expulsar al usuario)
+            // Respuesta humana cálida general con sugerencias reales en stock
+            const featured = getInstrumentsList().filter(i => i.estado !== 'Vendido').slice(0, 2);
             return {
-                text: 'Asistencia personalizada IA',
-                html: `Con mucho gusto te ayudo respecto a «<em>${escapeHTML(userInput)}</em>». En <strong>Luthier Arcia</strong> te ofrecemos calibraciones desde $15, nuestro Paquete Integral ($50 con delivery gratis), electrónica, reentrastado ($150), repuestos ($5), guitarras nuevas y seminuevas, además de nuestra Subasta en Vivo.<br><br>¿Podrías indicarme si buscas asesoría para <strong>guitarra eléctrica, acústica, bajo u otro instrumento</strong>? Si prefieres hablar directamente con José Arcia, solo presiona <strong>«👨‍🔧 Contactar a un Agente»</strong> y te comunicamos enseguida.`
+                text: 'Asesoría personalizada Luthier Arcia',
+                html: `¡Claro que sí${saludoNombre}! En <strong>Luthier Arcia</strong> te ayudo con todo lo que necesites: desde recomendarte tu próxima guitarra, cotizarte taller (calibración desde $15 o Mantenimiento 360° $50) hasta dejarte el pedido listo en el carrito.<br><br>Mira lo más buscado hoy en tienda:` +
+                      buildChatMiniProductCards(featured, false) +
+                      `<p class="mt-2 text-[11px] opacity-85">Cuéntame si buscas guitarra eléctrica, acústica, bajo, repuestos o reparación, o toca <strong>«👨‍🔧 Contactar a un Agente»</strong> si prefieres hablar directo con José Arcia.</p>`
             };
         }
 
@@ -6220,15 +6598,16 @@
         function renderCustomerConversation() {
             const box = document.getElementById('wa-chat-messages');
             if (!box) return;
+            updateChatCartPill();
             const myThread = getMyCustomerThread();
 
             box.innerHTML = (myThread.messages || []).map(m => {
                 if (m.sender === 'user') {
                     return `
                         <div class="flex justify-end chat-msg-enter">
-                            <div class="bg-[#DCF8C6] text-luthierBlack rounded-2xl rounded-tr-sm px-3 py-2 max-w-[85%] shadow-sm leading-snug">
-                                <div>${escapeHTML(m.text)}</div>
-                                <span class="block text-[9px] text-gray-500 text-right mt-0.5">${escapeHTML(m.time || '')}</span>
+                            <div class="wa-bubble-user px-3.5 py-2.5 max-w-[85%] shadow-sm leading-snug">
+                                <div class="text-xs font-medium">${escapeHTML(m.text)}</div>
+                                <span class="block text-[9px] opacity-70 text-right mt-0.5">${escapeHTML(m.time || '')}</span>
                             </div>
                         </div>
                     `;
@@ -6236,10 +6615,10 @@
                 if (m.sender === 'agent') {
                     return `
                         <div class="flex justify-start chat-msg-enter">
-                            <div class="bg-[#FCFBF9] text-luthierBlack rounded-2xl rounded-tl-sm px-3 py-2 max-w-[88%] shadow-sm border-l-4 border-emerald-600 leading-snug">
-                                <span class="block text-[10px] font-display font-extrabold text-emerald-700 mb-0.5"><i class="fa-solid fa-user-check mr-1"></i>José Arcia (Luthier)</span>
-                                <div>${escapeHTML(m.text)}</div>
-                                <span class="block text-[9px] text-gray-400 text-right mt-0.5">${escapeHTML(m.time || '')}</span>
+                            <div class="wa-bubble-ai px-3.5 py-2.5 max-w-[88%] shadow-sm border-l-4 border-emerald-500 leading-snug">
+                                <span class="block text-[10px] font-display font-extrabold text-emerald-600 mb-0.5"><i class="fa-solid fa-user-check mr-1"></i>José Arcia (Luthier)</span>
+                                <div class="text-xs">${escapeHTML(m.text)}</div>
+                                <span class="block text-[9px] opacity-60 text-right mt-0.5">${escapeHTML(m.time || '')}</span>
                             </div>
                         </div>
                     `;
@@ -6249,9 +6628,9 @@
                 }
                 return `
                     <div class="flex justify-start chat-msg-enter">
-                        <div class="bg-[#FCFBF9] text-luthierBlack rounded-2xl rounded-tl-sm px-3 py-2 max-w-[90%] shadow-sm border border-black/5 leading-snug">
-                            <span class="block text-[10px] font-display font-bold text-luthierSlate mb-0.5"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Asistente IA</span>
-                            <div>${m.html ? m.html : escapeHTML(m.text)}</div>
+                        <div class="wa-bubble-ai px-3.5 py-2.5 max-w-[92%] shadow-sm leading-snug">
+                            <span class="block text-[10px] font-display font-extrabold text-[#B48A36] mb-1"><i class="fa-solid fa-sparkles mr-1"></i>Asesor Luthier Arcia</span>
+                            <div class="text-xs">${m.html ? m.html : escapeHTML(m.text)}</div>
                         </div>
                     </div>
                 `;
@@ -11411,12 +11790,240 @@ function buildFullLegalContractPages(info) {
             updateFirstPurchasePromoUI();
         }
 
+        /* DINÁMICA 3D COMPLETA DE LA PLANTILLA (WEBGL2 + WIREFRAME 3D + TILT RESORTE + LENIS + GSAP) */
+        function initHeroAcousticWebGL(canvas) {
+            if (!canvas) return;
+            const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
+            if (!gl) return;
+            const vsSrc = `#version 300 es
+            in vec2 a_pos; out vec2 v_uv;
+            void main(){ v_uv = a_pos * 0.5 + 0.5; gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+            const fsSrc = `#version 300 es
+            precision highp float;
+            in vec2 v_uv; out vec4 outColor;
+            uniform float u_time; uniform vec2 u_mouse; uniform vec2 u_res;
+            float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+            float noise(vec2 p){
+                vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+                return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+            }
+            void main(){
+                float asp = u_res.x / max(u_res.y, 1.0);
+                vec2 p = (v_uv - 0.5) * vec2(asp, 1.0);
+                float n1 = noise(p * 2.4 + vec2(u_time * 0.04, -u_time * 0.025));
+                float n2 = noise(p * 5.2 - vec2(u_time * 0.03, u_time * 0.02));
+                float elev = n1 * 0.65 + n2 * 0.35;
+                float contour = abs(fract(elev * 9.0) - 0.5);
+                float line = smoothstep(0.47, 0.495, contour);
+                vec2 mPos = (u_mouse - 0.5) * vec2(asp, 1.0);
+                float glow = exp(-dot(p - mPos, p - mPos) * 2.4);
+                vec3 baseCol = vec3(0.09, 0.09, 0.09);
+                vec3 brassCol = vec3(0.79, 0.63, 0.30);
+                vec3 col = mix(baseCol, brassCol, glow * 0.22);
+                col += brassCol * line * 0.11;
+                outColor = vec4(col, 0.85);
+            }`;
+            const compile = (type, src) => {
+                const s = gl.createShader(type); if (!s) return null;
+                gl.shaderSource(s, src); gl.compileShader(s);
+                if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
+                return s;
+            };
+            const prog = gl.createProgram(); if (!prog) return;
+            const vs = compile(gl.VERTEX_SHADER, vsSrc), fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+            if (!vs || !fs) return;
+            gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+            const aPos = gl.getAttribLocation(prog, 'a_pos');
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+            const uRes = gl.getUniformLocation(prog, 'u_res');
+            let mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
+            const resize = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+                if (w > 0 && h > 0 && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; }
+            };
+            window.addEventListener('pointermove', (e) => {
+                const r = canvas.getBoundingClientRect();
+                if (!r.width || !r.height) return;
+                tx = (e.clientX - r.left) / r.width;
+                ty = 1.0 - (e.clientY - r.top) / r.height;
+            }, { passive: true });
+            window.addEventListener('resize', resize, { passive: true });
+            resize();
+            const t0 = performance.now();
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const draw = (now) => {
+                resize();
+                mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.useProgram(prog);
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.enableVertexAttribArray(aPos);
+                gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+                gl.uniform1f(uTime, reduced ? 0 : (now - t0) * 0.001);
+                gl.uniform2f(uMouse, mx, my);
+                gl.uniform2f(uRes, canvas.width, canvas.height);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                if (!reduced) requestAnimationFrame(draw);
+            };
+            requestAnimationFrame(draw);
+        }
+
+        function initAcousticWireframe3D(canvas) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let angle = 0, hoverBoost = 0;
+            const parent = canvas.parentElement;
+            parent?.addEventListener('pointerenter', () => { hoverBoost = 0.016; });
+            parent?.addEventListener('pointerleave', () => { hoverBoost = 0; });
+            const rings = [
+                { y: -0.9, r: 0.34 }, { y: -0.65, r: 0.56 }, { y: -0.35, r: 0.62 },
+                { y: -0.05, r: 0.42 }, { y: 0.28, r: 0.50 }, { y: 0.62, r: 0.38 }, { y: 0.88, r: 0.16 }
+            ];
+            const draw = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+                if (w > 0 && h > 0 && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const cx = canvas.width * 0.52, cy = canvas.height * 0.52;
+                const sy = Math.min(canvas.width, canvas.height) * 0.4, sx = sy * 0.86;
+                if (!reduced) angle += 0.008 + hoverBoost;
+                ctx.lineWidth = Math.max(1.1, canvas.width / 220);
+                rings.forEach((rg, i) => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = i === 3 ? 'rgba(201, 162, 77, 0.85)' : 'rgba(255, 255, 255, 0.22)';
+                    ctx.ellipse(cx, cy - rg.y * sy, rg.r * sx, rg.r * sx * 0.22, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+                for (let m = 0; m < 10; m++) {
+                    const th = angle + (m * Math.PI * 2) / 10;
+                    ctx.beginPath();
+                    ctx.strokeStyle = m % 2 === 0 ? 'rgba(201, 162, 77, 0.62)' : 'rgba(255, 255, 255, 0.16)';
+                    rings.forEach((rg, i) => {
+                        const px = cx + Math.cos(th) * rg.r * sx;
+                        const py = cy - rg.y * sy + Math.sin(th) * rg.r * sx * 0.22;
+                        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    });
+                    ctx.stroke();
+                }
+                if (!reduced) requestAnimationFrame(draw);
+            };
+            requestAnimationFrame(draw);
+        }
+
+        function init3DTemplateDynamics() {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            try { initHeroAcousticWebGL(document.getElementById('hero-webgl-canvas')); } catch (e) {}
+            try { initAcousticWireframe3D(document.getElementById('workshop-wireframe-canvas')); } catch (e) {}
+
+            // Tilt 3D interactivo con física de resorte + sombra dinámica en tarjeta protagonista
+            const stage = document.getElementById('hero-3d-stage');
+            const tiltWrap = document.getElementById('hero-3d-tilt-wrap');
+            const shadowEl = document.getElementById('hero-3d-shadow');
+            if (stage && tiltWrap && !reduced) {
+                let targetX = 0, targetY = 0, curX = 0, curY = 0, velX = 0, velY = 0;
+                stage.addEventListener('pointermove', (e) => {
+                    const r = stage.getBoundingClientRect();
+                    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+                    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+                    targetY = nx * 11;
+                    targetX = -ny * 8.5;
+                });
+                stage.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; });
+                const tickTilt = () => {
+                    velX = (velX + (targetX - curX) * 0.08) * 0.82;
+                    velY = (velY + (targetY - curY) * 0.08) * 0.82;
+                    curX += velX; curY += velY;
+                    tiltWrap.style.transform = `rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
+                    if (shadowEl) shadowEl.style.transform = `translateX(${(-curY * 1.4).toFixed(1)}px) scale(${(1 - Math.abs(curX) * 0.01).toFixed(3)})`;
+                    requestAnimationFrame(tickTilt);
+                };
+                requestAnimationFrame(tickTilt);
+            }
+
+            // Lenis Scroll Inercial + GSAP ScrollTrigger Staggered Reveal
+            if (!reduced && window.gsap && window.ScrollTrigger) {
+                try {
+                    window.gsap.registerPlugin(window.ScrollTrigger);
+                    if (window.Lenis) {
+                        const lenis = new window.Lenis({
+                            duration: 1.0,
+                            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                            smoothWheel: true
+                        });
+                        lenis.on('scroll', window.ScrollTrigger.update);
+                        window.gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+                        window.gsap.ticker.lagSmoothing(0);
+                    }
+                    document.querySelectorAll('#view-inicio section article, .retail-card').forEach((card, idx) => {
+                        window.gsap.from(card, {
+                            y: 26,
+                            scale: 0.96,
+                            opacity: 0,
+                            duration: 0.6,
+                            delay: (idx % 3) * 0.08,
+                            ease: 'power3.out',
+                            clearProps: 'transform,opacity',
+                            scrollTrigger: { trigger: card, start: 'top 88%', once: true }
+                        });
+                    });
+                } catch (e) {}
+            }
+        }
+
+        function initThemeModeToggle() {
+            const KEY = 'luthier_arcia_theme_mode';
+            const applyTheme = (mode) => {
+                const resolved = mode === 'dark' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', resolved);
+                const btn = document.getElementById('theme-toggle-btn');
+                if (btn) {
+                    btn.title = resolved === 'dark'
+                        ? 'Modo Noche activo (clic para cambiar a Modo Día)'
+                        : 'Modo Día activo (clic para cambiar a Modo Noche)';
+                }
+            };
+
+            let saved = '';
+            try { saved = localStorage.getItem(KEY) || ''; } catch (e) {}
+            if (saved === 'dark' || saved === 'light') {
+                applyTheme(saved);
+            } else {
+                const hour = new Date().getHours();
+                const osDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme((hour >= 18 || hour < 6 || osDark) ? 'dark' : 'light');
+            }
+
+            const btn = document.getElementById('theme-toggle-btn');
+            if (btn && !btn.__themeBound) {
+                btn.__themeBound = true;
+                btn.addEventListener('click', () => {
+                    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                    const next = current === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                    try { localStorage.setItem(KEY, next); } catch (e) {}
+                    if (typeof showToast === 'function') {
+                        showToast(next === 'dark' ? '🌙 Modo Noche activado' : '☀️ Modo Día activado');
+                    }
+                });
+            }
+        }
+
         /* TRANSICIONES SUAVES AL BAJAR EN LA PÁGINA PRINCIPAL */
         function initScrollReveal() {
+            initThemeModeToggle();
             initEnterpriseUpgrades();
             initCookieConsentAndMarshallExperience();
             renderInfiniteProductsMarquee();
             initSmartHeaderAndGuitarBackdrop();
+            init3DTemplateDynamics();
             const nodes = document.querySelectorAll('.reveal-on-scroll');
             if (!('IntersectionObserver' in window)) {
                 nodes.forEach(n => n.classList.add('is-visible'));
