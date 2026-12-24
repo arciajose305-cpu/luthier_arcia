@@ -320,6 +320,33 @@
             color: #F2F2F0 !important;
             border-color: rgba(255, 255, 255, 0.18) !important;
         }
+        /* Contraste completo en Modo Noche para #view-legal, #cart-drawer y #view-subastas */
+        html[data-theme="dark"] #view-legal .bg-\[\#FAFAFA\],
+        html[data-theme="dark"] #view-legal .bg-neutral-100,
+        html[data-theme="dark"] #cart-drawer .bg-\[\#FAFAFA\],
+        html[data-theme="dark"] #cart-drawer .bg-\[\#F3F1EC\],
+        html[data-theme="dark"] #cart-drawer,
+        html[data-theme="dark"] #view-subastas .bg-neutral-100 {
+            background-color: #15171B !important;
+            color: #F2F2F0 !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
+        }
+        html[data-theme="dark"] #view-legal .text-\[\#0A0A0A\],
+        html[data-theme="dark"] #view-legal .text-\[\#1E1E1E\],
+        html[data-theme="dark"] #view-legal strong,
+        html[data-theme="dark"] #cart-drawer .text-luthierSlate,
+        html[data-theme="dark"] #cart-drawer .text-luthierBlack,
+        html[data-theme="dark"] #cart-drawer .text-black {
+            color: #F5F5F4 !important;
+        }
+        html[data-theme="dark"] #view-legal a[href^="#legal-sec-"] {
+            background-color: #1E2128 !important;
+            color: #F3D98B !important;
+            border: 1px solid rgba(201, 162, 77, 0.35);
+        }
+        html[data-theme="dark"] #cart-drawer #cart-subtotal-price {
+            color: #F3D98B !important;
+        }
 
         /* =====================================================================
            MULTICHAT PROFESIONAL (CONTRASTE PERFECTO EN MODO DÍA Y MODO NOCHE)
