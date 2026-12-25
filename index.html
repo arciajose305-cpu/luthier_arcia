@@ -290,6 +290,9 @@
             color: #0A0A0A !important;
         }
         html[data-theme="dark"] .bg-white,
+        html[data-theme="dark"] .bg-white\/95,
+        html[data-theme="dark"] .bg-white\/90,
+        html[data-theme="dark"] .bg-white\/80,
         html[data-theme="dark"] .bg-\[\#FCFBF9\],
         html[data-theme="dark"] .bg-\[\#FDFCF8\],
         html[data-theme="dark"] .bg-\[\#FAFAFA\],
@@ -301,6 +304,8 @@
         html[data-theme="dark"] .bg-\[\#F2F5F8\],
         html[data-theme="dark"] .bg-\[\#DAE6F2\],
         html[data-theme="dark"] .bg-luthierSoftBg,
+        html[data-theme="dark"] .bg-luthierSoftBg\/60,
+        html[data-theme="dark"] .bg-luthierSoftBg\/80,
         html[data-theme="dark"] .bg-neutral-50,
         html[data-theme="dark"] .bg-neutral-100,
         html[data-theme="dark"] .bg-slate-50,
@@ -386,6 +391,8 @@
         /* Mantener texto oscuro sobre botones/insignias doradas o claras */
         html[data-theme="dark"] .bg-\[\#D4AF37\],
         html[data-theme="dark"] .bg-\[\#D4AF37\] *,
+        html[data-theme="dark"] .bg-\[\#C9A24D\],
+        html[data-theme="dark"] .bg-\[\#C9A24D\] *,
         html[data-theme="dark"] .bg-amber-400,
         html[data-theme="dark"] .bg-amber-400 *,
         html[data-theme="dark"] .bg-amber-300,
@@ -399,7 +406,9 @@
         html[data-theme="dark"] #main-site-header button[data-view="subastas"] {
             color: #F87171 !important;
         }
-        html[data-theme="dark"] .bg-luthierBlueBg {
+        html[data-theme="dark"] .bg-luthierBlueBg,
+        html[data-theme="dark"] .bg-luthierBlueBg\/75,
+        html[data-theme="dark"] .bg-luthierBlueBg\/40 {
             background-color: #1C1F25 !important;
             color: #F2F2F0 !important;
             border-color: rgba(255, 255, 255, 0.18) !important;
@@ -1470,7 +1479,7 @@
                     </article>
 
                     <!-- Banner 3 (Nueva Sección): Diagnóstico IA y Delivery Express -->
-                    <article onclick="document.getElementById('wa-chat-toggle')?.click()" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
+                    <article onclick="document.getElementById('wa-avatar-trigger-btn')?.click()" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
                         <img src="img/paquete_completo.jpg" alt="Diagnóstico IA y Delivery Express en Panamá" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 jbl-hero-scrim"></div>
                         <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
