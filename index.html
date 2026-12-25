@@ -293,25 +293,112 @@
         html[data-theme="dark"] .bg-\[\#FCFBF9\],
         html[data-theme="dark"] .bg-\[\#F5F5F4\],
         html[data-theme="dark"] .bg-\[\#F4F4F3\],
-        html[data-theme="dark"] .bg-luthierSoftBg {
+        html[data-theme="dark"] .bg-luthierSoftBg,
+        html[data-theme="dark"] .bg-neutral-50,
+        html[data-theme="dark"] .bg-neutral-100,
+        html[data-theme="dark"] .bg-slate-50,
+        html[data-theme="dark"] .bg-slate-100 {
             background-color: #15171B !important;
             color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] .bg-neutral-200,
+        html[data-theme="dark"] .bg-gray-200 {
+            background-color: #232730 !important;
+            color: #F2F2F0 !important;
+        }
+        html[data-theme="dark"] .bg-amber-50,
+        html[data-theme="dark"] .bg-amber-100 {
+            background-color: rgba(212, 175, 55, 0.14) !important;
+            color: #F3D98B !important;
+        }
+        html[data-theme="dark"] .bg-emerald-50,
+        html[data-theme="dark"] .bg-emerald-100 {
+            background-color: rgba(16, 185, 129, 0.14) !important;
+            color: #6EE7B7 !important;
+        }
+        html[data-theme="dark"] .bg-red-50,
+        html[data-theme="dark"] .bg-red-100 {
+            background-color: rgba(239, 68, 68, 0.14) !important;
+            color: #FCA5A5 !important;
         }
         html[data-theme="dark"] .border-neutral-200,
         html[data-theme="dark"] .border-neutral-300,
         html[data-theme="dark"] .border-luthierBorder {
-            border-color: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
         }
         html[data-theme="dark"] .text-luthierBlack,
+        html[data-theme="dark"] .text-luthierSlate,
         html[data-theme="dark"] .text-\[\#111111\],
+        html[data-theme="dark"] .text-\[\#0A0A0A\],
+        html[data-theme="dark"] .text-\[\#1E1E1E\],
+        html[data-theme="dark"] .text-\[\#0D1E33\],
+        html[data-theme="dark"] .text-\[\#16355B\],
+        html[data-theme="dark"] .text-neutral-900,
+        html[data-theme="dark"] .text-neutral-800,
+        html[data-theme="dark"] .text-slate-900,
+        html[data-theme="dark"] .text-slate-800,
+        html[data-theme="dark"] .text-gray-900,
+        html[data-theme="dark"] .text-gray-800,
         html[data-theme="dark"] .text-black {
             color: #F2F2F0 !important;
         }
         html[data-theme="dark"] .text-\[\#4A525D\],
         html[data-theme="dark"] .text-\[\#5A626E\],
+        html[data-theme="dark"] .text-neutral-700,
         html[data-theme="dark"] .text-neutral-600,
-        html[data-theme="dark"] .text-neutral-500 {
-            color: #A8ADB8 !important;
+        html[data-theme="dark"] .text-neutral-500,
+        html[data-theme="dark"] .text-slate-700,
+        html[data-theme="dark"] .text-slate-600,
+        html[data-theme="dark"] .text-gray-700,
+        html[data-theme="dark"] .text-gray-600 {
+            color: #C4C9D4 !important;
+        }
+        html[data-theme="dark"] .text-amber-900,
+        html[data-theme="dark"] .text-amber-800,
+        html[data-theme="dark"] .text-amber-700 {
+            color: #FDE68A !important;
+        }
+        html[data-theme="dark"] .text-emerald-900,
+        html[data-theme="dark"] .text-emerald-800,
+        html[data-theme="dark"] .text-emerald-700 {
+            color: #6EE7B7 !important;
+        }
+        html[data-theme="dark"] .text-red-900,
+        html[data-theme="dark"] .text-red-800,
+        html[data-theme="dark"] .text-red-700 {
+            color: #FCA5A5 !important;
+        }
+        /* Mantener texto oscuro sobre botones/insignias doradas o claras */
+        html[data-theme="dark"] .bg-\[\#D4AF37\],
+        html[data-theme="dark"] .bg-\[\#D4AF37\] *,
+        html[data-theme="dark"] .bg-amber-400,
+        html[data-theme="dark"] .bg-amber-400 *,
+        html[data-theme="dark"] .bg-amber-300,
+        html[data-theme="dark"] .bg-amber-300 *,
+        html[data-theme="dark"] .bg-emerald-400,
+        html[data-theme="dark"] .bg-emerald-400 *,
+        html[data-theme="dark"] .bg-emerald-500,
+        html[data-theme="dark"] .bg-emerald-500 * {
+            color: #0A0A0A !important;
+        }
+        html[data-theme="dark"] #main-site-header button[data-view="subastas"] {
+            color: #F87171 !important;
+        }
+        html[data-theme="dark"] .bg-luthierBlueBg {
+            background-color: #1C1F25 !important;
+            color: #F2F2F0 !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+        }
+        html[data-theme="dark"] .bg-luthierSlate,
+        html[data-theme="dark"] .bg-luthierSlate * {
+            background-color: #D4AF37 !important;
+            color: #0A0A0A !important;
+        }
+        html[data-theme="dark"] #cart-delivery-banner {
+            background-image: none !important;
+            background-color: rgba(16, 185, 129, 0.16) !important;
+            border-color: rgba(52, 211, 153, 0.45) !important;
+            color: #ECFDF5 !important;
         }
         html[data-theme="dark"] input,
         html[data-theme="dark"] select,
@@ -1624,37 +1711,37 @@
                                     </div>
                                 </div>
 
-                                <!-- Escáner de Cédula GUIADO SOLO POR CÁMARA EN VIVO -->
-                                <div class="rounded-2xl bg-[#0D1E33] text-white p-3.5 space-y-3 border border-luthierSlate">
+                                <!-- Escáner de Cédula GUIADO SOLO POR CÁMARA EN VIVO (Temática Marshall Negro & Dorado) -->
+                                <div class="rounded-2xl bg-[#0A0A0A] text-white p-3.5 space-y-3 border border-[#D4AF37]/45 shadow-md">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <div>
-                                            <span class="block text-[10px] font-display font-extrabold uppercase tracking-widest text-amber-300">Captura Documental en Tiempo Real</span>
+                                            <span class="block text-[10px] font-display font-extrabold uppercase tracking-widest text-[#D4AF37]">Captura Documental en Tiempo Real</span>
                                             <p id="auc-doc-step-title" class="text-xs font-bold text-white">Etapa 1 de 3: Escanea la Cédula (Parte Delantera)</p>
                                         </div>
-                                        <span id="auc-doc-status-badge" class="text-[10px] font-bold bg-white/15 text-blue-100 px-2.5 py-0.5 rounded-full">0/3 capturadas</span>
+                                        <span id="auc-doc-status-badge" class="text-[10px] font-bold bg-white/10 text-neutral-200 border border-white/15 px-2.5 py-0.5 rounded-full">0/3 capturadas</span>
                                     </div>
 
                                     <!-- Visor de cámara documental en vivo -->
-                                    <div id="auc-doc-camera-stage" class="relative rounded-xl overflow-hidden bg-black/70 aspect-[16/10] flex items-center justify-center border border-white/15">
+                                    <div id="auc-doc-camera-stage" class="relative rounded-xl overflow-hidden bg-[#141414] aspect-[16/10] flex items-center justify-center border border-white/15">
                                         <video id="auc-doc-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
-                                        <div id="auc-doc-camera-placeholder" class="text-center p-4 space-y-1.5 text-blue-100">
-                                            <i class="fa-solid fa-camera text-2xl text-amber-300"></i>
-                                            <p class="text-xs font-bold">Solicita permiso de cámara para iniciar</p>
-                                            <p class="text-[11px] text-blue-200/80">No se permiten archivos ni capturas de pantalla desde la galería.</p>
+                                        <div id="auc-doc-camera-placeholder" class="text-center p-4 space-y-1.5 text-neutral-200">
+                                            <i class="fa-solid fa-camera text-2xl text-[#D4AF37]"></i>
+                                            <p class="text-xs font-bold text-white">Solicita permiso de cámara para iniciar</p>
+                                            <p class="text-[11px] text-neutral-400">No se permiten archivos ni capturas de pantalla desde la galería.</p>
                                         </div>
                                         <!-- Marco guía de cédula -->
                                         <div id="auc-doc-frame-overlay" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center p-5">
-                                            <div id="auc-doc-guide-box" class="w-full max-w-[280px] aspect-[1.58/1] rounded-xl border-2 border-amber-400 shadow-[0_0_0_999px_rgba(9,19,34,0.52)] relative">
-                                                <span id="auc-doc-guide-label" class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-amber-400 text-luthierBlack text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">ENCUADRA LA CÉDULA (DELANTERA)</span>
+                                            <div id="auc-doc-guide-box" class="w-full max-w-[280px] aspect-[1.58/1] rounded-xl border-2 border-[#D4AF37] shadow-[0_0_0_999px_rgba(10,10,10,0.62)] relative">
+                                                <span id="auc-doc-guide-label" class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#D4AF37] text-[#0A0A0A] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">ENCUADRA LA CÉDULA (DELANTERA)</span>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <button type="button" id="auc-doc-start-cam-btn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-luthierBlack font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
+                                        <button type="button" id="auc-doc-start-cam-btn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#D4AF37] hover:bg-[#e5c158] text-[#0A0A0A] font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
                                             <i class="fa-solid fa-camera"></i><span>Autorizar Cámara y Escanear</span>
                                         </button>
-                                        <button type="button" id="auc-doc-capture-btn" class="hidden flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-luthierBlack font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
+                                        <button type="button" id="auc-doc-capture-btn" class="hidden flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0A] font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
                                             <i class="fa-solid fa-circle-dot"></i><span id="auc-doc-capture-label">Capturar Cédula Delantera</span>
                                         </button>
                                         <button type="button" id="auc-doc-reset-btn" class="hidden px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold cursor-pointer">
@@ -1665,90 +1752,90 @@
                                     <!-- Miniaturas de progreso de las 3 capturas obligatorias -->
                                     <div class="grid grid-cols-3 gap-2 pt-1">
                                         <div class="rounded-lg bg-white/5 border border-white/15 p-1.5 text-center">
-                                            <div id="auc-id-front-preview" class="h-16 rounded bg-[#122640] flex flex-col items-center justify-center text-[10px] text-blue-200 overflow-hidden">
-                                                <i class="fa-regular fa-id-card text-sm mb-0.5"></i><span>1. Delantera</span>
+                                            <div id="auc-id-front-preview" class="h-16 rounded bg-[#18181B] flex flex-col items-center justify-center text-[10px] text-neutral-300 overflow-hidden">
+                                                <i class="fa-regular fa-id-card text-sm mb-0.5 text-[#D4AF37]"></i><span>1. Delantera</span>
                                             </div>
                                         </div>
                                         <div class="rounded-lg bg-white/5 border border-white/15 p-1.5 text-center">
-                                            <div id="auc-id-back-preview" class="h-16 rounded bg-[#122640] flex flex-col items-center justify-center text-[10px] text-blue-200 overflow-hidden">
-                                                <i class="fa-solid fa-barcode text-sm mb-0.5"></i><span>2. Trasera</span>
+                                            <div id="auc-id-back-preview" class="h-16 rounded bg-[#18181B] flex flex-col items-center justify-center text-[10px] text-neutral-300 overflow-hidden">
+                                                <i class="fa-solid fa-barcode text-sm mb-0.5 text-[#D4AF37]"></i><span>2. Trasera</span>
                                             </div>
                                         </div>
                                         <div class="rounded-lg bg-white/5 border border-white/15 p-1.5 text-center">
-                                            <div id="auc-id-selfie-preview" class="h-16 rounded bg-[#122640] flex flex-col items-center justify-center text-[10px] text-blue-200 overflow-hidden">
-                                                <i class="fa-solid fa-user-check text-sm mb-0.5"></i><span>3. Selfie + Cédula</span>
+                                            <div id="auc-id-selfie-preview" class="h-16 rounded bg-[#18181B] flex flex-col items-center justify-center text-[10px] text-neutral-300 overflow-hidden">
+                                                <i class="fa-solid fa-user-check text-sm mb-0.5 text-[#D4AF37]"></i><span>3. Selfie + Cédula</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- BLOQUE 3: VERIFICACIÓN BIOMÉTRICA FACIAL ESTILO BANCA (GLOBAL BANK — 4 ETAPAS GUIADAS) -->
-                            <div class="rounded-2xl border-2 border-[#16355B] bg-gradient-to-b from-[#0E2038] to-[#122640] text-white p-4 space-y-3.5 shadow-md">
+                            <!-- BLOQUE 3: VERIFICACIÓN BIOMÉTRICA FACIAL ESTILO BANCA (TEMÁTICA MARSHALL NEGRO & DORADO) -->
+                            <div class="rounded-2xl border-2 border-[#D4AF37]/60 bg-gradient-to-b from-[#0A0A0A] to-[#161618] text-white p-4 space-y-3.5 shadow-md">
                                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
                                     <div class="flex items-center gap-2">
-                                        <span class="w-6 h-6 rounded-full bg-emerald-400 text-luthierBlack text-xs font-extrabold flex items-center justify-center">3</span>
+                                        <span class="w-6 h-6 rounded-full bg-[#D4AF37] text-[#0A0A0A] text-xs font-extrabold flex items-center justify-center">3</span>
                                         <div>
                                             <h4 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">Verificación Biométrica de Vida (Liveness Check)</h4>
-                                            <p class="text-[10px] text-blue-200">Protocolo guiado en 4 etapas en tiempo real • Sin archivos externos</p>
+                                            <p class="text-[10px] text-neutral-300">IA Facial Google MediaPipe 478 pts • Protocolo en tiempo real</p>
                                         </div>
                                     </div>
-                                    <span id="auc-biometric-badge" class="text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">Bloqueado (completa etapa 2)</span>
+                                    <span id="auc-biometric-badge" class="text-[10px] font-bold bg-[#D4AF37]/15 text-[#F3D98B] border border-[#D4AF37]/45 px-2.5 py-0.5 rounded-full">Bloqueado (completa etapa 2)</span>
                                 </div>
 
                                 <!-- Indicador de las 4 etapas estilo banca -->
                                 <div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
-                                    <div id="bio-step-pill-1" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-blue-200 font-semibold">1. Acércate</div>
-                                    <div id="bio-step-pill-2" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-blue-200 font-semibold">2. Aléjate</div>
-                                    <div id="bio-step-pill-3" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-blue-200 font-semibold">3. Parpadea</div>
-                                    <div id="bio-step-pill-4" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-blue-200 font-semibold">4. Sonríe</div>
+                                    <div id="bio-step-pill-1" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-neutral-200 font-semibold">1. Acércate</div>
+                                    <div id="bio-step-pill-2" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-neutral-200 font-semibold">2. Aléjate</div>
+                                    <div id="bio-step-pill-3" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-neutral-200 font-semibold">3. Parpadea</div>
+                                    <div id="bio-step-pill-4" class="rounded-lg py-1.5 px-1 bg-white/10 border border-white/15 text-neutral-200 font-semibold">4. Sonríe</div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
                                     <!-- Visor biométrico circular con anillo de progreso SVG y malla facial MediaPipe -->
-                                    <div class="sm:col-span-6 relative rounded-2xl overflow-hidden bg-[#07111F] aspect-[4/3] flex items-center justify-center border border-white/20">
+                                    <div class="sm:col-span-6 relative rounded-2xl overflow-hidden bg-[#141414] aspect-[4/3] flex items-center justify-center border border-[#D4AF37]/30">
                                         <video id="auc-bio-video" autoplay playsinline muted class="hidden w-full h-full object-cover scale-x-[-1]"></video>
                                         <canvas id="auc-bio-mesh-canvas" class="hidden pointer-events-none absolute inset-0 w-full h-full scale-x-[-1]"></canvas>
                                         <img id="auc-bio-captured-img" alt="Captura biométrica facial sellada" class="hidden w-full h-full object-cover">
-                                        <div id="auc-bio-placeholder" class="text-center p-4 text-blue-100 space-y-1.5">
-                                            <i class="fa-solid fa-face-viewfinder text-3xl text-emerald-400"></i>
-                                            <p class="text-xs font-bold">Escáner Biométrico en Espera</p>
-                                            <p class="text-[10px] text-blue-200/80">Primero completa las 3 capturas de tu cédula para habilitar el acceso.</p>
+                                        <div id="auc-bio-placeholder" class="text-center p-4 text-neutral-200 space-y-1.5">
+                                            <i class="fa-solid fa-face-viewfinder text-3xl text-[#D4AF37]"></i>
+                                            <p class="text-xs font-bold text-white">Escáner Biométrico en Espera</p>
+                                            <p class="text-[10px] text-neutral-400">Primero completa las 3 capturas de tu cédula para habilitar el acceso.</p>
                                         </div>
 
                                         <!-- Óvalo biométrico + Anillo SVG de carga -->
                                         <div id="auc-bio-oval" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
                                             <svg viewBox="0 0 220 260" class="w-40 h-48 drop-shadow-lg">
-                                                <ellipse cx="110" cy="130" rx="76" ry="102" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6"/>
-                                                <ellipse id="bio-ring-progress" cx="110" cy="130" rx="76" ry="102" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 110 130)" style="transition: stroke-dashoffset 0.12s linear;"/>
+                                                <ellipse cx="110" cy="130" rx="76" ry="102" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"/>
+                                                <ellipse id="bio-ring-progress" cx="110" cy="130" rx="76" ry="102" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 110 130)" style="transition: stroke-dashoffset 0.12s linear;"/>
                                             </svg>
                                         </div>
                                     </div>
 
                                     <!-- Panel de instrucciones en vivo -->
                                     <div class="sm:col-span-6 space-y-2.5">
-                                        <div class="rounded-xl bg-white/10 border border-white/15 p-3 space-y-1">
-                                            <span id="auc-bio-live-stage" class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-emerald-300">Protocolo Biométrico</span>
+                                        <div class="rounded-xl bg-white/5 border border-[#D4AF37]/30 p-3 space-y-1">
+                                            <span id="auc-bio-live-stage" class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-[#D4AF37]">Protocolo Biométrico</span>
                                             <p id="auc-bio-live-instruction" class="text-xs font-bold text-white leading-snug">
                                                 Cuando completes el escaneo de cédula, presiona «Iniciar Verificación Biométrica». El sistema te guiará paso a paso.
                                             </p>
-                                            <p id="auc-bio-telemetry" class="text-[10px] font-mono text-blue-200/80"></p>
+                                            <p id="auc-bio-telemetry" class="text-[10px] font-mono text-neutral-300"></p>
                                         </div>
 
-                                        <button type="button" id="auc-start-bio-camera-btn" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-luthierBlack font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
+                                        <button type="button" id="auc-start-bio-camera-btn" class="w-full inline-flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#e5c158] text-[#0A0A0A] font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
                                             <i class="fa-solid fa-fingerprint"></i><span>Iniciar Verificación Biométrica</span>
                                         </button>
 
-                                        <button type="button" id="auc-bio-next-step-btn" class="hidden w-full inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-luthierBlack font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
+                                        <button type="button" id="auc-bio-next-step-btn" class="hidden w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-[#0A0A0A] font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
                                             <i class="fa-solid fa-circle-play"></i><span id="auc-bio-next-step-label">Validar Etapa Actual</span>
                                         </button>
 
-                                        <p id="auc-bio-code-label" class="text-[10px] font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-400/30 rounded-lg px-2.5 py-1.5 hidden"></p>
+                                        <p id="auc-bio-code-label" class="text-[10px] font-mono text-[#F3D98B] bg-black/60 border border-[#D4AF37]/40 rounded-lg px-2.5 py-1.5 hidden"></p>
                                     </div>
                                 </div>
 
-                                <label class="flex items-start gap-2 text-[11px] text-blue-100 cursor-pointer pt-1">
-                                    <input type="checkbox" id="auc-bio-consent" required class="mt-0.5 rounded text-emerald-500">
+                                <label class="flex items-start gap-2 text-[11px] text-neutral-300 cursor-pointer pt-1">
+                                    <input type="checkbox" id="auc-bio-consent" required class="mt-0.5 rounded text-[#D4AF37]">
                                     <span>Autorizo expresamente a <strong>Luthier Arcia</strong> a capturar y resguardar mi registro biométrico facial y documentos de identidad en su base de datos privada antifraude conforme a la <strong>Ley 81 de 26 de marzo de 2019</strong> de la República de Panamá.</span>
                                 </label>
                             </div>
