@@ -1748,6 +1748,13 @@
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                     <div class="sm:col-span-2">
+                                        <label for="auc-modalidad" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">¿Qué deseas hacer con tu instrumento? *</label>
+                                        <select id="auc-modalidad" required class="w-full bg-white border-2 border-luthierSlate rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-luthierSlate focus:outline-none">
+                                            <option value="Subasta">Subastar en Vivo (al mejor postor)</option>
+                                            <option value="Venta Directa">Vender a Precio Fijo (compra directa)</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-2">
                                         <label for="auc-titulo" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Modelo o Título del Instrumento *</label>
                                         <input type="text" id="auc-titulo" required maxlength="90" placeholder="Ej.: Guitarra Eléctrica Squier Affinity Stratocaster" class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate">
                                     </div>
@@ -1777,35 +1784,15 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label for="auc-precio" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Precio Inicial de Puja ($) *</label>
+                                        <label id="auc-precio-label" for="auc-precio" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Precio Inicial de Puja ($) *</label>
                                         <input type="number" id="auc-precio" required min="25" step="5" value="100" class="w-full bg-white border-2 border-luthierSlate rounded-xl px-3.5 py-2 text-sm font-extrabold text-luthierSlate focus:outline-none">
                                     </div>
-                                    <div>
+                                    <div id="auc-meta-wrapper">
                                         <label for="auc-meta-reserva" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Meta Mínima de Venta / Reserva ($) *</label>
                                         <input type="number" id="auc-meta-reserva" required min="25" step="5" value="120" class="w-full bg-white border border-luthierBlueBorder rounded-xl px-3.5 py-2 text-sm font-bold text-luthierBlack focus:outline-none focus:border-luthierSlate">
                                         <p class="text-[10px] text-[#5A626E] mt-0.5">Si al cerrar no alcanza esta meta, se republica automáticamente y se avisa a los postores.</p>
                                     </div>
-                                    <div class="sm:col-span-2">
-                                        <label for="auc-email" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Tu Correo Electrónico Personal (Verificación Obligatoria por Código — 15 min) *</label>
-                                        <div class="flex flex-col sm:flex-row gap-2">
-                                            <input type="email" id="auc-email" required placeholder="tucorreo@ejemplo.com" class="flex-1 bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-luthierSlate">
-                                            <button type="button" id="auc-send-otp-btn" class="inline-flex items-center justify-center gap-1.5 bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-bold text-xs px-4 py-2 rounded-xl transition-colors cursor-pointer shrink-0">
-                                                <i class="fa-solid fa-key"></i><span>Generar Código</span>
-                                            </button>
-                                        </div>
-                                        <!-- Caja de ingreso de código OTP enviado al correo (expira en 15 min) -->
-                                        <div id="auc-otp-verify-box" class="hidden mt-2 rounded-xl bg-[#122640] text-white p-3 space-y-2">
-                                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                                                <span class="font-bold text-amber-300"><i class="fa-solid fa-envelope-circle-check mr-1"></i>Código enviado a tu correo (revisa también Spam)</span>
-                                                <span id="auc-otp-timer" class="font-mono font-extrabold text-emerald-300">Expira en 15:00</span>
-                                            </div>
-                                            <div class="flex items-center gap-2">
-                                                <input type="text" id="auc-otp-input" maxlength="6" inputmode="numeric" placeholder="Ingresa el código de 6 dígitos" class="flex-1 bg-white text-luthierBlack font-mono font-extrabold tracking-[0.25em] text-center rounded-lg px-3 py-1.5 text-sm focus:outline-none">
-                                                <button type="button" id="auc-verify-otp-btn" class="bg-emerald-500 hover:bg-emerald-400 text-luthierBlack font-display font-extrabold text-xs px-4 py-1.5 rounded-lg cursor-pointer shrink-0">Verificar</button>
-                                            </div>
-                                        </div>
-                                        <p id="auc-otp-status-msg" class="text-[11px] text-[#5A626E] mt-1">Debes validar tu correo con el código numérico de 6 dígitos (vigencia de 15 minutos) antes de enviar tu solicitud.</p>
-                                    </div>
+                                    <input type="hidden" id="auc-email" value="">
                                     <div>
                                         <label for="auc-provincia" class="block text-xs font-display font-bold uppercase tracking-wider text-luthierBlack mb-1">Provincia de Ubicación *</label>
                                         <select id="auc-provincia" required class="w-full bg-white border border-luthierBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:border-luthierSlate">
@@ -2131,24 +2118,60 @@
                     </div>
                 </div>
 
-                <!-- Barra de Filtros Profesionales en Subastas (Precio, Condición, Provincia en Panamá y Orden) -->
-                <div class="bg-[#F2F5F8] border border-luthierBorder rounded-2xl p-4 shadow-sm space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                            <span class="font-display font-bold text-luthierSlate mr-1"><i class="fa-solid fa-sliders mr-1"></i>Precio:</span>
-                            <button type="button" data-auc-price="all" class="auc-price-btn px-3 py-1 rounded-full font-bold bg-luthierSlate text-white cursor-pointer">Todos</button>
-                            <button type="button" data-auc-price="0-150" class="auc-price-btn px-3 py-1 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">Hasta $150</button>
-                            <button type="button" data-auc-price="150-300" class="auc-price-btn px-3 py-1 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">$150 – $300</button>
-                            <button type="button" data-auc-price="300-99999" class="auc-price-btn px-3 py-1 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">Más de $300</button>
+                <!-- Layout de 2 Columnas con Filtros Laterales (estilo moderno adaptado a Luthier Arcia) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Barra Lateral de Filtros -->
+                    <aside class="lg:col-span-3 rounded-2xl border p-5 space-y-5 shadow-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                        <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border);">
+                            <h3 class="font-display text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-sliders text-xs" style="color: var(--accent);"></i>Filtros</h3>
+                            <button type="button" id="auc-clear-filters-btn" class="text-[11px] font-semibold underline opacity-75 hover:opacity-100 cursor-pointer">Limpiar</button>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <select id="auc-filter-cond" aria-label="Filtrar condición" class="bg-white border border-luthierBorder rounded-xl px-3 py-1.5 font-semibold text-luthierBlack cursor-pointer">
-                                <option value="all">Condición: Todas</option>
+
+                        <!-- Precio -->
+                        <div class="space-y-2.5">
+                            <p class="text-xs font-display font-bold uppercase tracking-wider opacity-80">Precio</p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px]">
+                                <button type="button" data-auc-price="all" class="auc-price-btn px-3 py-1.5 rounded-full font-bold bg-luthierSlate text-white cursor-pointer">Todos</button>
+                                <button type="button" data-auc-price="0-25" class="auc-price-btn px-3 py-1.5 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">Hasta $25</button>
+                                <button type="button" data-auc-price="25-50" class="auc-price-btn px-3 py-1.5 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">$25 a $50</button>
+                                <button type="button" data-auc-price="50-100" class="auc-price-btn px-3 py-1.5 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">$50 a $100</button>
+                                <button type="button" data-auc-price="100-200" class="auc-price-btn px-3 py-1.5 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">$100 a $200</button>
+                                <button type="button" data-auc-price="200-99999" class="auc-price-btn px-3 py-1.5 rounded-full font-semibold bg-white border border-luthierBorder text-[#4A525D] cursor-pointer">Más de $200</button>
+                            </div>
+                            <p class="text-[11px] opacity-70 pt-1">O escribe un rango</p>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="auc-price-min" min="0" placeholder="$ Mín." class="w-full min-w-0 rounded-xl border px-2.5 py-1.5 text-xs focus:outline-none" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                <input type="number" id="auc-price-max" min="0" placeholder="$ Máx." class="w-full min-w-0 rounded-xl border px-2.5 py-1.5 text-xs focus:outline-none" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                <button type="button" id="auc-price-range-btn" aria-label="Aplicar rango de precio" class="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 hover:opacity-80 cursor-pointer" style="background-color: var(--bg); border-color: var(--border-strong); color: var(--text-primary);"><i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Modalidad -->
+                        <div class="space-y-2 pt-3 border-t" style="border-color: var(--border);">
+                            <label for="auc-filter-mod" class="block text-xs font-display font-bold uppercase tracking-wider opacity-80">Modalidad</label>
+                            <select id="auc-filter-mod" aria-label="Filtrar modalidad" class="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                <option value="all">Todas las modalidades</option>
+                                <option value="Subasta">Subasta en Vivo</option>
+                                <option value="Venta Directa">Venta a Precio Fijo</option>
+                            </select>
+                        </div>
+
+                        <!-- Condición -->
+                        <div class="space-y-2 pt-3 border-t" style="border-color: var(--border);">
+                            <label for="auc-filter-cond" class="block text-xs font-display font-bold uppercase tracking-wider opacity-80">Condición</label>
+                            <select id="auc-filter-cond" aria-label="Filtrar condición" class="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                <option value="all">Todas</option>
                                 <option value="Nuevo">Nuevo</option>
+                                <option value="Como nuevo">Como nuevo</option>
                                 <option value="Segunda Mano">Segunda Mano</option>
                             </select>
-                            <select id="auc-filter-prov" aria-label="Filtrar provincia" class="bg-white border border-luthierBorder rounded-xl px-3 py-1.5 font-semibold text-luthierBlack cursor-pointer">
-                                <option value="all">Ubicación: Todo Panamá</option>
+                        </div>
+
+                        <!-- Provincia -->
+                        <div class="space-y-2 pt-3 border-t" style="border-color: var(--border);">
+                            <label for="auc-filter-prov" class="block text-xs font-display font-bold uppercase tracking-wider opacity-80">Provincia</label>
+                            <select id="auc-filter-prov" aria-label="Filtrar provincia" class="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                <option value="all">Todo Panamá</option>
                                 <option value="Panamá">Panamá</option>
                                 <option value="Panamá Oeste">Panamá Oeste</option>
                                 <option value="Colón">Colón</option>
@@ -2158,22 +2181,34 @@
                                 <option value="Herrera">Herrera</option>
                                 <option value="Los Santos">Los Santos</option>
                             </select>
-                            <select id="auc-sort-select" aria-label="Ordenar subastas" class="bg-white border border-luthierBorder rounded-xl px-3 py-1.5 font-bold text-luthierSlate cursor-pointer">
-                                <option value="soonest">Ordenar: Cierre más próximo</option>
-                                <option value="price-asc">Precio: Menor a mayor</option>
-                                <option value="price-desc">Precio: Mayor a menor</option>
-                                <option value="bids-desc">Más pujas</option>
-                            </select>
+                        </div>
+                    </aside>
+
+                    <!-- Columna de Resultados -->
+                    <div class="lg:col-span-9 min-w-0 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+                            <h3 class="marshall-headline text-lg sm:text-xl font-bold" style="color: var(--text-primary);">Subastas y Ventas Verificadas</h3>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="opacity-75 font-medium" style="color: var(--text-secondary);">Ordenar por:</span>
+                                <select id="auc-sort-select" aria-label="Ordenar subastas" class="rounded-xl border px-3 py-1.5 font-bold cursor-pointer" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                    <option value="recent">Recientes</option>
+                                    <option value="soonest">Cierre más próximo</option>
+                                    <option value="price-asc">Precio: Menor a mayor</option>
+                                    <option value="price-desc">Precio: Mayor a menor</option>
+                                    <option value="bids-desc">Más pujas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Grid de Subastas Activas / Estado Vacío -->
+                        <div id="auctions-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t text-[11px]" style="border-color: var(--border); color: var(--text-secondary);">
+                            <span><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i><strong>Pago protegido en subastas:</strong> Solo Tarjeta (Visa / Mastercard) • Vendedores validados en «Vender».</span>
+                            <button type="button" data-action="nav-view" data-view="legal" class="font-bold underline cursor-pointer" style="color: var(--accent);">Ver Términos y Políticas de Subasta →</button>
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-luthierBorder/70 text-[11px] text-[#4A525D]">
-                        <span><i class="fa-solid fa-shield-halved text-emerald-700 mr-1"></i><strong>Pago protegido en subastas:</strong> Solo Tarjeta (Visa / Mastercard) • Vendedores validados por Luthier Arcia.</span>
-                        <button type="button" data-action="nav-view" data-view="legal" class="font-bold text-luthierSlate hover:underline cursor-pointer">Ver Términos y Políticas de Subasta →</button>
-                    </div>
                 </div>
-
-                <!-- Grid de Subastas Activas -->
-                <div id="auctions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
@@ -8780,11 +8815,15 @@
                 const hasSellerPanelKyc = Boolean(verifiedSeller && verifiedSeller.verified && verifiedSeller.profile);
                 if (hasSellerPanelKyc) applyVerifiedSellerToAuctionForm();
 
+                const modalidad = document.getElementById('auc-modalidad')?.value || 'Subasta';
                 const titulo = document.getElementById('auc-titulo').value.trim();
                 const tipo = document.getElementById('auc-tipo').value;
                 const condicion = document.getElementById('auc-condicion').value;
                 const precioInicial = Math.max(25, Number(document.getElementById('auc-precio').value) || 100);
-                const correoVendedor = document.getElementById('auc-email').value.trim();
+                const correoVendedor = (document.getElementById('auc-email').value || '').trim()
+                    || (verifiedSeller && verifiedSeller.profile && verifiedSeller.profile.email)
+                    || (buyerProfile && (buyerProfile.customerEmail || buyerProfile.email))
+                    || '';
                 const descripcion = document.getElementById('auc-descripcion').value.trim();
 
                 const sellerFullname = document.getElementById('auc-seller-fullname').value.trim();
@@ -8896,10 +8935,13 @@
                         signatureDataUrl
                     });
 
-                    const metaReserva = Math.max(precioInicial, Number(document.getElementById('auc-meta-reserva')?.value) || precioInicial);
+                    const metaReserva = modalidad === 'Venta Directa'
+                        ? precioInicial
+                        : Math.max(precioInicial, Number(document.getElementById('auc-meta-reserva')?.value) || precioInicial);
                     const provincia = document.getElementById('auc-provincia')?.value || 'Panamá';
                     const newAuction = {
                         id: auctionId,
+                        modalidad,
                         titulo,
                         condicion,
                         tipo,
@@ -9298,76 +9340,10 @@
         let humanShieldSelectedIdx = new Set();
         let humanShieldTiles = [];
 
+        const DEMO_AUCTION_IDS = new Set(['sub-acustica-relampago', 'sub-strat-sunburst', 'sub-lespaul-vintage']);
+
         function getDefaultAuctions() {
-            const now = Date.now();
-            return [
-                {
-                    id: 'sub-acustica-relampago',
-                    titulo: 'Guitarra Electroacústica Cutaway Tapa de Abeto',
-                    condicion: 'Nuevo',
-                    tipo: 'Guitarra Acústica',
-                    precioInicial: 140,
-                    pujaActual: 165,
-                    incrementoMinimo: 5,
-                    cantidadPujas: 5,
-                    ultimoPostor: 'Andrea V.',
-                    correoVendedor: 'arciajose305@gmail.com',
-                    duracionDias: 2,
-                    /* Cierra pronto (19 minutos) para mostrar el efecto llamativo de cierre inminente */
-                    fechaFinIso: new Date(now + 19 * 60 * 1000).toISOString(),
-                    estado: 'Activa',
-                    descripcion: 'Nueva de paquete con preamplificador y afinador integrado. Entregada calibrada en el taller de José Arcia.',
-                    photos: ['img/acustica_nueva.jpg'],
-                    followers: [],
-                    bidHistory: [
-                        { name: 'Andrea V.', amount: 165, time: 'Hace 4 min' },
-                        { name: 'Marco D.', amount: 160, time: 'Hace 12 min' }
-                    ]
-                },
-                {
-                    id: 'sub-strat-sunburst',
-                    titulo: 'Guitarra Eléctrica Stratocaster HSS Sunburst',
-                    condicion: 'Segunda Mano',
-                    tipo: 'Guitarra Eléctrica',
-                    precioInicial: 100,
-                    pujaActual: 135,
-                    incrementoMinimo: 5,
-                    cantidadPujas: 6,
-                    ultimoPostor: 'Carlos M.',
-                    correoVendedor: 'arciajose305@gmail.com',
-                    duracionDias: 2,
-                    fechaFinIso: new Date(now + (1 * 24 + 14) * 3600 * 1000).toISOString(),
-                    estado: 'Activa',
-                    descripcion: 'Recién calibrada con acción cómoda, electrónica silenciosa y cuerdas nuevas. Subasta activa de 2 días.',
-                    photos: ['img/strat_nueva.jpg'],
-                    followers: [],
-                    bidHistory: [
-                        { name: 'Carlos M.', amount: 135, time: 'Hace 22 min' },
-                        { name: 'Luis F.', amount: 130, time: 'Hace 1 h' }
-                    ]
-                },
-                {
-                    id: 'sub-lespaul-vintage',
-                    titulo: 'Guitarra Eléctrica Les Paul Vintage Burst Calibrada',
-                    condicion: 'Segunda Mano',
-                    tipo: 'Guitarra Eléctrica',
-                    precioInicial: 220,
-                    pujaActual: 250,
-                    incrementoMinimo: 10,
-                    cantidadPujas: 4,
-                    ultimoPostor: 'Diego R.',
-                    correoVendedor: 'arciajose305@gmail.com',
-                    duracionDias: 4,
-                    fechaFinIso: new Date(now + (3 * 24 + 8) * 3600 * 1000).toISOString(),
-                    estado: 'Activa',
-                    descripcion: 'Doble humbucker cromada, trastes coronados y pulidos, diapasón hidratado y lista para escenario.',
-                    photos: ['img/lespaul_usada.jpg'],
-                    followers: [],
-                    bidHistory: [
-                        { name: 'Diego R.', amount: 250, time: 'Hace 35 min' }
-                    ]
-                }
-            ];
+            return [];
         }
 
         function loadAuctionsLocal() {
@@ -9375,15 +9351,16 @@
                 const raw = localStorage.getItem(STORAGE_KEYS.AUCTIONS);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        storeAuctions = parsed;
+                    if (Array.isArray(parsed)) {
+                        storeAuctions = parsed.filter(a => a && !DEMO_AUCTION_IDS.has(a.id) && a.estado !== 'Vendida');
+                        try { localStorage.setItem(STORAGE_KEYS.AUCTIONS, JSON.stringify(storeAuctions)); } catch (e) {}
                         startAuctionTimers();
                         renderAuctionsGrid();
                         return;
                     }
                 }
             } catch (e) {}
-            storeAuctions = getDefaultAuctions();
+            storeAuctions = [];
             startAuctionTimers();
             renderAuctionsGrid();
         }
@@ -9567,10 +9544,26 @@
             if (typeof window.renderHomeAuctionsPreview === 'function') window.renderHomeAuctionsPreview();
             if (!grid) return;
 
-            let publicAuctions = storeAuctions.filter(a => a.estado !== 'Pendiente de Aprobación' && a.estado !== 'Rechazada');
-            if (auctionFilters && auctionFilters.price && auctionFilters.price !== 'all') {
+            let publicAuctions = storeAuctions.filter(a => {
+                if (!a || DEMO_AUCTION_IDS.has(a.id)) return false;
+                if (['Pendiente de Aprobación', 'Rechazada', 'Vendida', 'Finalizada'].includes(a.estado)) return false;
+                const rem = formatRemainingTime(a.fechaFinIso);
+                if (rem && rem.expired) return false;
+                return true;
+            });
+            if (auctionFilters && (auctionFilters.minPrice !== null || auctionFilters.maxPrice !== null)) {
+                publicAuctions = publicAuctions.filter(a => {
+                    const p = Number(a.pujaActual || a.precioInicial || 0);
+                    if (auctionFilters.minPrice !== null && p < auctionFilters.minPrice) return false;
+                    if (auctionFilters.maxPrice !== null && p > auctionFilters.maxPrice) return false;
+                    return true;
+                });
+            } else if (auctionFilters && auctionFilters.price && auctionFilters.price !== 'all') {
                 const [minP, maxP] = auctionFilters.price.split('-').map(Number);
-                publicAuctions = publicAuctions.filter(a => Number(a.pujaActual) >= minP && Number(a.pujaActual) <= maxP);
+                publicAuctions = publicAuctions.filter(a => Number(a.pujaActual || a.precioInicial || 0) >= minP && Number(a.pujaActual || a.precioInicial || 0) <= maxP);
+            }
+            if (auctionFilters && auctionFilters.mod && auctionFilters.mod !== 'all') {
+                publicAuctions = publicAuctions.filter(a => (a.modalidad || 'Subasta') === auctionFilters.mod);
             }
             if (auctionFilters && auctionFilters.cond && auctionFilters.cond !== 'all') {
                 publicAuctions = publicAuctions.filter(a => a.condicion === auctionFilters.cond);
@@ -9584,12 +9577,29 @@
                 publicAuctions.sort((a, b) => Number(b.pujaActual) - Number(a.pujaActual));
             } else if (auctionFilters && auctionFilters.sort === 'bids-desc') {
                 publicAuctions.sort((a, b) => Number(b.cantidadPujas) - Number(a.cantidadPujas));
+            } else if (auctionFilters && auctionFilters.sort === 'recent') {
+                publicAuctions.sort((a, b) => String(b.id || '').localeCompare(String(a.id || '')));
             } else {
                 publicAuctions.sort((a, b) => new Date(a.fechaFinIso).getTime() - new Date(b.fechaFinIso).getTime());
             }
 
             if (!publicAuctions.length) {
-                grid.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-[#5A626E] bg-white rounded-2xl border border-luthierBorder">No hay subastas que coincidan con los filtros seleccionados.</div>';
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl border py-16 px-6 text-center space-y-3" style="background-color: var(--surface); border-color: var(--border);">
+                        <div class="mx-auto w-14 h-14 rounded-2xl border flex items-center justify-center opacity-50" style="background-color: var(--bg); border-color: var(--border);">
+                            <i class="fa-solid fa-box-open text-2xl"></i>
+                        </div>
+                        <p class="font-display text-base sm:text-lg font-bold max-w-md mx-auto leading-snug" style="color: var(--text-primary);">
+                            No hay productos en la categoría Subastas,<br>
+                            busca en <button type="button" onclick="navigateToView('seguir-comprando')" class="underline cursor-pointer" style="color: var(--accent);">todas las categorías</button>
+                        </p>
+                        <p class="text-xs max-w-sm mx-auto" style="color: var(--text-secondary);">Cuando alguien publique un instrumento verificado y José Arcia lo apruebe, aparecerá aquí en vivo.</p>
+                        <div class="pt-2">
+                            <button type="button" onclick="document.getElementById('toggle-sell-auction-btn')?.click()" class="web2-accent-btn px-6 py-2.5 rounded-xl font-display font-bold text-xs cursor-pointer">
+                                Publicar mi Instrumento
+                            </button>
+                        </div>
+                    </div>`;
                 return;
             }
 
@@ -11817,7 +11827,7 @@ function buildFullLegalContractPages(info) {
         let verifiedOtpEmail = '';
         let otpExpiresAtMs = 0;
         let otpCountdownTimer = null;
-        let auctionFilters = { price: 'all', cond: 'all', prov: 'all', sort: 'soonest' };
+        let auctionFilters = { price: 'all', minPrice: null, maxPrice: null, mod: 'all', cond: 'all', prov: 'all', sort: 'recent' };
         let storeCoupons = [];
         let activeCartCoupon = null;
         let storeSlaLogs = [];
@@ -12324,24 +12334,68 @@ function buildFullLegalContractPages(info) {
                 setTimeout(() => location.reload(), 900);
             });
 
-            // Filtros GeekyDrop en Subastas
+            // Toggle de Modalidad (Subastar vs Vender a Precio Fijo)
+            const modSel = document.getElementById('auc-modalidad');
+            if (modSel) {
+                const syncModalityUI = () => {
+                    const isDirectSale = modSel.value === 'Venta Directa';
+                    const lbl = document.getElementById('auc-precio-label');
+                    const metaWrap = document.getElementById('auc-meta-wrapper');
+                    const metaInp = document.getElementById('auc-meta-reserva');
+                    if (lbl) lbl.textContent = isDirectSale ? 'Precio de Venta Fijo ($) *' : 'Precio Inicial de Puja ($) *';
+                    if (metaWrap) metaWrap.classList.toggle('hidden', isDirectSale);
+                    if (metaInp) metaInp.required = !isDirectSale;
+                };
+                modSel.addEventListener('change', syncModalityUI);
+                syncModalityUI();
+            }
+
+            // Filtros Laterales en Subastas
+            const resetPricePillStyles = (activeBtn = null) => {
+                document.querySelectorAll('.auc-price-btn').forEach(b => {
+                    const active = b === activeBtn;
+                    b.classList.toggle('bg-luthierSlate', active);
+                    b.classList.toggle('text-white', active);
+                    b.classList.toggle('font-bold', active);
+                    b.classList.toggle('bg-white', !active);
+                    b.classList.toggle('text-[#4A525D]', !active);
+                });
+            };
             document.querySelectorAll('.auc-price-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     auctionFilters.price = btn.getAttribute('data-auc-price') || 'all';
-                    document.querySelectorAll('.auc-price-btn').forEach(b => {
-                        const active = b === btn;
-                        b.classList.toggle('bg-luthierSlate', active);
-                        b.classList.toggle('text-white', active);
-                        b.classList.toggle('font-bold', active);
-                        b.classList.toggle('bg-white', !active);
-                        b.classList.toggle('text-[#4A525D]', !active);
-                    });
+                    auctionFilters.minPrice = null;
+                    auctionFilters.maxPrice = null;
+                    const minI = document.getElementById('auc-price-min');
+                    const maxI = document.getElementById('auc-price-max');
+                    if (minI) minI.value = '';
+                    if (maxI) maxI.value = '';
+                    resetPricePillStyles(btn);
                     renderAuctionsGrid();
                 });
             });
+            document.getElementById('auc-price-range-btn')?.addEventListener('click', () => {
+                const minVal = document.getElementById('auc-price-min')?.value.trim();
+                const maxVal = document.getElementById('auc-price-max')?.value.trim();
+                auctionFilters.minPrice = minVal !== '' ? Number(minVal) : null;
+                auctionFilters.maxPrice = maxVal !== '' ? Number(maxVal) : null;
+                auctionFilters.price = 'custom';
+                resetPricePillStyles(null);
+                renderAuctionsGrid();
+            });
+            document.getElementById('auc-filter-mod')?.addEventListener('change', (e) => { auctionFilters.mod = e.target.value; renderAuctionsGrid(); });
             document.getElementById('auc-filter-cond')?.addEventListener('change', (e) => { auctionFilters.cond = e.target.value; renderAuctionsGrid(); });
             document.getElementById('auc-filter-prov')?.addEventListener('change', (e) => { auctionFilters.prov = e.target.value; renderAuctionsGrid(); });
             document.getElementById('auc-sort-select')?.addEventListener('change', (e) => { auctionFilters.sort = e.target.value; renderAuctionsGrid(); });
+            document.getElementById('auc-clear-filters-btn')?.addEventListener('click', () => {
+                auctionFilters = { price: 'all', minPrice: null, maxPrice: null, mod: 'all', cond: 'all', prov: 'all', sort: 'recent' };
+                ['auc-price-min', 'auc-price-max'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+                ['auc-filter-mod', 'auc-filter-cond', 'auc-filter-prov'].forEach(id => { const el = document.getElementById(id); if (el) el.value = 'all'; });
+                const sortEl = document.getElementById('auc-sort-select');
+                if (sortEl) sortEl.value = 'recent';
+                resetPricePillStyles(document.querySelector('.auc-price-btn[data-auc-price="all"]'));
+                renderAuctionsGrid();
+            });
 
             initBuyerProfileAndRulesSuite();
         }
