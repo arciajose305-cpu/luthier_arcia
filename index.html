@@ -65,7 +65,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <!-- Google reCAPTCHA v2 Oficial Original -->
-    <script src="https://www.google.com/recaptcha/api.js?hl=es" async defer></script>
+    <script src="https://www.google.com/recaptcha/api.js?hl=es&render=explicit" async defer></script>
     <!-- Google Identity Services (Acceder con Google — "Elige una cuenta" + foto de perfil real) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- GSAP + ScrollTrigger (Transiciones y animaciones al hacer scroll sin secuestrar la rueda del mouse) -->
@@ -10825,9 +10825,6 @@
                 } catch (e) {}
             }
             if (window.__aucRecaptchaToken) return String(window.__aucRecaptchaToken).trim();
-            if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
-                try { return String(window.grecaptcha.getResponse() || '').trim(); } catch (e) {}
-            }
             return '';
         }
 
