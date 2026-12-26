@@ -1851,7 +1851,7 @@
                                     <button type="button" data-action="nav-view" data-view="vender" class="text-[11px] font-bold underline text-emerald-800 cursor-pointer">Editar datos en Vender →</button>
                                 </div>
                                 <p id="auc-verified-seller-summary" class="text-xs text-[#1E293B] leading-relaxed"></p>
-                                <p class="text-[11px] text-[#334155]">Tus documentos, selfies, cuenta bancaria y dirección ya están registrados en tu cuenta. Solo completa los datos del instrumento, lee las políticas de la empresa, firma el contrato y marca reCAPTCHA.</p>
+                                <p class="text-[11px] text-[#334155]">Tus datos personales, cédula, cuenta bancaria y dirección ya están registrados en tu cuenta. Solo completa los datos del instrumento, realiza la <strong>verificación biométrica facial en vivo</strong> (para confirmar que nadie robó tu cuenta), firma el contrato y marca reCAPTCHA.</p>
                             </div>
 
                             <!-- BLOQUE 2: DATOS PERSONALES + ESCÁNER DE CÉDULA SOLO CÁMARA EN VIVO -->
@@ -8714,8 +8714,6 @@
                     pendingKycFiles.idFront = seller.selfieId || '';
                     pendingKycFiles.idBack = seller.selfieCard || seller.selfieId || '';
                     pendingKycFiles.idSelfie = seller.selfieId || '';
-                    pendingKycFiles.biometricPhoto = seller.selfieId || '';
-                    pendingKycFiles.biometricCode = 'VERIFIED-VENDER-' + String(seller.verifiedAt || Date.now()).slice(-6);
                     if (summary) {
                         summary.textContent = `${p.fname || ''} ${p.lname || ''} • ${p.docType || 'Cédula'}: ${p.docNum || ''} • Banco: ${(seller.bank && seller.bank.bankName) || 'Verificado'} • Dirección: ${addr}`;
                     }
@@ -8724,9 +8722,10 @@
                         blkPersonal.classList.add('hidden');
                         blkPersonal.querySelectorAll('[required]').forEach(el => { el.dataset.wasReq = '1'; el.required = false; });
                     }
+                    // Mantener siempre visible la verificación biométrica en vivo (protección anti-robo de cuenta)
                     if (blkBio) {
-                        blkBio.classList.add('hidden');
-                        blkBio.querySelectorAll('[required]').forEach(el => { el.dataset.wasReq = '1'; el.required = false; });
+                        blkBio.classList.remove('hidden');
+                        blkBio.querySelectorAll('[data-was-req="1"]').forEach(el => { el.required = true; });
                     }
                 } else {
                     if (banner) banner.classList.add('hidden');
@@ -8870,15 +8869,17 @@
                         showToast('Debes completar las 3 capturas en vivo con cámara: cédula delantera, trasera y selfie con cédula.');
                         return;
                     }
-                    // 3. Validar verificación biométrica de 4 etapas estilo banca
-                    if (!pendingKycFiles.biometricPhoto || !pendingKycFiles.biometricCode) {
-                        showToast('Completa las 4 etapas de la verificación biométrica facial (acércate, aléjate, parpadea y sonríe).');
-                        return;
-                    }
-                    if (!document.getElementById('auc-bio-consent').checked) {
-                        showToast('Debes autorizar el resguardo biométrico conforme a la Ley 81 de 2019.');
-                        return;
-                    }
+                }
+
+                // 3. SIEMPRE validar verificación biométrica facial en vivo (confirma titularidad y evita robo de cuenta)
+                if (!pendingKycFiles.biometricPhoto || !pendingKycFiles.biometricCode) {
+                    showToast('Completa las 4 etapas de la verificación biométrica facial en vivo para confirmar que eres el titular de la cuenta.');
+                    document.getElementById('auc-block-kyc-biometric')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                if (!document.getElementById('auc-bio-consent')?.checked) {
+                    showToast('Debes autorizar el resguardo biométrico conforme a la Ley 81 de 2019.');
+                    return;
                 }
 
                 // 4. Validar firma digital en el contrato (trazo real suficiente para cotejar con la cédula)
@@ -8892,6 +8893,11 @@
                 }
 
                 // 5. Capturar inmediatamente el token fresco de reCAPTCHA ANTES de generar el PDF de 15 páginas
+                if (window.__aucRecaptchaStampedAt && (Date.now() - window.__aucRecaptchaStampedAt) > 95000) {
+                    resetHumanShield();
+                    showToast('Tu verificación reCAPTCHA estaba por vencer (límite 2 min de Google). Márcala nuevamente y pulsa Enviar enseguida.');
+                    return;
+                }
                 const aucRecaptchaToken = (typeof getAuctionRecaptchaToken === 'function') ? getAuctionRecaptchaToken() : '';
                 if (!aucRecaptchaToken) {
                     showToast('Completa la verificación humana «No soy un robot» justo antes de emitir el contrato.');
@@ -9377,19 +9383,31 @@
                     const res = await fetch(sheetsUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: actionName,
-                            authHash: activeAdminHash,
-                            auction: singleAuction,
-                            bidderEmail,
-                            kycRecord,
-                            contractPdfBase64,
-                            contractPdfName,
-                            contractHash,
-                            recaptchaToken,
-                            allAuctions: storeAuctions,
-                            auctions: storeAuctions
-                        })
+                        body: JSON.stringify(actionName === 'submitAuction'
+                            ? {
+                                action: actionName,
+                                authHash: activeAdminHash,
+                                auction: singleAuction,
+                                bidderEmail,
+                                kycRecord,
+                                contractPdfBase64,
+                                contractPdfName,
+                                contractHash,
+                                recaptchaToken
+                            }
+                            : {
+                                action: actionName,
+                                authHash: activeAdminHash,
+                                auction: singleAuction,
+                                bidderEmail,
+                                kycRecord,
+                                contractPdfBase64,
+                                contractPdfName,
+                                contractHash,
+                                recaptchaToken,
+                                allAuctions: storeAuctions,
+                                auctions: storeAuctions
+                            })
                     });
                     return await res.json().catch(() => null);
                 } catch (e) {}
@@ -10718,6 +10736,13 @@
             { type: 'lock', icon: 'fa-solid fa-lock', label: 'Candado' }
         ];
 
+        function clearAucRecaptchaTimer() {
+            if (window.__aucRecaptchaTimer) {
+                clearInterval(window.__aucRecaptchaTimer);
+                window.__aucRecaptchaTimer = null;
+            }
+        }
+
         function renderAuctionRecaptchaWidget() {
             const box = document.getElementById('auc-google-recaptcha');
             if (!box) return;
@@ -10728,8 +10753,36 @@
                     try {
                         window.__aucRecaptchaId = window.grecaptcha.render(box, {
                             sitekey: box.getAttribute('data-sitekey') || '6LeVKVAuAAAAAMk4SIT2Ro6NTp3QUv8iUy1BcQDg',
-                            callback: (tok) => { window.__aucRecaptchaToken = String(tok || ''); },
-                            'expired-callback': () => { window.__aucRecaptchaToken = ''; }
+                            callback: (tok) => {
+                                window.__aucRecaptchaToken = String(tok || '');
+                                window.__aucRecaptchaStampedAt = Date.now();
+                                clearAucRecaptchaTimer();
+                                const hint = document.getElementById('auc-recaptcha-hint');
+                                const updateHint = () => {
+                                    if (!hint || !window.__aucRecaptchaStampedAt) return;
+                                    const left = Math.max(0, 95 - Math.floor((Date.now() - window.__aucRecaptchaStampedAt) / 1000));
+                                    if (left > 0) {
+                                        hint.textContent = `✓ Verificado · Pulsa «Enviar» en los próximos ${left}s antes de que venza el token de Google.`;
+                                        hint.className = 'text-[10.5px] font-semibold text-emerald-500';
+                                    } else {
+                                        hint.textContent = '⚠ Token por expirar. Vuelve a marcar «No soy un robot» justo antes de enviar.';
+                                        hint.className = 'text-[10.5px] font-semibold text-amber-500';
+                                        clearAucRecaptchaTimer();
+                                    }
+                                };
+                                updateHint();
+                                window.__aucRecaptchaTimer = setInterval(updateHint, 1000);
+                            },
+                            'expired-callback': () => {
+                                window.__aucRecaptchaToken = '';
+                                window.__aucRecaptchaStampedAt = 0;
+                                clearAucRecaptchaTimer();
+                                const hint = document.getElementById('auc-recaptcha-hint');
+                                if (hint) {
+                                    hint.textContent = '⚠ El token de Google venció (límite 2 min). Vuelve a marcar «No soy un robot».';
+                                    hint.className = 'text-[10.5px] font-semibold text-amber-500';
+                                }
+                            }
                         });
                     } catch (e) {}
                 } else if (attempts < 25) {
@@ -10756,6 +10809,13 @@
 
         function resetHumanShield() {
             window.__aucRecaptchaToken = '';
+            window.__aucRecaptchaStampedAt = 0;
+            clearAucRecaptchaTimer();
+            const hint = document.getElementById('auc-recaptcha-hint');
+            if (hint) {
+                hint.textContent = 'Márcalo justo antes de presionar «Enviar Documentos y Contrato PDF». El token se guarda de inmediato antes de generar el PDF para que no expire.';
+                hint.className = 'text-[10.5px] text-[#5A626E]';
+            }
             if (window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
                 try {
                     if (window.__aucRecaptchaId !== undefined) window.grecaptcha.reset(window.__aucRecaptchaId);
@@ -11227,7 +11287,7 @@ function buildFullLegalContractPages(info) {
                 }
 
                 if (i > 0) doc.addPage();
-                doc.addImage(c.toDataURL('image/jpeg', 0.72), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+                doc.addImage(c.toDataURL('image/jpeg', 0.50), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
             }
 
             const dataUri = doc.output('datauristring');
