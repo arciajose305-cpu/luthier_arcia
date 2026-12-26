@@ -1335,16 +1335,16 @@
             <!-- HERO ASIMÉTRICO MINIMALISTA 3D (ESTILO VIDEO REFERENCIA + WARM ALABASTER / OBSIDIAN) -->
             <section id="hero" class="relative min-h-[calc(100dvh-96px)] flex items-center border-b overflow-hidden transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
                 <canvas id="hero-webgl-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-55"></canvas>
-                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="relative z-10 w-full px-5 sm:px-10 lg:px-16 xl:px-20 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <!-- Columna Izquierda: Tipografía limpia + 2 botones píldora estilo video -->
                     <div class="lg:col-span-6 space-y-6">
                         <p class="text-xs font-display font-medium tracking-[0.04em]" style="color: var(--text-secondary);">
                             Taller y Tienda Oficial · Ciudad de Panamá · José Arcia
                         </p>
-                        <h1 class="marshall-headline text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.035em] leading-[0.98]" style="color: var(--text-primary);">
+                        <h1 class="marshall-headline text-5xl sm:text-6xl lg:text-[72px] xl:text-[80px] font-bold tracking-[-0.035em] leading-[0.98]" style="color: var(--text-primary);">
                             Sonido calibrado<br>al milímetro.
                         </h1>
-                        <p class="text-sm sm:text-base max-w-md leading-relaxed" style="color: var(--text-secondary);">
+                        <p class="text-sm sm:text-base max-w-xl leading-relaxed" style="color: var(--text-secondary);">
                             Luthería de precisión, mantenimiento integral 360° ($50) y venta de guitarras certificadas listas para el escenario. Delivery gratis en Ciudad de Panamá desde $15.
                         </p>
 
@@ -1373,7 +1373,7 @@
                     <div id="hero-3d-stage" class="lg:col-span-6 relative flex flex-col items-center justify-center py-2 hero-3d-stage">
                         <canvas id="workshop-wireframe-canvas" aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-4 w-40 h-40 opacity-25"></canvas>
 
-                        <div id="hero-3d-tilt-wrap" class="hero-3d-tilt relative z-10 w-full max-w-[340px] sm:max-w-[375px] rounded-2xl overflow-hidden shadow-[0_28px_64px_rgba(20,16,10,0.2)] aspect-[3/4]" style="background-color: var(--surface);">
+                        <div id="hero-3d-tilt-wrap" class="hero-3d-tilt relative z-10 w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[450px] xl:max-w-[490px] rounded-2xl overflow-hidden shadow-[0_28px_64px_rgba(20,16,10,0.2)] aspect-[3/4]" style="background-color: var(--surface);">
                             <img id="home-hero-guitar-img" src="img/luthier_hero_calibracion.jpg"
                                  fetchpriority="high"
                                  data-finish="calibracion"
@@ -1425,7 +1425,7 @@
                     <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/82 via-black/15 to-transparent"></div>
 
                     <!-- HUD Inferior limpio estilo video: texto izquierda + 4 barras horizontales derecha -->
-                    <div class="absolute bottom-0 inset-x-0 z-20 max-w-7xl mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div class="absolute bottom-0 inset-x-0 z-20 w-full px-5 sm:px-10 lg:px-16 xl:px-20 pb-8 sm:pb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
                         <div class="space-y-2 max-w-xl">
                             <span id="ai-showcase-chapter" class="block text-[11px] font-mono uppercase tracking-[0.18em] text-[#C59B43]">01 · Banco de Luthería</span>
                             <h2 id="ai-showcase-title" class="marshall-headline text-3xl sm:text-5xl font-bold text-white transition-all duration-300">Calibración al milímetro</h2>
@@ -1448,8 +1448,8 @@
             <!-- =====================================================================
                  SECCIÓN AI STUDIO 2: COMPARADOR INTERACTIVO ANTES / DESPUÉS (ESTILO Luthier_arcia-web2)
             ====================================================================== -->
-            <section id="home-restauracion" class="w-full border-b py-14 sm:py-20 transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <section id="home-restauracion" class="w-full min-h-[82vh] flex items-center border-b py-14 sm:py-20 transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
+                <div class="w-full px-5 sm:px-10 lg:px-16 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <!-- Izquierda: Comparador visual -->
                     <div class="lg:col-span-7">
                         <div id="ba-slider-box" class="relative rounded-2xl overflow-hidden border shadow-2xl aspect-[16/10] bg-[#14120F] select-none cursor-ew-resize" style="border-color: var(--border);">
@@ -1514,8 +1514,8 @@
             <!-- =====================================================================
                  SECCIÓN AI STUDIO 3: BENTO EDITORIAL DE PRECISIÓN Y ACCESOS DIRECTOS
             ====================================================================== -->
-            <section id="home-oficio" class="w-full bg-white border-b border-neutral-300 py-10 sm:py-14">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <section id="home-oficio" class="w-full bg-white border-b border-neutral-300 py-12 sm:py-16">
+                <div class="w-full px-5 sm:px-10 lg:px-16 xl:px-20 space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                         <div>
                             <span class="text-[10.5px] font-display font-extrabold uppercase tracking-[0.22em] text-neutral-500">Oficio y Precisión · Ciudad de Panamá</span>
@@ -1529,7 +1529,7 @@
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                         <!-- Tile 1: Mantenimiento Integral 360 -->
-                        <article data-action="nav-view" data-view="taller" class="lg:col-span-6 group relative rounded-2xl overflow-hidden bg-black min-h-[340px] cursor-pointer shadow-md">
+                        <article data-action="nav-view" data-view="taller" class="lg:col-span-6 group relative rounded-2xl overflow-hidden bg-black min-h-[380px] lg:min-h-[480px] cursor-pointer shadow-md">
                             <img src="img/jose_arcia_guitar_tuning.jpg" alt="José Arcia afinando y calibrando guitarra para mantenimiento integral 360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
                             <div class="absolute bottom-0 left-0 right-0 p-6 space-y-2 z-10">
@@ -1544,7 +1544,7 @@
 
                         <!-- Columna Derecha: Guitarras + Subastas & Repuestos -->
                         <div class="lg:col-span-6 grid grid-cols-1 gap-5">
-                            <article data-action="nav-view" data-view="instrumentos" class="group relative rounded-2xl overflow-hidden bg-black min-h-[190px] cursor-pointer shadow-md">
+                            <article data-action="nav-view" data-view="instrumentos" class="group relative rounded-2xl overflow-hidden bg-black min-h-[210px] lg:min-h-[260px] cursor-pointer shadow-md">
                                 <img src="img/luthier_mirror_polish.jpg" alt="Guitarra certificada con acabado brillante" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
                                 <div class="absolute bottom-0 left-0 right-0 p-5 z-10 space-y-1">
@@ -1585,8 +1585,8 @@
             <!-- =====================================================================
                  CONFIGURADOR INTERACTIVO SINCRONIZADO EN VIVO (ESTILO Luthier_arcia-web2)
             ====================================================================== -->
-            <section id="home-order-configurator" class="w-full border-b transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <section id="home-order-configurator" class="w-full min-h-[82vh] flex items-center border-b transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
+                <div class="w-full px-5 sm:px-10 lg:px-16 xl:px-20 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                     <!-- Vista previa izquierda -->
                     <div class="lg:col-span-5 space-y-3">
                         <div class="relative rounded-2xl overflow-hidden border shadow-xl aspect-[4/3]" style="background-color: var(--surface); border-color: var(--border);">
@@ -1643,8 +1643,8 @@
             <!-- =====================================================================
                  BLOQUE SUBASTAS BLINDADAS (ESTILO LiveAuctionsSection de Luthier_arcia-web2)
             ====================================================================== -->
-            <section id="home-subastas-preview" class="w-full border-b transition-colors duration-300" style="background-color: var(--surface); color: var(--text-primary); border-color: var(--border);">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <section id="home-subastas-preview" class="w-full min-h-[82vh] flex items-center border-b transition-colors duration-300" style="background-color: var(--surface); color: var(--text-primary); border-color: var(--border);">
+                <div class="w-full px-5 sm:px-10 lg:px-16 xl:px-20 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                     <div class="lg:col-span-5">
                         <div class="relative rounded-2xl overflow-hidden border shadow-lg aspect-[4/3]" style="border-color: var(--border); background-color: #14120F;">
                             <img src="img/subasta_instrumentos.jpg" onerror="this.onerror=null; this.src='img/strat_nueva.jpg';" alt="Instrumento certificado en subasta en vivo Luthier Arcia" class="w-full h-full object-cover">
