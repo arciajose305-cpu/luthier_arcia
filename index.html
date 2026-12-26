@@ -1115,6 +1115,7 @@
                         <button type="button" data-action="nav-view" data-view="subastas" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5" style="color: var(--text-secondary);">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#B91C1C] animate-pulse"></span><span>Subastas</span>
                         </button>
+                        <button type="button" data-action="nav-view" data-view="vender" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap font-semibold" style="color: var(--accent);">Vender</button>
                         <button type="button" data-action="nav-view" data-view="seguir-comprando" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap" style="color: var(--text-secondary);">Catálogo</button>
                     </nav>
 
@@ -1212,6 +1213,10 @@
                                     <button type="button" data-action="dots-open" data-view="subastas" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer flex items-center justify-between">
                                         <span>Subasta en Vivo</span>
                                         <span class="w-2 h-2 rounded-full bg-[#C9302C] animate-pulse shrink-0"></span>
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="vender" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer flex items-center justify-between">
+                                        <span>Empieza a Vender</span>
+                                        <span class="text-[11px] font-mono" style="color: var(--accent);">5 pasos</span>
                                     </button>
 
                                     <div class="my-2 mx-5 border-t" style="border-color: var(--border);"></div>
@@ -1315,6 +1320,7 @@
                 <button type="button" data-action="nav-view" data-view="instrumentos" data-pill-view="instrumentos" class="catalog-switch-pill px-2.5 py-1 bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Guitarras</button>
                 <button type="button" data-action="nav-view" data-view="accesorios" data-pill-view="accesorios" class="catalog-switch-pill px-2.5 py-1 bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Repuestos</button>
                 <button type="button" data-action="nav-view" data-view="subastas" data-pill-view="subastas" class="catalog-switch-pill px-2.5 py-1 bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Subastas</button>
+                <button type="button" data-action="nav-view" data-view="vender" data-pill-view="vender" class="catalog-switch-pill px-2.5 py-1 bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Vender</button>
                 <button type="button" data-action="nav-view" data-view="seguir-comprando" data-pill-view="seguir-comprando" class="catalog-switch-pill px-2.5 py-1 bg-white/10 hover:bg-white/20 font-semibold transition-colors cursor-pointer">Ver Todo</button>
                 <button type="button" id="breadcrumb-customer-auth-btn" class="px-2.5 py-1 bg-[#D4AF37] hover:bg-amber-300 text-black font-extrabold transition-colors cursor-pointer"><i class="fa-regular fa-user mr-1"></i><span>Cuenta -10%</span></button>
             </div>
@@ -2816,6 +2822,550 @@
                     </button>
                 </div>
                 <div id="my-activity-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN: PANEL DE VENDEDOR — EMPIEZA A VENDER (5 PASOS VERIFICADOS • PANAMÁ)
+        ====================================================================== -->
+        <section id="view-vender" class="hidden py-7 sm:py-10 border-b animate-slide-up" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                    <!-- Barra lateral del Panel de Usuario / Vendedor -->
+                    <aside class="lg:col-span-3 rounded-2xl border p-4 space-y-4 shadow-sm" style="background-color: var(--surface); border-color: var(--border);">
+                        <div class="flex items-center gap-3 pb-3 border-b" style="border-color: var(--border);">
+                            <div id="sell-sidebar-avatar" class="w-11 h-11 rounded-full overflow-hidden border flex items-center justify-center font-display font-bold text-sm shrink-0" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p id="sell-sidebar-name" class="font-display font-bold text-sm truncate" style="color: var(--text-primary);">Invitado</p>
+                                <p id="sell-sidebar-status" class="text-[11px] truncate" style="color: var(--text-secondary);">Inicia sesión para guardar</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-xs font-display">
+                            <div class="space-y-1">
+                                <p class="px-2.5 text-[10px] font-bold uppercase tracking-wider opacity-60">Ventas</p>
+                                <button type="button" data-seller-tab="sellapply" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-semibold transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-rocket w-4 text-center"></i><span>Empezar a Vender</span>
+                                </button>
+                            </div>
+
+                            <div class="space-y-1">
+                                <p class="px-2.5 text-[10px] font-bold uppercase tracking-wider opacity-60">Compras</p>
+                                <button type="button" data-seller-tab="compras" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-bag-shopping w-4 text-center"></i><span>Historial de Compras</span>
+                                </button>
+                                <button type="button" data-seller-tab="favoritos" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-regular fa-heart w-4 text-center"></i><span>Favoritos</span>
+                                </button>
+                                <button type="button" data-seller-tab="cupones" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-ticket w-4 text-center"></i><span>Mis Cupones</span>
+                                </button>
+                            </div>
+
+                            <div class="space-y-1">
+                                <p class="px-2.5 text-[10px] font-bold uppercase tracking-wider opacity-60">Dinero</p>
+                                <button type="button" data-seller-tab="wallet" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-wallet w-4 text-center"></i><span>Wallet</span>
+                                </button>
+                                <button type="button" data-seller-tab="pagos" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-receipt w-4 text-center"></i><span>Historial de Pagos</span>
+                                </button>
+                                <button type="button" data-seller-tab="facturacion" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-regular fa-credit-card w-4 text-center"></i><span>Facturación</span>
+                                </button>
+                            </div>
+
+                            <div class="space-y-1">
+                                <p class="px-2.5 text-[10px] font-bold uppercase tracking-wider opacity-60">Cuenta</p>
+                                <button type="button" data-seller-tab="perfil" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-regular fa-id-card w-4 text-center"></i><span>Mi Perfil</span>
+                                </button>
+                                <button type="button" data-seller-tab="banco" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-building-columns w-4 text-center"></i><span>Información Bancaria</span>
+                                </button>
+                                <button type="button" data-seller-tab="direcciones" class="seller-nav-btn w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-location-dot w-4 text-center"></i><span>Mis Direcciones</span>
+                                </button>
+                            </div>
+
+                            <div class="pt-3 border-t space-y-1" style="border-color: var(--border);">
+                                <button type="button" id="sell-help-btn" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:opacity-75 transition-opacity cursor-pointer">
+                                    <i class="fa-solid fa-headset w-4 text-center"></i><span>Ayuda y Soporte</span>
+                                </button>
+                                <button type="button" id="sell-logout-btn" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-red-600 hover:opacity-75 transition-opacity cursor-pointer">
+                                    <i class="fa-solid fa-right-from-bracket w-4 text-center"></i><span>Cerrar Sesión</span>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Contenido Principal del Panel de Vendedor -->
+                    <div class="lg:col-span-9 min-w-0">
+                        <!-- TAB 1: EMPIEZA A VENDER (CHECKLIST 5 PASOS) -->
+                        <div data-seller-panel="sellapply" class="seller-tab-panel rounded-2xl border p-5 sm:p-8 shadow-sm space-y-6" style="background-color: var(--surface); border-color: var(--border);">
+                            <div class="max-w-xl mx-auto space-y-5">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <h2 class="marshall-headline text-2xl sm:text-3xl font-bold" style="color: var(--text-primary);">Empieza a vender</h2>
+                                        <span id="sell-progress-counter" class="text-xs font-mono font-bold" style="color: var(--accent);">0 de 5</span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--border);">
+                                        <div id="sell-progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background-color: var(--accent);"></div>
+                                    </div>
+                                    <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Completa estos 5 pasos verificados para publicar tu primer instrumento en venta o subasta oficial de Luthier Arcia.</p>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <button type="button" data-seller-jump="perfil" id="sell-step-1-card" class="w-full text-left flex items-center gap-3.5 p-4 rounded-2xl border transition-all hover:shadow-sm cursor-pointer" style="background-color: var(--bg); border-color: var(--border);">
+                                        <span id="sell-step-1-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border" style="border-color: var(--border);"><i class="fa-regular fa-circle-user text-base"></i></span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="font-display font-bold text-sm" style="color: var(--text-primary);">Completa tu información personal</p>
+                                            <p id="sell-step-1-sub" class="text-xs" style="color: var(--text-secondary);">Tu documento de identidad, provincia y selfies de verificación</p>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-right text-xs opacity-60"></i>
+                                    </button>
+
+                                    <button type="button" id="sell-step-2-card" class="w-full text-left flex items-center gap-3.5 p-4 rounded-2xl border transition-all hover:shadow-sm cursor-pointer" style="background-color: var(--bg); border-color: var(--border);">
+                                        <span id="sell-step-2-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border" style="border-color: var(--border);"><i class="fa-regular fa-envelope text-base"></i></span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="font-display font-bold text-sm" style="color: var(--text-primary);">Verifica tu correo</p>
+                                            <p id="sell-step-2-sub" class="text-xs" style="color: var(--text-secondary);">Inicia sesión con tu correo verificado</p>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-right text-xs opacity-60"></i>
+                                    </button>
+
+                                    <button type="button" data-seller-jump="banco" id="sell-step-3-card" class="w-full text-left flex items-center gap-3.5 p-4 rounded-2xl border transition-all hover:shadow-sm cursor-pointer" style="background-color: var(--bg); border-color: var(--border);">
+                                        <span id="sell-step-3-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border" style="border-color: var(--border);"><i class="fa-solid fa-building-columns text-base"></i></span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="font-display font-bold text-sm" style="color: var(--text-primary);">Agrega tu cuenta de banco</p>
+                                            <p id="sell-step-3-sub" class="text-xs" style="color: var(--text-secondary);">Es donde te depositamos tus ventas en Panamá</p>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-right text-xs opacity-60"></i>
+                                    </button>
+
+                                    <button type="button" data-seller-jump="direcciones" id="sell-step-4-card" class="w-full text-left flex items-center gap-3.5 p-4 rounded-2xl border transition-all hover:shadow-sm cursor-pointer" style="background-color: var(--bg); border-color: var(--border);">
+                                        <span id="sell-step-4-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border" style="border-color: var(--border);"><i class="fa-solid fa-location-dot text-base"></i></span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="font-display font-bold text-sm" style="color: var(--text-primary);">Agrega una dirección</p>
+                                            <p id="sell-step-4-sub" class="text-xs" style="color: var(--text-secondary);">Funciona como punto de recolección o entrega</p>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-right text-xs opacity-60"></i>
+                                    </button>
+
+                                    <button type="button" data-seller-jump="facturacion" id="sell-step-5-card" class="w-full text-left flex items-center gap-3.5 p-4 rounded-2xl border transition-all hover:shadow-sm cursor-pointer" style="background-color: var(--bg); border-color: var(--border);">
+                                        <span id="sell-step-5-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border" style="border-color: var(--border);"><i class="fa-regular fa-credit-card text-base"></i></span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="font-display font-bold text-sm" style="color: var(--text-primary);">Agrega tu tarjeta de crédito</p>
+                                            <p id="sell-step-5-sub" class="text-xs" style="color: var(--text-secondary);">La usamos como método de respaldo en subastas</p>
+                                        </div>
+                                        <i class="fa-solid fa-arrow-right text-xs opacity-60"></i>
+                                    </button>
+                                </div>
+
+                                <label class="flex items-start gap-2.5 p-3.5 rounded-xl border text-xs cursor-pointer" style="background-color: var(--bg); border-color: var(--border); color: var(--text-secondary);">
+                                    <input type="checkbox" id="sell-legal-consent" class="mt-0.5 rounded accent-[#8F651D]">
+                                    <span>Declaro bajo gravedad de juramento que mis datos son verídicos y autorizo el tratamiento KYC de Luthier Arcia conforme a la <strong>Ley 81 de 2019</strong> (Protección de Datos Personales), <strong>Ley 51 de 2008</strong> y los <button type="button" data-action="nav-view" data-view="legal" class="underline font-bold cursor-pointer" style="color: var(--accent);">Términos y Contrato de Consignación en Panamá</button>.</span>
+                                </label>
+
+                                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                                    <button type="button" id="sell-verify-now-btn" class="web2-accent-btn px-8 py-3 rounded-xl font-display font-bold text-sm shadow-sm cursor-pointer">
+                                        Verificar ahora
+                                    </button>
+                                    <button type="button" id="sell-go-publish-btn" class="hidden px-6 py-3 rounded-xl border font-display font-bold text-sm cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">
+                                        Publicar Instrumento →
+                                    </button>
+                                </div>
+                                <p id="sell-verify-feedback" class="hidden text-center text-xs font-semibold"></p>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: MI PERFIL (EDITAR MIS DATOS + SELFIE ID + SELFIE TARJETA) -->
+                        <div data-seller-panel="perfil" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-6" style="background-color: var(--surface); border-color: var(--border);">
+                            <div class="max-w-2xl mx-auto space-y-6">
+                                <div class="flex items-center justify-between gap-3">
+                                    <button type="button" data-seller-jump="sellapply" class="text-xs font-display font-bold hover:underline cursor-pointer" style="color: var(--accent);">← Volver a Empezar a Vender</button>
+                                    <span class="text-[11px] font-mono opacity-65">Ley 81 de 2019 · Panamá</span>
+                                </div>
+
+                                <div class="text-center space-y-3">
+                                    <h2 class="marshall-headline text-2xl font-bold" style="color: var(--text-primary);">Editar Mis Datos</h2>
+                                    <div class="relative inline-block">
+                                        <div id="sell-profile-avatar-preview" class="w-24 h-24 rounded-full overflow-hidden border-2 mx-auto flex items-center justify-center text-2xl" style="background-color: var(--bg); border-color: var(--border); color: var(--text-secondary);">
+                                            <i class="fa-regular fa-user"></i>
+                                        </div>
+                                        <label for="sell-profile-avatar-input" title="Cambiar foto de perfil" class="absolute bottom-0 right-0 w-8 h-8 rounded-full flex items-center justify-center text-white shadow-md cursor-pointer" style="background-color: var(--accent);">
+                                            <i class="fa-solid fa-camera text-xs"></i>
+                                        </label>
+                                        <input type="file" id="sell-profile-avatar-input" accept="image/*" class="hidden">
+                                    </div>
+                                </div>
+
+                                <form id="sell-profile-form" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Nombre *</label>
+                                            <input type="text" id="sell-prof-fname" required maxlength="60" placeholder="Ej.: José" class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Apellido *</label>
+                                            <input type="text" id="sell-prof-lname" required maxlength="60" placeholder="Ej.: Arcia" class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Celular (Panamá) *</label>
+                                            <div class="flex rounded-xl border overflow-hidden" style="background-color: var(--bg); border-color: var(--border);">
+                                                <span class="px-3 py-2.5 text-xs font-mono font-bold border-r flex items-center shrink-0" style="border-color: var(--border); color: var(--text-secondary);">🇵🇦 +507</span>
+                                                <input type="tel" id="sell-prof-phone" required maxlength="20" placeholder="6000-0000" class="flex-1 min-w-0 bg-transparent px-3 py-2.5 text-sm focus:outline-none" style="color: var(--text-primary);">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Email *</label>
+                                            <input type="email" id="sell-prof-email" required maxlength="90" placeholder="tu@correo.com" class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Fecha de Nacimiento *</label>
+                                        <div class="grid grid-cols-3 gap-2.5">
+                                            <select id="sell-prof-dob-day" required class="rounded-xl border px-3 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);"></select>
+                                            <select id="sell-prof-dob-month" required class="rounded-xl border px-3 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);"></select>
+                                            <select id="sell-prof-dob-year" required class="rounded-xl border px-3 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);"></select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Género</label>
+                                        <div class="flex items-center gap-6 text-sm">
+                                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="sell-prof-gender" value="Hombre" class="accent-[#8F651D]"><span>Hombre</span></label>
+                                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="sell-prof-gender" value="Mujer" class="accent-[#8F651D]"><span>Mujer</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Doc. Identidad *</label>
+                                            <select id="sell-prof-doctype" class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                                <option value="Cédula">Cédula</option>
+                                                <option value="Pasaporte">Pasaporte</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Núm. de Documento *</label>
+                                            <input type="text" id="sell-prof-docnum" required maxlength="30" placeholder="Ej.: 8-000-0000" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono uppercase" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">País</label>
+                                            <select id="sell-prof-country" class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                                <option value="Panamá">Panamá</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Provincia *</label>
+                                            <select id="sell-prof-province" required class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                                <option value="Panamá">Panamá</option>
+                                                <option value="Panamá Oeste">Panamá Oeste</option>
+                                                <option value="Colón">Colón</option>
+                                                <option value="Chiriquí">Chiriquí</option>
+                                                <option value="Coclé">Coclé</option>
+                                                <option value="Veraguas">Veraguas</option>
+                                                <option value="Herrera">Herrera</option>
+                                                <option value="Los Santos">Los Santos</option>
+                                                <option value="Bocas del Toro">Bocas del Toro</option>
+                                                <option value="Darién">Darién</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Selfie con Identificación -->
+                                    <div class="rounded-2xl border-2 border-dashed p-5 text-center space-y-3" style="border-color: var(--border-strong); background-color: var(--bg);">
+                                        <div id="sell-selfie-id-preview" class="mx-auto w-24 h-24 rounded-2xl overflow-hidden flex items-center justify-center border" style="background-color: var(--surface); border-color: var(--border);">
+                                            <i class="fa-solid fa-id-badge text-3xl" style="color: var(--accent);"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-display font-bold text-sm" style="color: var(--text-primary);">Selfie con Identificación</h3>
+                                            <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Tómate una foto clara y frontal sujetando tu cédula o documento original.</p>
+                                        </div>
+                                        <div class="flex flex-wrap items-center justify-center gap-2">
+                                            <button type="button" data-open-seller-cam="id" class="px-4 py-2 rounded-xl font-display font-bold text-xs cursor-pointer inline-flex items-center gap-1.5" style="background-color: var(--text-primary); color: var(--bg);">
+                                                <i class="fa-solid fa-camera"></i><span>Abrir Cámara</span>
+                                            </button>
+                                            <label for="sell-selfie-id-file" class="px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">Subir Foto</label>
+                                            <input type="file" id="sell-selfie-id-file" accept="image/*" capture="user" class="hidden">
+                                        </div>
+                                    </div>
+
+                                    <!-- Selfie con Tarjeta Visa/Mastercard -->
+                                    <div class="rounded-2xl border-2 border-dashed p-5 text-center space-y-3" style="border-color: var(--border-strong); background-color: var(--bg);">
+                                        <div id="sell-selfie-card-preview" class="mx-auto w-24 h-24 rounded-2xl overflow-hidden flex items-center justify-center border" style="background-color: var(--surface); border-color: var(--border);">
+                                            <i class="fa-regular fa-credit-card text-3xl" style="color: var(--accent);"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-display font-bold text-sm" style="color: var(--text-primary);">Selfie con Tarjeta Visa/Mastercard</h3>
+                                            <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Tómate una foto frontal sujetando tu tarjeta (por tu seguridad PCI-DSS, tapa los primeros 12 dígitos y deja visibles solo tu nombre y los últimos 4 dígitos).</p>
+                                        </div>
+                                        <div class="flex flex-wrap items-center justify-center gap-2">
+                                            <button type="button" data-open-seller-cam="card" class="px-4 py-2 rounded-xl font-display font-bold text-xs cursor-pointer inline-flex items-center gap-1.5" style="background-color: var(--text-primary); color: var(--bg);">
+                                                <i class="fa-solid fa-camera"></i><span>Abrir Cámara</span>
+                                            </button>
+                                            <label for="sell-selfie-card-file" class="px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">Subir Foto</label>
+                                            <input type="file" id="sell-selfie-card-file" accept="image/*" capture="user" class="hidden">
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                                        <button type="button" data-seller-jump="sellapply" class="px-5 py-2.5 rounded-xl border text-xs font-display font-bold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">Cancelar</button>
+                                        <button type="submit" class="web2-accent-btn px-6 py-2.5 rounded-xl text-xs font-display font-bold cursor-pointer">Guardar Información Personal</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: INFORMACIÓN BANCARIA -->
+                        <div data-seller-panel="banco" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-6" style="background-color: var(--surface); border-color: var(--border);">
+                            <div class="max-w-2xl mx-auto space-y-5">
+                                <div>
+                                    <button type="button" data-seller-jump="sellapply" class="text-xs font-display font-bold hover:underline cursor-pointer mb-2 inline-block" style="color: var(--accent);">← Información Bancaria</button>
+                                    <p class="text-xs italic" style="color: var(--text-secondary);">Para recibir las ganancias de tus ventas o solicitar retiros de tu wallet, necesitas llenar tus datos bancarios en Panamá.</p>
+                                </div>
+                                <form id="sell-bank-form" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Cuenta a nombre de: *</label>
+                                            <input type="text" id="sell-bank-holder" required maxlength="90" placeholder="Nombre completo del titular" class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Selecciona tu Banco *</label>
+                                            <select id="sell-bank-name" required class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                                <option value="BANCO GENERAL">BANCO GENERAL</option>
+                                                <option value="BAC CREDOMATIC">BAC CREDOMATIC</option>
+                                                <option value="BANISTMO">BANISTMO</option>
+                                                <option value="GLOBAL BANK">GLOBAL BANK</option>
+                                                <option value="CAJA DE AHORROS">CAJA DE AHORROS</option>
+                                                <option value="BANCO NACIONAL DE PANAMÁ">BANCO NACIONAL DE PANAMÁ</option>
+                                                <option value="MULTIBANK">MULTIBANK</option>
+                                                <option value="CREDICORP BANK">CREDICORP BANK</option>
+                                                <option value="ST. GEORGES BANK">ST. GEORGES BANK</option>
+                                                <option value="BANESCO">BANESCO</option>
+                                                <option value="SCOTIABANK">SCOTIABANK</option>
+                                                <option value="TOWERBANK">TOWERBANK</option>
+                                                <option value="ATLAS BANK">ATLAS BANK</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Tipo de cuenta: *</label>
+                                            <select id="sell-bank-type" required class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                                <option value="Ahorro">Ahorro</option>
+                                                <option value="Corriente">Corriente</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Número de cuenta: *</label>
+                                            <input type="text" id="sell-bank-number" required maxlength="32" inputmode="numeric" placeholder="04-00-00-000000-0" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Doc. Identidad *</label>
+                                            <select id="sell-bank-doctype" class="w-full rounded-xl border px-3.5 py-2.5 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                                <option value="Cédula/RUC">Cédula/RUC</option>
+                                                <option value="Pasaporte">Pasaporte</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Núm. de Documento *</label>
+                                            <input type="text" id="sell-bank-docnum" required maxlength="32" placeholder="Ingresa tu Documento" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono uppercase" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                                        <button type="button" data-seller-jump="sellapply" class="px-8 py-2.5 rounded-xl border text-xs font-display font-bold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">Cancelar</button>
+                                        <button type="submit" class="web2-accent-btn px-8 py-2.5 rounded-xl text-xs font-display font-bold cursor-pointer">Guardar</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: MIS DIRECCIONES -->
+                        <div data-seller-panel="direcciones" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-5" style="background-color: var(--surface); border-color: var(--border);">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <button type="button" data-seller-jump="sellapply" class="text-xs font-display font-bold hover:underline cursor-pointer block mb-1" style="color: var(--accent);">← Volver a Empezar a Vender</button>
+                                    <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Mis Direcciones</h2>
+                                </div>
+                                <button type="button" id="sell-add-addr-toggle-btn" class="px-4 py-2.5 rounded-xl font-display font-bold text-xs cursor-pointer" style="background-color: var(--text-primary); color: var(--bg);">
+                                    + Agregar Dirección
+                                </button>
+                            </div>
+
+                            <form id="sell-addr-form" class="hidden rounded-2xl border p-4 space-y-3" style="background-color: var(--bg); border-color: var(--border);">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Alias *</label>
+                                        <input type="text" id="sell-addr-alias" required maxlength="40" placeholder="Casa, Estudio u Oficina" class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Provincia *</label>
+                                        <select id="sell-addr-prov" required class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                            <option value="Panamá">Panamá</option>
+                                            <option value="Panamá Oeste">Panamá Oeste</option>
+                                            <option value="Colón">Colón</option>
+                                            <option value="Chiriquí">Chiriquí</option>
+                                            <option value="Coclé">Coclé</option>
+                                            <option value="Veraguas">Veraguas</option>
+                                            <option value="Herrera">Herrera</option>
+                                            <option value="Los Santos">Los Santos</option>
+                                            <option value="Bocas del Toro">Bocas del Toro</option>
+                                            <option value="Darién">Darién</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Dirección Exacta y Punto de Referencia *</label>
+                                        <input type="text" id="sell-addr-line" required maxlength="160" placeholder="Corregimiento, barriada, calle, edificio / casa" class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                    </div>
+                                </div>
+                                <div class="flex justify-end gap-2">
+                                    <button type="button" id="sell-addr-cancel-btn" class="px-4 py-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">Cancelar</button>
+                                    <button type="submit" class="web2-accent-btn px-5 py-2 rounded-xl text-xs font-bold cursor-pointer">Guardar Dirección</button>
+                                </div>
+                            </form>
+
+                            <div id="sell-addr-list" class="space-y-3"></div>
+                        </div>
+
+                        <!-- TAB 5: FACTURACIÓN / DATOS DE TARJETA -->
+                        <div data-seller-panel="facturacion" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-6" style="background-color: var(--surface); border-color: var(--border);">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <button type="button" data-seller-jump="sellapply" class="text-xs font-display font-bold hover:underline cursor-pointer block mb-1" style="color: var(--accent);">← Volver a Empezar a Vender</button>
+                                    <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Datos de Tarjeta</h2>
+                                </div>
+                                <button type="button" id="sell-card-edit-toggle" class="text-xs font-display font-bold underline cursor-pointer" style="color: var(--accent);">Editar</button>
+                            </div>
+
+                            <!-- Tarjeta Visual Oscura con Chip Dorado -->
+                            <div class="max-w-sm mx-auto rounded-2xl p-6 text-white shadow-xl space-y-6" style="background: linear-gradient(135deg, #1E2430 0%, #12161E 100%);">
+                                <div class="flex items-center justify-between">
+                                    <div class="w-10 h-7 rounded-md bg-gradient-to-br from-[#E7C66B] to-[#A67C28] opacity-95"></div>
+                                    <span id="sell-card-visual-brand" class="font-display font-bold text-xs tracking-[0.18em] uppercase text-white/90">TARJETA</span>
+                                </div>
+                                <p id="sell-card-visual-number" class="font-mono text-lg font-bold tracking-wider">(No configurado)</p>
+                                <div class="flex items-center justify-between text-xs">
+                                    <div>
+                                        <p class="text-[10px] text-white/60">Nombre</p>
+                                        <p id="sell-card-visual-name" class="font-semibold">(No configurado)</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-white/60">Expira</p>
+                                        <p id="sell-card-visual-exp" class="font-mono font-semibold">(No configurado)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="sell-card-form" class="hidden max-w-md mx-auto rounded-2xl border p-4 space-y-3" style="background-color: var(--bg); border-color: var(--border);">
+                                <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);"><i class="fa-solid fa-lock text-emerald-600 mr-1"></i><strong>Protección PCI-DSS:</strong> Solo almacenamos la marca, titular, fecha de expiración y los <strong>últimos 4 dígitos</strong> como referencia de respaldo. Nunca guardamos tu CVV ni el número completo en tu dispositivo.</p>
+                                <div>
+                                    <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Nombre en la tarjeta *</label>
+                                    <input type="text" id="sell-card-holder" required maxlength="60" placeholder="Ej.: JOSE ARCIA" class="w-full rounded-xl border px-3 py-2 text-sm uppercase" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Red *</label>
+                                        <select id="sell-card-brand" class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                            <option value="VISA">VISA</option>
+                                            <option value="MASTERCARD">MASTERCARD</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Últimos 4 dígitos *</label>
+                                        <input type="text" id="sell-card-last4" required maxlength="19" inputmode="numeric" placeholder="Ej.: 4242" class="w-full rounded-xl border px-3 py-2 text-sm font-mono" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Expiración (MM/AA) *</label>
+                                    <input type="text" id="sell-card-exp" required maxlength="5" placeholder="08/29" class="w-full rounded-xl border px-3 py-2 text-sm font-mono" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                </div>
+                                <div class="flex justify-end gap-2 pt-1">
+                                    <button type="button" id="sell-card-cancel-btn" class="px-4 py-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">Cancelar</button>
+                                    <button type="submit" class="web2-accent-btn px-5 py-2 rounded-xl text-xs font-bold cursor-pointer">Guardar Tarjeta de Respaldo</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- TAB 6: WALLET -->
+                        <div data-seller-panel="wallet" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-5" style="background-color: var(--surface); border-color: var(--border);">
+                            <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Wallet · Billetera Luthier Arcia</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="rounded-2xl border p-5" style="background-color: var(--bg); border-color: var(--border);">
+                                    <p class="text-xs" style="color: var(--text-secondary);">Saldo disponible para retiro</p>
+                                    <p class="font-display text-3xl font-bold mt-1" style="color: var(--accent);">$0.00</p>
+                                </div>
+                                <div class="rounded-2xl border p-5" style="background-color: var(--bg); border-color: var(--border);">
+                                    <p class="text-xs" style="color: var(--text-secondary);">En resguardo de entrega / subasta</p>
+                                    <p class="font-display text-3xl font-bold mt-1" style="color: var(--text-primary);">$0.00</p>
+                                </div>
+                            </div>
+                            <p id="sell-wallet-bank-note" class="text-xs" style="color: var(--text-secondary);">Vincula tu cuenta bancaria panameña en <strong>Información Bancaria</strong> para recibir transferencias ACH o Yappy de tus ventas.</p>
+                        </div>
+
+                        <!-- TAB 7: HISTORIAL DE PAGOS -->
+                        <div data-seller-panel="pagos" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-4" style="background-color: var(--surface); border-color: var(--border);">
+                            <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Historial de Pagos y Liquidaciones</h2>
+                            <div class="rounded-2xl border p-8 text-center space-y-2" style="background-color: var(--bg); border-color: var(--border);">
+                                <i class="fa-solid fa-receipt text-2xl opacity-40"></i>
+                                <p class="text-sm font-semibold" style="color: var(--text-primary);">Aún no tienes liquidaciones registradas</p>
+                                <p class="text-xs" style="color: var(--text-secondary);">Aquí aparecerán los comprobantes ACH y retiros de tus instrumentos vendidos o subastados.</p>
+                            </div>
+                        </div>
+
+                        <!-- TAB 8: HISTORIAL DE COMPRAS -->
+                        <div data-seller-panel="compras" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-4" style="background-color: var(--surface); border-color: var(--border);">
+                            <div class="flex items-center justify-between gap-2">
+                                <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Historial de Compras</h2>
+                                <button type="button" data-action="nav-view" data-view="actividad" class="text-xs font-bold underline cursor-pointer" style="color: var(--accent);">Ver Actividad Completa →</button>
+                            </div>
+                            <p class="text-xs" style="color: var(--text-secondary);">Tus pedidos del taller, guitarras y repuestos se sincronizan con tu cuenta en tiempo real.</p>
+                        </div>
+
+                        <!-- TAB 9: FAVORITOS Y MIS CUPONES -->
+                        <div data-seller-panel="favoritos" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-4" style="background-color: var(--surface); border-color: var(--border);">
+                            <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Instrumentos Favoritos</h2>
+                            <div class="rounded-2xl border p-8 text-center space-y-2" style="background-color: var(--bg); border-color: var(--border);">
+                                <i class="fa-regular fa-heart text-2xl opacity-40"></i>
+                                <p class="text-sm font-semibold" style="color: var(--text-primary);">Explora guitarras calibradas y subastas activas</p>
+                                <button type="button" data-action="nav-view" data-view="instrumentos" class="web2-accent-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer mt-1">Ver Catálogo de Guitarras</button>
+                            </div>
+                        </div>
+
+                        <div data-seller-panel="cupones" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-4" style="background-color: var(--surface); border-color: var(--border);">
+                            <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Mis Cupones Disponibles</h2>
+                            <div class="rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-4" style="background-color: var(--bg); border-color: var(--border);">
+                                <div>
+                                    <span class="font-mono text-sm font-extrabold px-2.5 py-1 rounded-lg" style="background-color: var(--surface); color: var(--accent);">ARCIA-10</span>
+                                    <p class="text-xs font-semibold mt-2" style="color: var(--text-primary);">10 % de descuento en tu primera compra (taller o repuestos)</p>
+                                    <p id="sell-coupon-lock-note" class="text-[11px] mt-0.5" style="color: var(--text-secondary);">Exclusivo al iniciar sesión en tu cuenta.</p>
+                                </div>
+                                <button type="button" onclick="if(!buyerProfile||!buyerProfile.loggedIn){openCustomerAuthModal('login');}else{navigator.clipboard?.writeText('ARCIA-10'); showToast('✓ Cupón ARCIA-10 copiado. Aplícalo en tu carrito.');}" class="web2-accent-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Usar Cupón</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Cámara en Vivo para Selfies del Vendedor (ID y Tarjeta) -->
+            <div id="seller-selfie-camera-modal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+                <div class="w-full max-w-md rounded-2xl border overflow-hidden shadow-2xl" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                    <div class="px-4 py-3 border-b flex items-center justify-between" style="border-color: var(--border);">
+                        <h3 id="seller-cam-title" class="font-display font-bold text-sm">Cámara de Verificación</h3>
+                        <button type="button" id="seller-cam-close-btn" class="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer" style="border-color: var(--border);"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3]">
+                            <video id="seller-cam-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                        </div>
+                        <p id="seller-cam-tip" class="text-[11px]" style="color: var(--text-secondary);">Coloca tu rostro y el documento claramente iluminados frente a la cámara.</p>
+                        <button type="button" id="seller-cam-snap-btn" class="web2-accent-btn w-full py-2.5 rounded-xl font-display font-bold text-xs cursor-pointer">
+                            <i class="fa-solid fa-camera mr-1.5"></i>Tomar Foto de Verificación
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -4574,12 +5124,13 @@
         /* =====================================================================
            VISTAS Y NAVEGACIÓN DE LAS 3 SECCIONES
         ====================================================================== */
-        const ALL_VIEW_KEYS = ['inicio', 'taller', 'instrumentos', 'accesorios', 'subastas', 'seguir-comprando', 'delivery', 'actividad', 'legal', 'admin'];
+        const ALL_VIEW_KEYS = ['inicio', 'taller', 'instrumentos', 'accesorios', 'subastas', 'vender', 'seguir-comprando', 'delivery', 'actividad', 'legal', 'admin'];
         const VIEW_TITLES = {
             'taller': 'Catálogo de Taller y Tarifas',
             'instrumentos': 'Catálogo de Guitarras Nuevas y de Segunda Mano',
             'accesorios': 'Catálogo de Accesorios y Repuestos',
             'subastas': 'Subasta en Vivo',
+            'vender': 'Panel de Vendedor • Empieza a Vender',
             'seguir-comprando': 'Seguir Comprando • Catálogo General',
             'delivery': 'Delivery, Ubicación y Horarios',
             'actividad': 'Mi Actividad, Pujas y Pedidos',
@@ -4623,6 +5174,7 @@
 
             if (options.instrumentCondition) setInstrumentConditionFilter(options.instrumentCondition);
             if (targetView === 'subastas') renderAuctionsGrid();
+            if (targetView === 'vender' && typeof window.renderSellerDashboard === 'function') window.renderSellerDashboard();
             if (targetView === 'actividad') renderMyActivity();
             if (targetView === 'seguir-comprando') renderContinueShoppingGrid();
             if (targetView === 'admin') {
@@ -4663,6 +5215,8 @@
                 navigateToView('inicio', { skipHash: true, keepScroll: true });
                 const sec = document.getElementById(raw);
                 if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            } else if (raw === 'sellapply' || raw === 'vender') {
+                navigateToView('vender', { skipHash: true });
             } else if (ALL_VIEW_KEYS.includes(raw)) {
                 navigateToView(raw, { skipHash: true });
             }
@@ -13126,6 +13680,526 @@ function buildFullLegalContractPages(info) {
             window.renderHomeAuctionsPreview();
         }
 
+        /* =====================================================================
+           PANEL DE VENDEDOR ("EMPIEZA A VENDER" — 5 PASOS VERIFICADOS PANAMÁ)
+        ====================================================================== */
+        function initSellerDashboard() {
+            const SELL_KEY = 'luthier_arcia_seller_onboarding_v1';
+            let state = {
+                profile: null,
+                bank: null,
+                addresses: [],
+                card: null,
+                selfieId: '',
+                selfieCard: '',
+                avatar: '',
+                verified: false,
+                verifiedAt: 0
+            };
+            try {
+                const raw = localStorage.getItem(SELL_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        state = { ...state, ...parsed, addresses: Array.isArray(parsed.addresses) ? parsed.addresses : [] };
+                    }
+                }
+            } catch (e) {}
+
+            const saveState = () => {
+                try { localStorage.setItem(SELL_KEY, JSON.stringify(state)); } catch (e) {}
+            };
+
+            const daySel = document.getElementById('sell-prof-dob-day');
+            const monthSel = document.getElementById('sell-prof-dob-month');
+            const yearSel = document.getElementById('sell-prof-dob-year');
+            if (daySel && !daySel.options.length) {
+                daySel.innerHTML = '<option value="">Día</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${String(i + 1).padStart(2, '0')}">${i + 1}</option>`).join('');
+            }
+            if (monthSel && !monthSel.options.length) {
+                const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+                monthSel.innerHTML = '<option value="">Mes</option>' + months.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('');
+            }
+            if (yearSel && !yearSel.options.length) {
+                let yHtml = '<option value="">Año</option>';
+                for (let y = 2008; y >= 1940; y--) yHtml += `<option value="${y}">${y}</option>`;
+                yearSel.innerHTML = yHtml;
+            }
+
+            const setStepCardVisual = (num, done, subDoneText, subPendingText) => {
+                const card = document.getElementById(`sell-step-${num}-card`);
+                const icon = document.getElementById(`sell-step-${num}-icon`);
+                const sub = document.getElementById(`sell-step-${num}-sub`);
+                if (card) {
+                    card.style.borderColor = done ? 'rgba(16, 185, 129, 0.6)' : 'var(--border)';
+                    card.style.backgroundColor = done ? 'rgba(16, 185, 129, 0.08)' : 'var(--bg)';
+                }
+                if (icon) {
+                    if (done) {
+                        icon.innerHTML = '<i class="fa-solid fa-check text-sm text-emerald-600"></i>';
+                        icon.style.borderColor = 'rgba(16, 185, 129, 0.6)';
+                        icon.style.backgroundColor = 'rgba(16, 185, 129, 0.14)';
+                    } else {
+                        const baseIcons = {
+                            1: 'fa-regular fa-circle-user',
+                            2: 'fa-regular fa-envelope',
+                            3: 'fa-solid fa-building-columns',
+                            4: 'fa-solid fa-location-dot',
+                            5: 'fa-regular fa-credit-card'
+                        };
+                        icon.innerHTML = `<i class="${baseIcons[num]} text-base"></i>`;
+                        icon.style.borderColor = 'var(--border)';
+                        icon.style.backgroundColor = 'transparent';
+                    }
+                }
+                if (sub) sub.textContent = done ? subDoneText : subPendingText;
+            };
+
+            const renderAddresses = () => {
+                const listEl = document.getElementById('sell-addr-list');
+                if (!listEl) return;
+                if (!state.addresses.length) {
+                    listEl.innerHTML = `
+                        <div class="rounded-2xl border p-10 text-center space-y-2" style="background-color: var(--bg); border-color: var(--border);">
+                            <i class="fa-solid fa-box-open text-3xl opacity-35"></i>
+                            <p class="text-sm font-semibold" style="color: var(--text-secondary);">No tienes direcciones creadas</p>
+                            <p class="text-xs opacity-75">Agrega tu punto de recolección o entrega en Panamá con el botón superior.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                listEl.innerHTML = state.addresses.map((addr, idx) => `
+                    <div class="rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3" style="background-color: var(--bg); border-color: var(--border);">
+                        <div class="min-w-0 flex-1 space-y-0.5">
+                            <p class="font-display font-bold text-sm" style="color: var(--text-primary);"><i class="fa-solid fa-location-dot mr-1.5" style="color: var(--accent);"></i>${escapeHTML(addr.alias)} · <span class="font-normal opacity-80">${escapeHTML(addr.prov)}</span></p>
+                            <p class="text-xs" style="color: var(--text-secondary);">${escapeHTML(addr.line)}</p>
+                        </div>
+                        <button type="button" data-sell-del-addr="${idx}" class="px-3 py-1.5 rounded-lg border text-xs font-semibold text-red-600 hover:bg-red-500/10 cursor-pointer" style="border-color: var(--border);">Eliminar</button>
+                    </div>
+                `).join('');
+                listEl.querySelectorAll('[data-sell-del-addr]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.getAttribute('data-sell-del-addr'));
+                        state.addresses.splice(i, 1);
+                        state.verified = false;
+                        saveState();
+                        renderSellerDashboard();
+                        showToast('Dirección eliminada.');
+                    });
+                });
+            };
+
+            const renderSellerDashboard = () => {
+                const loggedIn = Boolean(typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn);
+                const fullNameFromProfile = state.profile ? `${state.profile.fname || ''} ${state.profile.lname || ''}`.trim() : '';
+                const displayName = fullNameFromProfile || (loggedIn && buyerProfile.name) || 'Invitado';
+                const displayAvatar = state.avatar || (loggedIn && buyerProfile.picture) || '';
+
+                const sideName = document.getElementById('sell-sidebar-name');
+                const sideStatus = document.getElementById('sell-sidebar-status');
+                const sideAv = document.getElementById('sell-sidebar-avatar');
+                const profAv = document.getElementById('sell-profile-avatar-preview');
+                if (sideName) sideName.textContent = displayName;
+                if (sideStatus) {
+                    sideStatus.textContent = state.verified
+                        ? '✓ Vendedor verificado'
+                        : (loggedIn ? (buyerProfile.email || 'Sesión activa') : 'Inicia sesión para guardar');
+                }
+                if (sideAv) {
+                    sideAv.innerHTML = displayAvatar
+                        ? `<img src="${escapeHTML(displayAvatar)}" alt="Foto" class="w-full h-full object-cover">`
+                        : '<i class="fa-regular fa-user"></i>';
+                }
+                if (profAv) {
+                    profAv.innerHTML = displayAvatar
+                        ? `<img src="${escapeHTML(displayAvatar)}" alt="Foto de perfil" class="w-full h-full object-cover">`
+                        : '<i class="fa-regular fa-user"></i>';
+                }
+
+                const fNameEl = document.getElementById('sell-prof-fname');
+                const lNameEl = document.getElementById('sell-prof-lname');
+                const emailEl = document.getElementById('sell-prof-email');
+                if (state.profile) {
+                    if (fNameEl && !fNameEl.value) fNameEl.value = state.profile.fname || '';
+                    if (lNameEl && !lNameEl.value) lNameEl.value = state.profile.lname || '';
+                    const phEl = document.getElementById('sell-prof-phone');
+                    if (phEl && !phEl.value) phEl.value = state.profile.phone || '';
+                    if (emailEl && !emailEl.value) emailEl.value = state.profile.email || '';
+                    if (daySel && !daySel.value) daySel.value = state.profile.dobDay || '';
+                    if (monthSel && !monthSel.value) monthSel.value = state.profile.dobMonth || '';
+                    if (yearSel && !yearSel.value) yearSel.value = state.profile.dobYear || '';
+                    const dtEl = document.getElementById('sell-prof-doctype');
+                    if (dtEl && state.profile.docType) dtEl.value = state.profile.docType;
+                    const dnEl = document.getElementById('sell-prof-docnum');
+                    if (dnEl && !dnEl.value) dnEl.value = state.profile.docNum || '';
+                    const pvEl = document.getElementById('sell-prof-province');
+                    if (pvEl && state.profile.province) pvEl.value = state.profile.province;
+                    if (state.profile.gender) {
+                        const rad = document.querySelector(`input[name="sell-prof-gender"][value="${state.profile.gender}"]`);
+                        if (rad) rad.checked = true;
+                    }
+                } else if (loggedIn) {
+                    const parts = String(buyerProfile.name || '').trim().split(/\s+/);
+                    if (fNameEl && !fNameEl.value && parts[0]) fNameEl.value = parts[0];
+                    if (lNameEl && !lNameEl.value && parts.length > 1) lNameEl.value = parts.slice(1).join(' ');
+                    if (emailEl && !emailEl.value && buyerProfile.email) emailEl.value = buyerProfile.email;
+                }
+
+                const sIdPrev = document.getElementById('sell-selfie-id-preview');
+                if (sIdPrev) {
+                    sIdPrev.innerHTML = state.selfieId
+                        ? `<img src="${state.selfieId}" alt="Selfie con ID" class="w-full h-full object-cover">`
+                        : '<i class="fa-solid fa-id-badge text-3xl" style="color: var(--accent);"></i>';
+                }
+                const sCardPrev = document.getElementById('sell-selfie-card-preview');
+                if (sCardPrev) {
+                    sCardPrev.innerHTML = state.selfieCard
+                        ? `<img src="${state.selfieCard}" alt="Selfie con Tarjeta" class="w-full h-full object-cover">`
+                        : '<i class="fa-regular fa-credit-card text-3xl" style="color: var(--accent);"></i>';
+                }
+
+                if (state.bank) {
+                    const bh = document.getElementById('sell-bank-holder');
+                    const bn = document.getElementById('sell-bank-name');
+                    const bt = document.getElementById('sell-bank-type');
+                    const bnum = document.getElementById('sell-bank-number');
+                    const bdt = document.getElementById('sell-bank-doctype');
+                    const bdn = document.getElementById('sell-bank-docnum');
+                    if (bh && !bh.value) bh.value = state.bank.holder || '';
+                    if (bn && state.bank.bankName) bn.value = state.bank.bankName;
+                    if (bt && state.bank.type) bt.value = state.bank.type;
+                    if (bnum && !bnum.value) bnum.value = state.bank.number || '';
+                    if (bdt && state.bank.docType) bdt.value = state.bank.docType;
+                    if (bdn && !bdn.value) bdn.value = state.bank.docNum || '';
+                    const wNote = document.getElementById('sell-wallet-bank-note');
+                    if (wNote) wNote.innerHTML = `Cuenta vinculada: <strong>${escapeHTML(state.bank.bankName)}</strong> (${escapeHTML(state.bank.type)}) · Titular: ${escapeHTML(state.bank.holder)}.`;
+                }
+
+                const vBrand = document.getElementById('sell-card-visual-brand');
+                const vNum = document.getElementById('sell-card-visual-number');
+                const vName = document.getElementById('sell-card-visual-name');
+                const vExp = document.getElementById('sell-card-visual-exp');
+                if (state.card && state.card.last4) {
+                    if (vBrand) vBrand.textContent = state.card.brand || 'TARJETA';
+                    if (vNum) vNum.textContent = `•••• •••• •••• ${state.card.last4}`;
+                    if (vName) vName.textContent = state.card.holder || 'TITULAR';
+                    if (vExp) vExp.textContent = state.card.exp || '--/--';
+                } else {
+                    if (vBrand) vBrand.textContent = 'TARJETA';
+                    if (vNum) vNum.textContent = '(No configurado)';
+                    if (vName) vName.textContent = '(No configurado)';
+                    if (vExp) vExp.textContent = '(No configurado)';
+                }
+
+                renderAddresses();
+
+                const cNote = document.getElementById('sell-coupon-lock-note');
+                if (cNote) {
+                    cNote.textContent = loggedIn
+                        ? '✓ Disponible con tu sesión iniciada. Úsalo en el carrito.'
+                        : '🔒 Inicia sesión en tu cuenta para desbloquear ARCIA-10.';
+                }
+
+                const step1Done = Boolean(state.profile && state.profile.fname && state.profile.docNum && state.selfieId);
+                const step2Done = Boolean(loggedIn && buyerProfile.email);
+                const step3Done = Boolean(state.bank && state.bank.holder && state.bank.number);
+                const step4Done = state.addresses.length > 0;
+                const step5Done = Boolean(state.card && state.card.last4 && state.card.exp);
+
+                const completed = [step1Done, step2Done, step3Done, step4Done, step5Done].filter(Boolean).length;
+                const counter = document.getElementById('sell-progress-counter');
+                const bar = document.getElementById('sell-progress-bar');
+                if (counter) counter.textContent = `${completed} de 5`;
+                if (bar) bar.style.width = `${completed * 20}%`;
+
+                setStepCardVisual(1, step1Done, 'Completado · Datos y selfie guardados', 'Tu documento de identidad, provincia y selfies de verificación');
+                setStepCardVisual(2, step2Done, `Listo · ${loggedIn ? buyerProfile.email : ''}`, 'Inicia sesión con tu correo verificado');
+                setStepCardVisual(3, step3Done, `Listo · ${state.bank?.bankName || ''} (${state.bank?.type || ''})`, 'Es donde te depositamos tus ventas en Panamá');
+                setStepCardVisual(4, step4Done, `Listo · ${state.addresses.length} dirección(es) registrada(s)`, 'Funciona como punto de recolección o entrega');
+                setStepCardVisual(5, step5Done, `Listo · ${state.card?.brand || 'Tarjeta'} terminada en ${state.card?.last4 || ''}`, 'La usamos como método de respaldo en subastas');
+
+                const pubBtn = document.getElementById('sell-go-publish-btn');
+                const fb = document.getElementById('sell-verify-feedback');
+                if (pubBtn) pubBtn.classList.toggle('hidden', !state.verified);
+                if (fb && state.verified) {
+                    fb.textContent = '✓ Cuenta verificada legalmente. Ya puedes publicar tus instrumentos en venta o subasta.';
+                    fb.className = 'text-center text-xs font-semibold text-emerald-600';
+                    fb.classList.remove('hidden');
+                }
+            };
+
+            const switchSellerTab = (tabName) => {
+                const target = tabName || 'sellapply';
+                document.querySelectorAll('.seller-tab-panel').forEach(p => {
+                    p.classList.toggle('hidden', p.getAttribute('data-seller-panel') !== target);
+                });
+                document.querySelectorAll('.seller-nav-btn').forEach(b => {
+                    const active = b.getAttribute('data-seller-tab') === target;
+                    b.style.backgroundColor = active ? 'var(--bg)' : 'transparent';
+                    b.style.color = active ? 'var(--accent)' : 'var(--text-primary)';
+                    b.style.fontWeight = active ? '700' : '500';
+                });
+            };
+
+            document.querySelectorAll('[data-seller-tab]').forEach(btn => {
+                btn.addEventListener('click', () => switchSellerTab(btn.getAttribute('data-seller-tab')));
+            });
+            document.querySelectorAll('[data-seller-jump]').forEach(btn => {
+                btn.addEventListener('click', () => switchSellerTab(btn.getAttribute('data-seller-jump')));
+            });
+
+            document.getElementById('sell-step-2-card')?.addEventListener('click', () => {
+                if (!(typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn)) {
+                    if (typeof openCustomerAuthModal === 'function') openCustomerAuthModal('login');
+                } else {
+                    showToast(`✓ Correo verificado: ${buyerProfile.email}`);
+                }
+            });
+
+            document.getElementById('sell-profile-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.profile = {
+                    fname: document.getElementById('sell-prof-fname').value.trim(),
+                    lname: document.getElementById('sell-prof-lname').value.trim(),
+                    phone: document.getElementById('sell-prof-phone').value.trim(),
+                    email: document.getElementById('sell-prof-email').value.trim().toLowerCase(),
+                    dobDay: document.getElementById('sell-prof-dob-day').value,
+                    dobMonth: document.getElementById('sell-prof-dob-month').value,
+                    dobYear: document.getElementById('sell-prof-dob-year').value,
+                    gender: (document.querySelector('input[name="sell-prof-gender"]:checked')?.value || ''),
+                    docType: document.getElementById('sell-prof-doctype').value,
+                    docNum: document.getElementById('sell-prof-docnum').value.trim().toUpperCase(),
+                    country: 'Panamá',
+                    province: document.getElementById('sell-prof-province').value
+                };
+                if (!state.selfieId) {
+                    showToast('⚠️ Toma o sube tu «Selfie con Identificación» para completar el paso 1.');
+                }
+                state.verified = false;
+                saveState();
+                renderSellerDashboard();
+                showToast('✓ Información personal guardada.');
+                if (state.selfieId) switchSellerTab('sellapply');
+            });
+
+            const readImageFile = (inputEl, onDone) => {
+                inputEl?.addEventListener('change', () => {
+                    const file = inputEl.files && inputEl.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        onDone(String(reader.result || ''));
+                        saveState();
+                        renderSellerDashboard();
+                    };
+                    reader.readAsDataURL(file);
+                });
+            };
+            readImageFile(document.getElementById('sell-profile-avatar-input'), (url) => { state.avatar = url; showToast('✓ Foto de perfil actualizada.'); });
+            readImageFile(document.getElementById('sell-selfie-id-file'), (url) => { state.selfieId = url; showToast('✓ Selfie con identificación cargada.'); });
+            readImageFile(document.getElementById('sell-selfie-card-file'), (url) => { state.selfieCard = url; showToast('✓ Selfie con tarjeta cargada.'); });
+
+            let sellerCamStream = null;
+            let sellerCamTarget = 'id';
+            const stopSellerCam = () => {
+                if (sellerCamStream) {
+                    sellerCamStream.getTracks().forEach(t => t.stop());
+                    sellerCamStream = null;
+                }
+                const m = document.getElementById('seller-selfie-camera-modal');
+                if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            };
+            document.querySelectorAll('[data-open-seller-cam]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    sellerCamTarget = btn.getAttribute('data-open-seller-cam') || 'id';
+                    const m = document.getElementById('seller-selfie-camera-modal');
+                    const title = document.getElementById('seller-cam-title');
+                    const tip = document.getElementById('seller-cam-tip');
+                    const video = document.getElementById('seller-cam-video');
+                    if (title) title.textContent = sellerCamTarget === 'id' ? 'Selfie con Identificación' : 'Selfie con Tarjeta Visa/Mastercard';
+                    if (tip) tip.textContent = sellerCamTarget === 'id'
+                        ? 'Sujeta tu cédula original junto a tu rostro bien iluminado.'
+                        : 'Sujeta tu tarjeta tapando los primeros 12 dígitos (deja visible nombre y últimos 4 dígitos).';
+                    if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+                    try {
+                        sellerCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+                        if (video) video.srcObject = sellerCamStream;
+                    } catch (err) {
+                        stopSellerCam();
+                        showToast('No se pudo abrir la cámara. Usa el botón «Subir Foto».');
+                    }
+                });
+            });
+            document.getElementById('seller-cam-close-btn')?.addEventListener('click', stopSellerCam);
+            document.getElementById('seller-cam-snap-btn')?.addEventListener('click', () => {
+                const video = document.getElementById('seller-cam-video');
+                if (!video || !sellerCamStream) return;
+                const c = document.createElement('canvas');
+                c.width = 640; c.height = 480;
+                c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+                const dataUrl = c.toDataURL('image/jpeg', 0.72);
+                if (sellerCamTarget === 'id') { state.selfieId = dataUrl; showToast('✓ Selfie con identificación capturada.'); }
+                else { state.selfieCard = dataUrl; showToast('✓ Selfie con tarjeta capturada.'); }
+                stopSellerCam();
+                saveState();
+                renderSellerDashboard();
+            });
+
+            document.getElementById('sell-bank-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.bank = {
+                    holder: document.getElementById('sell-bank-holder').value.trim(),
+                    bankName: document.getElementById('sell-bank-name').value,
+                    type: document.getElementById('sell-bank-type').value,
+                    number: document.getElementById('sell-bank-number').value.trim(),
+                    docType: document.getElementById('sell-bank-doctype').value,
+                    docNum: document.getElementById('sell-bank-docnum').value.trim().toUpperCase()
+                };
+                state.verified = false;
+                saveState();
+                renderSellerDashboard();
+                showToast('✓ Cuenta bancaria guardada.');
+                switchSellerTab('sellapply');
+            });
+
+            const addrForm = document.getElementById('sell-addr-form');
+            document.getElementById('sell-add-addr-toggle-btn')?.addEventListener('click', () => addrForm?.classList.toggle('hidden'));
+            document.getElementById('sell-addr-cancel-btn')?.addEventListener('click', () => addrForm?.classList.add('hidden'));
+            addrForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.addresses.push({
+                    alias: document.getElementById('sell-addr-alias').value.trim(),
+                    prov: document.getElementById('sell-addr-prov').value,
+                    line: document.getElementById('sell-addr-line').value.trim()
+                });
+                addrForm.reset();
+                addrForm.classList.add('hidden');
+                state.verified = false;
+                saveState();
+                renderSellerDashboard();
+                showToast('✓ Dirección de recolección agregada.');
+                switchSellerTab('sellapply');
+            });
+
+            const cardForm = document.getElementById('sell-card-form');
+            document.getElementById('sell-card-edit-toggle')?.addEventListener('click', () => cardForm?.classList.toggle('hidden'));
+            document.getElementById('sell-card-cancel-btn')?.addEventListener('click', () => cardForm?.classList.add('hidden'));
+            cardForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const rawDigits = (document.getElementById('sell-card-last4').value || '').replace(/\D/g, '');
+                if (rawDigits.length < 4) { showToast('Ingresa al menos los últimos 4 dígitos de tu tarjeta.'); return; }
+                const last4 = rawDigits.slice(-4);
+                state.card = {
+                    holder: document.getElementById('sell-card-holder').value.trim().toUpperCase(),
+                    brand: document.getElementById('sell-card-brand').value,
+                    last4,
+                    exp: document.getElementById('sell-card-exp').value.trim()
+                };
+                document.getElementById('sell-card-last4').value = last4;
+                cardForm.classList.add('hidden');
+                state.verified = false;
+                saveState();
+                renderSellerDashboard();
+                showToast(`✓ Tarjeta de respaldo (${state.card.brand} •••• ${last4}) guardada de forma segura.`);
+                switchSellerTab('sellapply');
+            });
+
+            document.getElementById('sell-verify-now-btn')?.addEventListener('click', () => {
+                const loggedIn = Boolean(typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn);
+                const consent = Boolean(document.getElementById('sell-legal-consent')?.checked);
+                const fb = document.getElementById('sell-verify-feedback');
+                if (!state.profile || !state.profile.fname || !state.profile.docNum || !state.selfieId) {
+                    showToast('Completa el Paso 1: tu información personal y selfie con cédula.');
+                    switchSellerTab('perfil');
+                    return;
+                }
+                if (!loggedIn || !buyerProfile.email) {
+                    showToast('Completa el Paso 2: inicia sesión para verificar tu correo.');
+                    if (typeof openCustomerAuthModal === 'function') openCustomerAuthModal('login');
+                    return;
+                }
+                if (!state.bank || !state.bank.number) {
+                    showToast('Completa el Paso 3: agrega tu cuenta bancaria en Panamá.');
+                    switchSellerTab('banco');
+                    return;
+                }
+                if (!state.addresses.length) {
+                    showToast('Completa el Paso 4: agrega una dirección de recolección.');
+                    switchSellerTab('direcciones');
+                    return;
+                }
+                if (!state.card || !state.card.last4) {
+                    showToast('Completa el Paso 5: registra tu tarjeta de respaldo.');
+                    switchSellerTab('facturacion');
+                    return;
+                }
+                if (!consent) {
+                    showToast('Acepta la declaración legal (Ley 81 de 2019 y Términos) para continuar.');
+                    if (fb) {
+                        fb.textContent = '⚠️ Marca la casilla de consentimiento legal para completar tu verificación.';
+                        fb.className = 'text-center text-xs font-semibold text-amber-600';
+                        fb.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                state.verified = true;
+                state.verifiedAt = Date.now();
+                saveState();
+                renderSellerDashboard();
+                showToast('✓ ¡Solicitud verificada! Ya puedes publicar tus instrumentos en Luthier Arcia.');
+                try {
+                    fetch(getActiveSheetsUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'saveSellerOnboarding',
+                            email: buyerProfile.email,
+                            nombre: `${state.profile.fname} ${state.profile.lname}`.trim(),
+                            docType: state.profile.docType,
+                            docNum: state.profile.docNum,
+                            provincia: state.profile.province,
+                            banco: state.bank.bankName,
+                            tipoCuenta: state.bank.type,
+                            cardBrand: state.card.brand,
+                            cardLast4: state.card.last4,
+                            timestamp: new Date().toISOString()
+                        })
+                    }).catch(() => {});
+                } catch (e) {}
+            });
+
+            document.getElementById('sell-go-publish-btn')?.addEventListener('click', () => {
+                if (state.profile) {
+                    const fn = document.getElementById('auc-seller-fullname');
+                    const idn = document.getElementById('auc-seller-idnum');
+                    const ph = document.getElementById('auc-seller-phone');
+                    if (fn && !fn.value) fn.value = `${state.profile.fname} ${state.profile.lname}`.trim();
+                    if (idn && !idn.value) idn.value = state.profile.docNum || '';
+                    if (ph && !ph.value) ph.value = state.profile.phone ? `+507 ${state.profile.phone}` : '';
+                }
+                navigateToView('subastas');
+                showToast('✓ Tus datos fueron precargados en Subastas en Vivo.');
+            });
+
+            document.getElementById('sell-help-btn')?.addEventListener('click', () => {
+                const waBtn = document.getElementById('floating-ai-btn') || document.getElementById('whatsapp-fab-btn');
+                if (waBtn) waBtn.click();
+                else window.open('https://wa.me/50764537911?text=Hola%20Luthier%20Arcia,%20necesito%20ayuda%20con%20mi%20registro%20de%20vendedor.', '_blank', 'noopener,noreferrer');
+            });
+
+            document.getElementById('sell-logout-btn')?.addEventListener('click', () => {
+                const outBtn = document.getElementById('cust-menu-logout-btn');
+                if (outBtn) outBtn.click();
+                else showToast('Sesión cerrada.');
+                setTimeout(renderSellerDashboard, 150);
+            });
+
+            window.renderSellerDashboard = renderSellerDashboard;
+            switchSellerTab('sellapply');
+            renderSellerDashboard();
+        }
+
         /* TRANSICIONES SUAVES AL BAJAR EN LA PÁGINA PRINCIPAL */
         function initScrollReveal() {
             initThemeModeToggle();
@@ -13136,6 +14210,7 @@ function buildFullLegalContractPages(info) {
             init3DTemplateDynamics();
             initAIStudio3DSections();
             initLiveWeb2ConfiguratorAndAuctions();
+            initSellerDashboard();
             const nodes = document.querySelectorAll('.reveal-on-scroll');
             if (!('IntersectionObserver' in window)) {
                 nodes.forEach(n => n.classList.add('is-visible'));
