@@ -8675,7 +8675,7 @@
                     if (dob && p.dobYear && p.dobMonth && p.dobDay) dob.value = `${p.dobYear}-${p.dobMonth}-${p.dobDay}`;
                     if (ph) ph.value = p.phone ? `+507 ${String(p.phone).replace(/^\+?507\s*/, '')}` : '';
                     if (ad) ad.value = addr;
-                    if (em) em.value = p.email || (buyerProfile && buyerProfile.email) || '';
+                    if (em) em.value = p.email || (buyerProfile && (buyerProfile.customerEmail || buyerProfile.email)) || '';
                     pendingKycFiles.idFront = seller.selfieId || '';
                     pendingKycFiles.idBack = seller.selfieCard || seller.selfieId || '';
                     pendingKycFiles.idSelfie = seller.selfieId || '';
@@ -9679,8 +9679,8 @@
             if (typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn) {
                 const nmEl = document.getElementById('bid-user-name');
                 const emEl = document.getElementById('bid-user-email');
-                if (nmEl && !nmEl.value && buyerProfile.name) nmEl.value = buyerProfile.name;
-                if (emEl && !emEl.value && buyerProfile.email) emEl.value = buyerProfile.email;
+                if (nmEl && !nmEl.value && (buyerProfile.customerName || buyerProfile.name)) nmEl.value = buyerProfile.customerName || buyerProfile.name;
+                if (emEl && !emEl.value && (buyerProfile.customerEmail || buyerProfile.email)) emEl.value = buyerProfile.customerEmail || buyerProfile.email;
             }
 
             if (mode === 'follow') {
@@ -14029,9 +14029,12 @@ function buildFullLegalContractPages(info) {
 
             const renderSellerDashboard = () => {
                 const loggedIn = Boolean(typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn);
+                const custEmail = (loggedIn && (buyerProfile.customerEmail || buyerProfile.email)) || '';
+                const custName = (loggedIn && (buyerProfile.customerName || buyerProfile.name)) || '';
+                const custPic = (loggedIn && (buyerProfile.customerPicture || buyerProfile.picture)) || '';
                 const fullNameFromProfile = state.profile ? `${state.profile.fname || ''} ${state.profile.lname || ''}`.trim() : '';
-                const displayName = fullNameFromProfile || (loggedIn && buyerProfile.name) || 'Invitado';
-                const displayAvatar = state.avatar || (loggedIn && buyerProfile.picture) || '';
+                const displayName = fullNameFromProfile || custName || 'Invitado';
+                const displayAvatar = state.avatar || custPic || '';
 
                 const sideName = document.getElementById('sell-sidebar-name');
                 const sideStatus = document.getElementById('sell-sidebar-status');
@@ -14041,7 +14044,7 @@ function buildFullLegalContractPages(info) {
                 if (sideStatus) {
                     sideStatus.textContent = state.verified
                         ? '✓ Vendedor verificado'
-                        : (loggedIn ? (buyerProfile.email || 'Sesión activa') : 'Inicia sesión para guardar');
+                        : (loggedIn ? (custEmail || 'Sesión activa') : 'Inicia sesión para guardar');
                 }
                 if (sideAv) {
                     sideAv.innerHTML = displayAvatar
@@ -14077,10 +14080,10 @@ function buildFullLegalContractPages(info) {
                         if (rad) rad.checked = true;
                     }
                 } else if (loggedIn) {
-                    const parts = String(buyerProfile.name || '').trim().split(/\s+/);
+                    const parts = String(custName || '').trim().split(/\s+/);
                     if (fNameEl && !fNameEl.value && parts[0]) fNameEl.value = parts[0];
                     if (lNameEl && !lNameEl.value && parts.length > 1) lNameEl.value = parts.slice(1).join(' ');
-                    if (emailEl && !emailEl.value && buyerProfile.email) emailEl.value = buyerProfile.email;
+                    if (emailEl && !emailEl.value && custEmail) emailEl.value = custEmail;
                 }
 
                 const sIdPrev = document.getElementById('sell-selfie-id-preview');
@@ -14139,7 +14142,7 @@ function buildFullLegalContractPages(info) {
                 }
 
                 const step1Done = Boolean(state.profile && state.profile.fname && state.profile.docNum && state.selfieId);
-                const step2Done = Boolean(loggedIn && buyerProfile.email);
+                const step2Done = Boolean((loggedIn && custEmail) || (loggedIn && state.profile && state.profile.email));
                 const step3Done = Boolean(state.bank && state.bank.holder && state.bank.number);
                 const step4Done = state.addresses.length > 0;
                 const step5Done = Boolean(state.card && state.card.last4 && state.card.exp);
@@ -14151,7 +14154,7 @@ function buildFullLegalContractPages(info) {
                 if (bar) bar.style.width = `${completed * 20}%`;
 
                 setStepCardVisual(1, step1Done, 'Completado · Datos y selfie guardados', 'Tu documento de identidad, provincia y selfies de verificación');
-                setStepCardVisual(2, step2Done, `Listo · ${loggedIn ? buyerProfile.email : ''}`, 'Inicia sesión con tu correo verificado');
+                setStepCardVisual(2, step2Done, `Listo · ${custEmail || (state.profile && state.profile.email) || ''}`, 'Inicia sesión con tu correo verificado');
                 setStepCardVisual(3, step3Done, `Listo · ${state.bank?.bankName || ''} (${state.bank?.type || ''})`, 'Es donde te depositamos tus ventas en Panamá');
                 setStepCardVisual(4, step4Done, `Listo · ${state.addresses.length} dirección(es) registrada(s)`, 'Funciona como punto de recolección o entrega');
                 setStepCardVisual(5, step5Done, `Listo · ${state.card?.brand || 'Tarjeta'} terminada en ${state.card?.last4 || ''}`, 'La usamos como método de respaldo en subastas');
@@ -14190,7 +14193,8 @@ function buildFullLegalContractPages(info) {
                 if (!(typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn)) {
                     if (typeof openCustomerAuthModal === 'function') openCustomerAuthModal('login');
                 } else {
-                    showToast(`✓ Correo verificado: ${buyerProfile.email}`);
+                    const em = buyerProfile.customerEmail || buyerProfile.email || (state.profile && state.profile.email) || '';
+                    showToast(`✓ Correo verificado: ${em}`);
                 }
             });
 
@@ -14351,7 +14355,8 @@ function buildFullLegalContractPages(info) {
                     switchSellerTab('perfil');
                     return;
                 }
-                if (!loggedIn || !buyerProfile.email) {
+                const custEmailNow = (loggedIn && (buyerProfile.customerEmail || buyerProfile.email)) || (loggedIn && state.profile && state.profile.email) || '';
+                if (!loggedIn || !custEmailNow) {
                     showToast('Completa el Paso 2: inicia sesión para verificar tu correo.');
                     if (typeof openCustomerAuthModal === 'function') openCustomerAuthModal('login');
                     return;
@@ -14392,7 +14397,7 @@ function buildFullLegalContractPages(info) {
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             action: 'saveSellerOnboarding',
-                            email: buyerProfile.email,
+                            email: custEmailNow,
                             nombre: `${state.profile.fname} ${state.profile.lname}`.trim(),
                             docType: state.profile.docType,
                             docNum: state.profile.docNum,
