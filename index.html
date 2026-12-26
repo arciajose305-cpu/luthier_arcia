@@ -10769,7 +10769,8 @@
 
         function renderAuctionRecaptchaWidget() {
             const box = document.getElementById('auc-google-recaptcha');
-            if (!box) return;
+            const panel = document.getElementById('sell-auction-panel');
+            if (!box || (panel && panel.classList.contains('hidden'))) return;
             if (window.__aucRecaptchaId !== undefined) return;
             const tryRender = (attempts = 0) => {
                 if (window.__aucRecaptchaId !== undefined) return;
@@ -10817,12 +10818,15 @@
         }
 
         function getAuctionRecaptchaToken() {
-            if (window.__aucRecaptchaToken) return String(window.__aucRecaptchaToken);
             if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function' && window.__aucRecaptchaId !== undefined) {
-                try { return String(window.grecaptcha.getResponse(window.__aucRecaptchaId) || ''); } catch (e) {}
+                try {
+                    const liveTok = String(window.grecaptcha.getResponse(window.__aucRecaptchaId) || '').trim();
+                    if (liveTok) return liveTok;
+                } catch (e) {}
             }
+            if (window.__aucRecaptchaToken) return String(window.__aucRecaptchaToken).trim();
             if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
-                try { return String(window.grecaptcha.getResponse() || ''); } catch (e) {}
+                try { return String(window.grecaptcha.getResponse() || '').trim(); } catch (e) {}
             }
             return '';
         }
@@ -11413,6 +11417,7 @@ function buildFullLegalContractPages(info) {
                     closeAuctionWarningModal();
                     if (sellPanel) {
                         sellPanel.classList.remove('hidden');
+                        renderAuctionRecaptchaWidget();
                         updateCommissionCalculator();
                         updateLiveContractPreview();
                         updateDocScannerLabels();
