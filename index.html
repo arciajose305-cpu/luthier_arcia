@@ -8908,10 +8908,32 @@
                 const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
                 if (submitBtn) {
                     submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Generando Contrato PDF Inmutable y enviando por correo...</span>';
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Validando seguridad y generando Contrato PDF de 15 páginas...</span>';
                 }
 
                 try {
+                    // Paso 5b: Pre-validar token reCAPTCHA al instante (<1s, 300 bytes) ANTES de generar/subir el PDF de 15 páginas
+                    let aucCaptchaProof = '';
+                    const sheetsUrlNow = getActiveSheetsUrl();
+                    if (sheetsUrlNow && !sheetsUrlNow.includes('output=csv') && !sheetsUrlNow.endsWith('.csv')) {
+                        try {
+                            const preRes = await fetch(sheetsUrlNow, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify({ action: 'verifyAuctionCaptcha', recaptchaToken: aucRecaptchaToken })
+                            });
+                            const preData = await preRes.json().catch(() => null);
+                            if (preData && preData.recaptchaFailed) {
+                                resetHumanShield();
+                                showToast(preData.error || 'Verificación reCAPTCHA rechazada por Google. Marca «No soy un robot» nuevamente.');
+                                return;
+                            }
+                            if (preData && preData.ok && preData.captchaProof) {
+                                aucCaptchaProof = preData.captchaProof;
+                            }
+                        } catch (preErr) {}
+                    }
+
                     const signatureDataUrl = getCompressedSignatureDataUrl();
                     const terms = calculateAuctionTerms(precioInicial, document.getElementById('auc-card-payment').checked);
                     const endMs = Date.now() + terms.days * 24 * 60 * 60 * 1000;
@@ -8995,13 +9017,13 @@
                     storeKycRecords.unshift(kycRecord);
                     saveKycRecordsLocal();
                     storeAuctions.unshift(newAuction);
-                    const aucServerRes = await persistAuctions('submitAuction', newAuction, '', kycRecord, pdfResult.base64, pdfResult.fileName, contractHash, aucRecaptchaToken);
+                    const aucServerRes = await persistAuctions('submitAuction', newAuction, '', kycRecord, pdfResult.base64, pdfResult.fileName, contractHash, aucRecaptchaToken, aucCaptchaProof);
                     if (aucServerRes && aucServerRes.recaptchaFailed) {
                         storeAuctions.shift();
                         storeKycRecords.shift();
                         saveKycRecordsLocal();
                         resetHumanShield();
-                        showToast('Verificación reCAPTCHA rechazada por el servidor. Marca «No soy un robot» nuevamente.');
+                        showToast(aucServerRes.error || 'Verificación reCAPTCHA rechazada por el servidor. Marca «No soy un robot» nuevamente.');
                         return;
                     }
 
@@ -9371,7 +9393,7 @@
             renderAuctionsGrid();
         }
 
-        async function persistAuctions(actionName = 'saveAuctions', singleAuction = null, bidderEmail = '', kycRecord = null, contractPdfBase64 = '', contractPdfName = '', contractHash = '', recaptchaToken = '') {
+        async function persistAuctions(actionName = 'saveAuctions', singleAuction = null, bidderEmail = '', kycRecord = null, contractPdfBase64 = '', contractPdfName = '', contractHash = '', recaptchaToken = '', captchaProof = '') {
             try { localStorage.setItem(STORAGE_KEYS.AUCTIONS, JSON.stringify(storeAuctions)); } catch (e) {}
             renderAuctionsGrid();
             if (isAdminMode) renderAdminAuctionsList();
@@ -9393,7 +9415,8 @@
                                 contractPdfBase64,
                                 contractPdfName,
                                 contractHash,
-                                recaptchaToken
+                                recaptchaToken,
+                                captchaProof
                             }
                             : {
                                 action: actionName,
@@ -9405,6 +9428,7 @@
                                 contractPdfName,
                                 contractHash,
                                 recaptchaToken,
+                                captchaProof,
                                 allAuctions: storeAuctions,
                                 auctions: storeAuctions
                             })
