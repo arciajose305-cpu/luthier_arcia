@@ -51,10 +51,10 @@
 
     <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Sistema tipográfico original de autor (Barlow Condensed + Space Grotesk + Manrope + Cormorant Garamond + Lora) -->
+    <!-- Google Fonts: Sistema tipográfico unificado Luthier_arcia-web2 (DM Sans + DM Mono + Lora para contratos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- jsPDF para generación de Contrato PDF Inmutable (no editable) -->
@@ -77,24 +77,26 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        display: ['"Space Grotesk"', 'Manrope', 'sans-serif'],
-                        headline: ['"Barlow Condensed"', '"Space Grotesk"', 'sans-serif'],
+                        sans: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        headline: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"DM Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
                         serifLogo: ['"Cormorant Garamond"', 'Georgia', 'serif'],
                         legal: ['Lora', 'Georgia', 'serif'],
                     },
                     colors: {
-                        luthierBlack: '#111111',
-                        luthierDark: '#1E1E1E',
-                        luthierSlate: '#141414',
-                        luthierSlateDark: '#000000',
-                        luthierBlueBg: '#EFEFEF',
-                        luthierBlueCard: '#E6E6E6',
-                        luthierBlueBorder: '#D0D0D0',
-                        luthierBorder: '#DEDEDE',
-                        luthierPromo: '#C9302C',
-                        luthierGold: '#C5A059',
-                        luthierSoftBg: '#F5F5F4',
+                        luthierBlack: '#14120F',
+                        luthierDark: '#211E19',
+                        luthierSlate: '#171512',
+                        luthierSlateDark: '#0F0E0C',
+                        luthierBlueBg: '#ECE8DF',
+                        luthierBlueCard: '#E2DDD1',
+                        luthierBlueBorder: 'rgba(20,18,15,0.16)',
+                        luthierBorder: 'rgba(20,18,15,0.12)',
+                        luthierPromo: '#A62E2E',
+                        luthierGold: '#C59B43',
+                        luthierBrass: '#8F651D',
+                        luthierSoftBg: '#ECE8DF',
                     }
                 }
             }
@@ -118,20 +120,115 @@
         }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        body {
-            background: #F4F4F3;
-            color: #111111;
-            font-feature-settings: "cv02", "cv03", "cv04", "ss01";
-            letter-spacing: -0.008em;
+        /* Tipografías locales DM Sans y DM Mono (respaldo exacto de Luthier_arcia-web2) */
+        @font-face {
+            font-family: 'DM Sans';
+            src: url('fonts/DMSans-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'DM Sans';
+            src: url('fonts/DMSans-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'DM Sans';
+            src: url('fonts/DMSans-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'DM Mono';
+            src: url('fonts/DMMono-Regular.ttf') format('truetype');
+            font-weight: 400 700;
+            font-style: normal;
+            font-display: swap;
         }
 
-        /* Tipografía original de autor estilo Marshall / JBL */
+        /* Paleta global exacta Luthier_arcia-web2: Studio Alabaster (Día) / Obsidian Ebony (Noche) + Luthier Brass */
+        :root,
+        html[data-theme="light"] {
+            --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'DM Mono', monospace;
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+            --bg: #F6F4EF;
+            --surface: #ECE8DF;
+            --surface-elevated: #E2DDD1;
+            --text-primary: #14120F;
+            --text-secondary: #534D44;
+            --border: rgba(20, 18, 15, 0.12);
+            --border-strong: rgba(20, 18, 15, 0.24);
+            --accent: #8F651D;
+            --accent-hover: #745114;
+            --accent-text: #FAF8F4;
+            --glass-bg: rgba(246, 244, 239, 0.86);
+            --glass-border: rgba(20, 18, 15, 0.14);
+            --shadow-tinted: 0 28px 64px rgba(20, 16, 10, 0.16);
+        }
+        html[data-theme="dark"] {
+            --bg: #0F0E0C;
+            --surface: #171512;
+            --surface-elevated: #211E19;
+            --text-primary: #F4F0E8;
+            --text-secondary: #A89F91;
+            --border: rgba(244, 240, 232, 0.12);
+            --border-strong: rgba(244, 240, 232, 0.26);
+            --accent: #C59B43;
+            --accent-hover: #D4AD5A;
+            --accent-text: #12100D;
+            --glass-bg: rgba(19, 17, 14, 0.84);
+            --glass-border: rgba(244, 240, 232, 0.16);
+            --shadow-tinted: 0 28px 64px rgba(0, 0, 0, 0.62);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text-primary);
+            font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Tipografía editorial unificada estilo Luthier_arcia-web2 */
         .marshall-headline {
-            font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.018em;
-            line-height: 0.98;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+        }
+        .web2-surface { background-color: var(--surface); color: var(--text-primary); border-color: var(--border); }
+        .web2-bg { background-color: var(--bg); color: var(--text-primary); }
+        .web2-accent-btn {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            transition: background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+        }
+        .web2-accent-btn:hover { background-color: var(--accent-hover); }
+        .web2-kicker { color: var(--accent); }
+        .web2-muted { color: var(--text-secondary); }
+        #main-site-header {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-color: var(--border) !important;
+        }
+        #view-taller, #view-instrumentos, #view-accesorios, #view-subastas, #view-legal {
+            background-color: var(--bg) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border) !important;
+        }
+        #cookie-consent-banner {
+            background-color: #14120F !important;
+            border-top: 1px solid rgba(197, 155, 67, 0.45) !important;
+            color: #F4F0E8 !important;
         }
         .jbl-photo-scrim {
             background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.48) 38%, rgba(0, 0, 0, 0.88) 76%, rgba(0, 0, 0, 0.96) 100%);
@@ -223,13 +320,13 @@
 
         html[data-theme="dark"] #hero,
         html[data-theme="dark"] body {
-            background: #0F0E0C !important;
-            color: #F2F2F0 !important;
+            background: var(--bg) !important;
+            color: var(--text-primary) !important;
         }
         html[data-theme="dark"] #main-site-header {
-            background: #121417 !important;
-            border-color: rgba(255, 255, 255, 0.12) !important;
-            color: #F2F2F0 !important;
+            background: var(--glass-bg) !important;
+            border-color: var(--border) !important;
+            color: var(--text-primary) !important;
         }
         html[data-theme="dark"] #main-site-header nav,
         html[data-theme="dark"] #main-site-header .text-\[\#111111\],
@@ -425,23 +522,49 @@
             border-color: rgba(52, 211, 153, 0.45) !important;
             color: #ECFDF5 !important;
         }
+        /* Contraste completo y paleta web2 para #cart-drawer (Día y Noche) */
+        #cart-drawer {
+            background-color: var(--bg) !important;
+            color: var(--text-primary) !important;
+            border-left: 1px solid var(--border);
+        }
+        #cart-drawer .web2-cart-header {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border);
+        }
+        #cart-drawer .web2-pay-btn.is-active {
+            background-color: var(--text-primary);
+            color: var(--bg);
+            border-color: var(--text-primary);
+        }
         html[data-theme="dark"] #auc-contract-preview {
-            background-color: #0E1013 !important;
-            border-color: rgba(212, 175, 55, 0.35) !important;
-            color: #F2F2F0 !important;
+            background-color: #12100D !important;
+            border-color: rgba(197, 155, 67, 0.4) !important;
+            color: #F4F0E8 !important;
         }
         html[data-theme="dark"] #auc-contract-preview > div {
-            background-color: #16181D !important;
-            border-color: rgba(255, 255, 255, 0.14) !important;
-            color: #F2F2F0 !important;
+            background-color: #171512 !important;
+            border-color: rgba(244, 240, 232, 0.14) !important;
+            color: #F4F0E8 !important;
         }
         html[data-theme="dark"] #auc-contract-preview p,
         html[data-theme="dark"] #auc-contract-preview span {
-            color: #E4E4E7 !important;
+            color: #EAE4D9 !important;
         }
         html[data-theme="dark"] #auc-contract-preview .bg-black {
-            background-color: #D4AF37 !important;
-            color: #0A0A0A !important;
+            background-color: #C59B43 !important;
+            color: #12100D !important;
+        }
+        html[data-theme="light"] #auc-contract-preview {
+            background-color: #ECE8DF;
+            border-color: rgba(20, 18, 15, 0.2);
+            color: #14120F;
+        }
+        html[data-theme="light"] #auc-contract-preview > div {
+            background-color: #FAF8F4;
+            border-color: rgba(20, 18, 15, 0.14);
+            color: #14120F;
         }
         html[data-theme="dark"] input,
         html[data-theme="dark"] select,
@@ -877,133 +1000,104 @@
             </div>
         </div>
 
-        <!-- 3. Barra Principal Ejecutiva Estilo Marshall (Logo + Menú en 1 fila limpia + Buscador desplegable e Íconos) -->
-        <header id="main-site-header" class="relative bg-white border-b border-neutral-200 shadow-[0_6px_22px_rgba(0,0,0,0.06)]">
+        <!-- 3. Barra Principal Limpia Estilo Luthier_arcia-web2 (Logo SVG sin fondo adaptable + Nav limpia + Acciones) -->
+        <header id="main-site-header" class="relative border-b shadow-sm" style="background: var(--glass-bg); border-color: var(--border); color: var(--text-primary);">
             <img id="header-guitar-backdrop-img" src="img/strat_nueva.jpg" alt="" aria-hidden="true" class="hidden">
 
             <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6">
-                <div class="min-h-[68px] py-2 flex items-center justify-between gap-3 sm:gap-5">
-                    <!-- LOGOTIPO OFICIAL LUTHIER ARCIA (SVG Violín + Guitarra Acústica + Pentagrama) -->
-                    <button type="button" data-action="nav-view" data-view="inicio" class="flex items-center gap-3 sm:gap-3.5 shrink-0 group focus:outline-none text-left cursor-pointer">
-                        <div class="relative w-12 h-12 sm:w-[54px] sm:h-[54px] bg-[#0A0A0A] flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.28)] border border-[#C9A24D]/60 shrink-0 overflow-hidden p-1">
-                            <svg viewBox="0 0 185 176" class="w-full h-full transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Emblema Oficial Luthier Arcia">
-                                <defs>
-                                    <linearGradient id="laBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#F3D98B"/>
-                                        <stop offset="50%" stop-color="#C9A24D"/>
-                                        <stop offset="100%" stop-color="#9A7428"/>
-                                    </linearGradient>
-                                </defs>
+                <div class="h-16 flex items-center justify-between gap-3 sm:gap-6">
+                    <!-- LOGOTIPO OFICIAL LUTHIER ARCIA (SVG Violín + Guitarra + Pentagrama SIN FONDO — adaptable Día/Noche) -->
+                    <button type="button" data-action="nav-view" data-view="inicio" class="flex items-center gap-2.5 shrink-0 group focus:outline-none text-left cursor-pointer" style="color: var(--text-primary);" aria-label="Luthier Arcia Inicio">
+                        <span class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0" style="background: transparent;">
+                            <svg viewBox="0 0 185 176" class="w-full h-full transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Emblema Oficial Luthier Arcia" style="color: var(--text-primary);">
                                 <!-- Pentagrama musical -->
-                                <g stroke="url(#laBrassGrad)" stroke-width="2" fill="none" stroke-linecap="round">
+                                <g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round">
                                     <line x1="78" y1="45" x2="174" y2="45"/>
                                     <line x1="78" y1="53" x2="174" y2="53"/>
                                     <line x1="78" y1="61" x2="174" y2="61"/>
                                     <line x1="78" y1="69" x2="174" y2="69"/>
                                     <line x1="78" y1="77" x2="174" y2="77"/>
                                     <line x1="174" y1="45" x2="174" y2="83"/>
-                                    <ellipse cx="144" cy="69" rx="4.6" ry="3.1" transform="rotate(-24 144 69)" fill="#F3D98B" stroke="none"/>
-                                    <ellipse cx="163" cy="61" rx="4.6" ry="3.1" transform="rotate(-24 163 61)" fill="#F3D98B" stroke="none"/>
-                                    <path d="M 148 68 L 160 40 L 167 60" stroke-width="2.4" stroke-linejoin="round"/>
-                                    <path d="M 157 46 L 165 55" stroke-width="2"/>
+                                    <ellipse cx="144" cy="69" rx="4.8" ry="3.2" transform="rotate(-24 144 69)" fill="currentColor" stroke="none"/>
+                                    <ellipse cx="163" cy="61" rx="4.8" ry="3.2" transform="rotate(-24 163 61)" fill="currentColor" stroke="none"/>
+                                    <path d="M 148 68 L 160 40 L 167 60" stroke-width="2.6" stroke-linejoin="round"/>
+                                    <path d="M 157 46 L 165 55" stroke-width="2.2"/>
                                     <line x1="138" y1="108" x2="174" y2="108"/>
                                     <line x1="138" y1="116" x2="174" y2="116"/>
                                     <line x1="138" y1="124" x2="174" y2="124"/>
                                     <line x1="138" y1="132" x2="174" y2="132"/>
-                                    <ellipse cx="152" cy="96" rx="4.2" ry="2.8" transform="rotate(-20 152 96)" fill="#F3D98B" stroke="none"/>
-                                    <path d="M 156 96 L 156 83 C 162 84 166 86 173 83" stroke-width="2.1"/>
-                                    <path d="M 150 112 C 154 118 158 122 152 128" stroke-width="2.1"/>
+                                    <ellipse cx="152" cy="96" rx="4.4" ry="2.9" transform="rotate(-20 152 96)" fill="currentColor" stroke="none"/>
+                                    <path d="M 156 96 L 156 83 C 162 84 166 86 173 83" stroke-width="2.3"/>
+                                    <path d="M 150 112 C 154 118 158 122 152 128" stroke-width="2.3"/>
                                 </g>
-                                <!-- Guitarra Acústica derecha -->
-                                <g stroke="url(#laBrassGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M 99 78 C 84 78 74 88 74 100 C 74 110 81 116 81 121 C 81 127 71 134 71 146 C 71 159 84 165 103 165 C 123 165 137 158 137 144 C 137 132 127 125 127 120 C 127 114 134 108 134 99 C 134 89 125 84 118 90 C 113 94 110 92 108 82 Z" fill="#141414"/>
-                                    <circle cx="104" cy="116" r="11" fill="url(#laBrassGrad)" stroke="none"/>
-                                    <rect x="92" y="143" width="24" height="5" rx="1" fill="url(#laBrassGrad)" stroke="none"/>
-                                    <path d="M 96 15 L 112 15 L 110 34 L 98 34 Z" fill="#F3D98B" stroke="none"/>
-                                    <rect x="99" y="34" width="10" height="68" fill="#F3D98B" stroke="none"/>
-                                    <g stroke="#F3D98B" stroke-width="2">
+                                <!-- Guitarra Acústica derecha (sin fondo cuadrado) -->
+                                <g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M 99 78 C 84 78 74 88 74 100 C 74 110 81 116 81 121 C 81 127 71 134 71 146 C 71 159 84 165 103 165 C 123 165 137 158 137 144 C 137 132 127 125 127 120 C 127 114 134 108 134 99 C 134 89 125 84 118 90 C 113 94 110 92 108 82 Z" fill="var(--bg)"/>
+                                    <circle cx="104" cy="116" r="11" fill="currentColor" stroke="none"/>
+                                    <rect x="92" y="143" width="24" height="5.5" rx="1" fill="currentColor" stroke="none"/>
+                                    <path d="M 96 15 L 112 15 L 110 34 L 98 34 Z" fill="currentColor" stroke="none"/>
+                                    <rect x="99" y="34" width="10" height="68" fill="currentColor" stroke="none"/>
+                                    <g stroke="currentColor" stroke-width="2.2">
                                         <line x1="92" y1="19" x2="96" y2="19"/><line x1="92" y1="24" x2="96" y2="24"/><line x1="92" y1="29" x2="96" y2="29"/>
                                         <line x1="112" y1="19" x2="116" y2="19"/><line x1="112" y1="24" x2="116" y2="24"/><line x1="112" y1="29" x2="116" y2="29"/>
                                     </g>
                                 </g>
-                                <!-- Violín / Chelo izquierdo (primer plano) -->
-                                <g stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="52" cy="10" r="4.5" fill="#F3D98B" stroke="none"/>
-                                    <path d="M 48 13 L 56 13 L 55 32 L 49 32 Z" fill="#F3D98B" stroke="none"/>
-                                    <circle cx="42" cy="17" r="2.2" fill="#F3D98B" stroke="none"/><line x1="44" y1="17" x2="49" y2="17" stroke="#F3D98B" stroke-width="1.8"/>
-                                    <circle cx="42" cy="25" r="2.2" fill="#F3D98B" stroke="none"/><line x1="44" y1="25" x2="49" y2="25" stroke="#F3D98B" stroke-width="1.8"/>
-                                    <circle cx="62" cy="17" r="2.2" fill="#F3D98B" stroke="none"/><line x1="55" y1="17" x2="60" y2="17" stroke="#F3D98B" stroke-width="1.8"/>
-                                    <circle cx="62" cy="25" r="2.2" fill="#F3D98B" stroke="none"/><line x1="55" y1="25" x2="60" y2="25" stroke="#F3D98B" stroke-width="1.8"/>
-                                    <path d="M 48 73 C 33 74 22 86 22 98 C 22 108 30 111 30 116 C 30 121 15 128 15 144 C 15 161 31 168 52 168 C 73 168 89 161 89 144 C 89 128 74 121 74 116 C 74 111 82 108 82 98 C 82 86 71 74 56 73 Z" fill="#0A0A0A"/>
-                                    <polygon points="48.5,32 55.5,32 57.5,112 46.5,112" fill="#F3D98B" stroke="none"/>
-                                    <path d="M 35 122 C 33 128 38 134 35 140" stroke="#F3D98B" stroke-width="1.8" fill="none"/>
-                                    <path d="M 69 122 C 71 128 66 134 69 140" stroke="#F3D98B" stroke-width="1.8" fill="none"/>
-                                    <line x1="44" y1="130" x2="60" y2="130" stroke="#F3D98B" stroke-width="2"/>
-                                    <line x1="49" y1="112" x2="49" y2="142" stroke="#FFFFFF" stroke-width="1"/>
-                                    <line x1="52" y1="112" x2="52" y2="142" stroke="#FFFFFF" stroke-width="1"/>
-                                    <line x1="55" y1="112" x2="55" y2="142" stroke="#FFFFFF" stroke-width="1"/>
-                                    <polygon points="46,142 58,142 54.5,166 49.5,166" fill="#F3D98B" stroke="none"/>
-                                    <line x1="52" y1="166" x2="52" y2="173" stroke="#F3D98B" stroke-width="2.6"/>
+                                <!-- Violín / Chelo izquierdo (primer plano, contorno nítido adaptable) -->
+                                <g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="52" cy="10" r="4.6" fill="currentColor" stroke="none"/>
+                                    <path d="M 48 13 L 56 13 L 55 32 L 49 32 Z" fill="currentColor" stroke="none"/>
+                                    <circle cx="42" cy="17" r="2.3" fill="currentColor" stroke="none"/><line x1="44" y1="17" x2="49" y2="17" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="42" cy="25" r="2.3" fill="currentColor" stroke="none"/><line x1="44" y1="25" x2="49" y2="25" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="62" cy="17" r="2.3" fill="currentColor" stroke="none"/><line x1="55" y1="17" x2="60" y2="17" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="62" cy="25" r="2.3" fill="currentColor" stroke="none"/><line x1="55" y1="25" x2="60" y2="25" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M 48 73 C 33 74 22 86 22 98 C 22 108 30 111 30 116 C 30 121 15 128 15 144 C 15 161 31 168 52 168 C 73 168 89 161 89 144 C 89 128 74 121 74 116 C 74 111 82 108 82 98 C 82 86 71 74 56 73 Z" fill="var(--bg)"/>
+                                    <polygon points="48.5,32 55.5,32 57.5,112 46.5,112" fill="currentColor" stroke="none"/>
+                                    <path d="M 35 122 C 33 128 38 134 35 140" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <path d="M 69 122 C 71 128 66 134 69 140" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <line x1="44" y1="130" x2="60" y2="130" stroke="currentColor" stroke-width="2.2"/>
+                                    <line x1="49" y1="112" x2="49" y2="142" stroke="currentColor" stroke-width="1.2"/>
+                                    <line x1="52" y1="112" x2="52" y2="142" stroke="currentColor" stroke-width="1.2"/>
+                                    <line x1="55" y1="112" x2="55" y2="142" stroke="currentColor" stroke-width="1.2"/>
+                                    <polygon points="46,142 58,142 54.5,166 49.5,166" fill="currentColor" stroke="none"/>
+                                    <line x1="52" y1="166" x2="52" y2="173" stroke="currentColor" stroke-width="2.8"/>
                                 </g>
                             </svg>
-                        </div>
-                        <div class="leading-none">
-                            <div class="flex items-center gap-1.5">
-                                <span class="font-display text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.34em] text-neutral-500">LUTHIER</span>
-                                <span class="w-1.5 h-1.5 bg-[#C9A24D] inline-block"></span>
-                            </div>
-                            <span class="block font-serifLogo font-bold text-[26px] sm:text-[30px] tracking-[0.12em] text-[#0A0A0A] leading-[0.95] mt-0.5">ARCIA</span>
-                            <span class="block font-display text-[8.5px] font-semibold uppercase tracking-[0.22em] text-neutral-500 mt-1">Custom Guitar Shop • Panamá</span>
-                        </div>
+                        </span>
+                        <span class="font-display font-bold text-[19px] tracking-[-0.025em] whitespace-nowrap" style="color: var(--text-primary);">Luthier Arcia</span>
                     </button>
 
-                    <!-- NAVEGACIÓN HORIZONTAL LIMPIA ESTILO MARSHALL (Visible desde pantallas medianas) -->
-                    <nav aria-label="Categorías principales" class="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 text-[11.5px] lg:text-xs font-display font-bold uppercase tracking-[0.1em] text-[#111111]">
-                        <button type="button" data-action="nav-view" data-view="instrumentos" class="relative py-2 hover:text-neutral-600 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-black after:scale-x-0 hover:after:scale-x-100 after:transition-transform cursor-pointer">Guitarras y Bajos</button>
-                        <button type="button" data-action="nav-view" data-view="taller" class="relative py-2 hover:text-neutral-600 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-black after:scale-x-0 hover:after:scale-x-100 after:transition-transform cursor-pointer">Taller Luthería</button>
-                        <button type="button" data-action="nav-view" data-view="accesorios" class="relative py-2 hover:text-neutral-600 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-black after:scale-x-0 hover:after:scale-x-100 after:transition-transform cursor-pointer">Repuestos</button>
-                        <button type="button" data-action="nav-view" data-view="subastas" class="inline-flex items-center gap-1.5 py-2 text-[#B91C1C] hover:text-black transition-colors cursor-pointer">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#B91C1C] animate-pulse"></span>
-                            <span>Subastas Live</span>
+                    <!-- NAVEGACIÓN HORIZONTAL LIMPIA ESTILO Luthier_arcia-web2 -->
+                    <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-5 lg:gap-7 text-[14.5px] font-display font-medium" style="color: var(--text-secondary);">
+                        <button type="button" data-action="nav-view" data-view="taller" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap" style="color: var(--text-secondary);">Taller</button>
+                        <button type="button" onclick="document.querySelector('[data-action=nav-view][data-view=inicio]')?.click(); setTimeout(()=>document.getElementById('home-restauracion')?.scrollIntoView({behavior:'smooth'}),80);" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap" style="color: var(--text-secondary);">Restauración</button>
+                        <button type="button" onclick="document.querySelector('[data-action=nav-view][data-view=inicio]')?.click(); setTimeout(()=>document.getElementById('home-oficio')?.scrollIntoView({behavior:'smooth'}),80);" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap" style="color: var(--text-secondary);">Oficio</button>
+                        <button type="button" data-action="nav-view" data-view="subastas" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5" style="color: var(--text-secondary);">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#B91C1C] animate-pulse"></span><span>Subastas</span>
                         </button>
-                        <button type="button" data-action="nav-view" data-view="seguir-comprando" class="hidden lg:inline-block relative py-2 hover:text-neutral-600 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-black after:scale-x-0 hover:after:scale-x-100 after:transition-transform cursor-pointer">Catálogo</button>
+                        <button type="button" data-action="nav-view" data-view="seguir-comprando" class="hover:opacity-100 transition-colors cursor-pointer whitespace-nowrap" style="color: var(--text-secondary);">Catálogo</button>
                     </nav>
 
-                    <!-- ACCIONES DERECHA: BUSCADOR COMPACTO / LUPA + CUENTA + CARRITO + MENÚ -->
-                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
-                        <!-- Buscador integrado compacto en pantallas XL y botón lupa desplegable en pantallas menores -->
-                        <div class="hidden xl:block relative w-64 2xl:w-72">
-                            <div class="flex items-center bg-[#F5F5F4] border border-neutral-300 hover:border-neutral-500 focus-within:border-black focus-within:bg-white h-10 pl-3 pr-1 transition-all">
-                                <i class="fa-solid fa-magnifying-glass text-neutral-500 text-xs mr-2 shrink-0"></i>
-                                <input type="search"
-                                       data-proxy-search
-                                       placeholder="Buscar guitarra, servicio..."
-                                       aria-label="Buscar rápidamente"
-                                       autocomplete="off"
-                                       class="w-full bg-transparent text-xs font-medium text-[#111111] placeholder:text-neutral-500 focus:outline-none">
-                            </div>
-                        </div>
-
-                        <!-- CUADRITO MODO DÍA / NOCHE (Automático según hora/sistema + Cambio Manual) -->
-                        <button type="button" id="theme-toggle-btn" aria-label="Cambiar entre Modo Día y Modo Noche" title="Modo Día / Noche" class="w-10 h-10 bg-white hover:bg-black text-black hover:text-white border border-neutral-300 hover:border-black flex items-center justify-center text-sm transition-colors cursor-pointer shrink-0">
+                    <!-- ACCIONES DERECHA ESTILO web2: LUPA + DÍA/NOCHE + INICIAR SESIÓN + CARRITO + DESPLEGABLE -->
+                    <div class="flex items-center gap-2 shrink-0 relative">
+                        <button type="button" id="theme-toggle-btn" aria-label="Cambiar entre Modo Día y Modo Noche" title="Modo Día / Noche" class="w-10 h-10 rounded-lg border flex items-center justify-center text-sm transition-colors cursor-pointer shrink-0" style="border-color: var(--border); color: var(--text-primary); background: transparent;">
                             <i id="theme-icon-moon" class="fa-solid fa-moon"></i>
-                            <i id="theme-icon-sun" class="fa-solid fa-sun text-amber-400"></i>
+                            <i id="theme-icon-sun" class="fa-solid fa-sun text-[#C59B43]"></i>
                         </button>
 
-                        <button type="button" id="header-search-toggle-btn" aria-label="Abrir buscador" title="Buscar en el catálogo" class="xl:hidden w-10 h-10 bg-white hover:bg-black text-black hover:text-white border border-neutral-300 hover:border-black flex items-center justify-center text-sm transition-colors cursor-pointer">
+                        <button type="button" id="header-search-toggle-btn" aria-label="Abrir buscador" title="Buscar en el catálogo" class="w-10 h-10 rounded-lg border flex items-center justify-center text-sm transition-colors cursor-pointer shrink-0" style="border-color: var(--border); color: var(--text-primary); background: transparent;">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
 
-                        <button type="button" id="header-admin-badge" data-action="nav-view" data-view="admin" class="hidden items-center gap-1.5 text-xs font-bold bg-[#D4AF37] text-black h-10 px-3 hover:bg-amber-300 transition-colors cursor-pointer" title="Ir a tu Panel Administrador">
+                        <button type="button" id="header-admin-badge" data-action="nav-view" data-view="admin" class="hidden items-center gap-1.5 text-xs font-bold rounded-lg h-10 px-3 transition-colors cursor-pointer" style="background-color: var(--accent); color: var(--accent-text);" title="Ir a tu Panel Administrador">
                             <i class="fa-solid fa-user-check"></i>
                             <span class="hidden lg:inline">José Arcia</span>
                         </button>
 
-                        <!-- AVATAR DE CUENTA -->
+                        <!-- AVATAR DE CUENTA / INICIAR SESIÓN -->
                         <div class="relative shrink-0">
-                            <button type="button" id="header-customer-auth-btn" aria-label="Iniciar sesión o ver perfil" title="Iniciar sesión • 10% en tu primera compra" class="w-10 h-10 border border-neutral-300 hover:border-black bg-white hover:bg-neutral-50 flex items-center justify-center overflow-hidden transition-all cursor-pointer">
+                            <button type="button" id="header-customer-auth-btn" aria-label="Iniciar sesión o ver perfil" title="Iniciar sesión • 10% en tu primera compra" class="w-10 h-10 rounded-lg border flex items-center justify-center overflow-hidden transition-all cursor-pointer" style="border-color: var(--border); color: var(--text-primary); background: transparent;">
                                 <img id="header-customer-avatar-img" alt="Foto de perfil" class="hidden w-full h-full object-cover">
-                                <svg id="header-customer-default-icon" viewBox="0 0 24 24" class="w-5 h-5 text-[#111111]" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <svg id="header-customer-default-icon" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <circle cx="12" cy="8" r="3.8"/>
                                     <path d="M4.5 20c0-3.6 3.4-5.8 7.5-5.8s7.5 2.2 7.5 5.8" stroke-linecap="round"/>
                                 </svg>
@@ -1038,114 +1132,64 @@
                             </div>
                         </div>
 
-                        <!-- CARRITO EJECUTIVO -->
-                        <button type="button" id="open-cart-header-btn" aria-label="Abrir carrito de pedido" class="relative inline-flex items-center gap-2 bg-[#0A0A0A] hover:bg-neutral-800 text-white h-10 px-3.5 text-xs font-display font-bold uppercase tracking-[0.1em] transition-all cursor-pointer">
-                            <i class="fa-solid fa-bag-shopping text-xs"></i>
-                            <span class="hidden sm:inline">Carrito</span>
-                            <span id="header-cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 text-[11px] font-extrabold bg-[#D4AF37] text-black">0</span>
+                        <!-- CARRITO ESTILO PILL Luthier_arcia-web2 -->
+                        <button type="button" id="open-cart-header-btn" aria-label="Abrir carrito de pedido" class="relative inline-flex items-center gap-2 rounded-lg h-10 px-4 text-[13.5px] font-display font-semibold transition-all cursor-pointer shrink-0" style="background-color: var(--text-primary); color: var(--bg);">
+                            <span>Carrito</span>
+                            <span id="header-cart-badge" class="font-mono text-[13px] font-bold" style="color: var(--accent);">0</span>
                         </button>
 
-                        <!-- MENÚ DE SECCIONES (☰) -->
+                        <!-- MENÚ DESPLEGABLE DE CATÁLOGO (☰) -->
                         <div class="relative">
                             <button type="button"
                                     id="corner-dots-menu-btn"
                                     aria-label="Abrir menú de catálogos"
                                     aria-expanded="false"
-                                    title="Menú de catálogos"
-                                    class="w-10 h-10 bg-white hover:bg-black text-black hover:text-white border border-neutral-300 hover:border-black flex items-center justify-center text-sm transition-colors cursor-pointer">
+                                    title="Catálogo desplegable"
+                                    class="w-10 h-10 rounded-lg border flex items-center justify-center text-sm transition-colors cursor-pointer" style="border-color: var(--border); color: var(--text-primary); background: transparent;">
                                 <i class="fa-solid fa-bars"></i>
                             </button>
 
-                            <div id="corner-dots-dropdown" class="hidden absolute right-0 top-full mt-2 w-[calc(100vw-1.5rem)] max-w-80 bg-white border border-neutral-300 shadow-[0_24px_60px_rgba(0,0,0,0.28)] overflow-hidden z-50 animate-slide-up">
-                                <div class="px-4 py-3 bg-[#0A0A0A] text-white flex items-center justify-between">
-                                    <div>
-                                        <p class="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-white">Menú Oficial</p>
-                                        <p class="text-[11px] text-neutral-400">Luthier Arcia • Panamá</p>
-                                    </div>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-white/10 text-[#D4AF37] border border-white/15">-10% 1ra Compra</span>
-                                </div>
-                                <div class="p-2 max-h-[75vh] overflow-y-auto space-y-2 text-xs">
-                                    <div>
-                                        <p class="px-2.5 pt-1 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.16em] text-neutral-500">Tienda e Instrumentos</p>
-                                        <div class="space-y-0.5">
-                                            <button type="button" data-action="dots-open" data-view="seguir-comprando" class="w-full text-left flex items-center gap-3 px-2.5 py-2 hover:bg-neutral-100 text-black transition-colors cursor-pointer group">
-                                                <span class="w-8 h-8 bg-[#0A0A0A] text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-layer-group text-xs"></i></span>
-                                                <div class="min-w-0 flex-1">
-                                                    <span class="block font-display font-bold text-[12.5px]">Catálogo General Completo</span>
-                                                    <span class="text-[11px] text-neutral-500">Todo el inventario en una sola vista</span>
-                                                </div>
-                                                <i class="fa-solid fa-chevron-right text-[10px] text-neutral-400"></i>
-                                            </button>
-                                            <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Nuevo" class="w-full text-left flex items-center gap-3 px-2.5 py-2 hover:bg-neutral-100 text-black transition-colors cursor-pointer">
-                                                <span class="w-8 h-8 bg-neutral-100 border border-neutral-200 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-guitar text-xs"></i></span>
-                                                <div class="min-w-0 flex-1">
-                                                    <span class="block font-display font-semibold text-[12.5px]">Instrumentos Nuevos</span>
-                                                    <span class="text-[11px] text-neutral-500">De paquete + calibración incluida</span>
-                                                </div>
-                                            </button>
-                                            <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Segunda Mano" class="w-full text-left flex items-center gap-3 px-2.5 py-2 hover:bg-neutral-100 text-black transition-colors cursor-pointer">
-                                                <span class="w-8 h-8 bg-neutral-100 border border-neutral-200 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-certificate text-xs"></i></span>
-                                                <div class="min-w-0 flex-1">
-                                                    <span class="block font-display font-semibold text-[12.5px]">Seminuevos Certificados</span>
-                                                    <span class="text-[11px] text-neutral-500">Inspeccionados en banco al 100 %</span>
-                                                </div>
-                                            </button>
-                                            <button type="button" data-action="dots-open" data-view="accesorios" class="w-full text-left flex items-center gap-3 px-2.5 py-2 hover:bg-neutral-100 text-black transition-colors cursor-pointer">
-                                                <span class="w-8 h-8 bg-neutral-100 border border-neutral-200 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-sliders text-xs"></i></span>
-                                                <div class="min-w-0 flex-1">
-                                                    <span class="block font-display font-semibold text-[12.5px]">Repuestos y Cuerdas ($5)</span>
-                                                    <span class="text-[11px] text-neutral-500">Potenciómetros, clavijas y accesorios</span>
-                                                </div>
-                                            </button>
-                                        </div>
-                                    </div>
+                            <div id="corner-dots-dropdown" class="hidden absolute right-0 top-full mt-2 w-[calc(100vw-1.5rem)] max-w-[270px] rounded-2xl border shadow-[0_20px_50px_rgba(0,0,0,0.22)] overflow-hidden z-50 animate-slide-up" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
+                                <div class="py-2.5 max-h-[78vh] overflow-y-auto text-[14px] font-display font-medium">
+                                    <button type="button" data-action="dots-open" data-view="seguir-comprando" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer flex items-center justify-between">
+                                        <span>Catálogo Completo</span>
+                                        <span class="text-[11px] font-mono opacity-45">↗</span>
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Nuevo" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Instrumentos Nuevos
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="instrumentos" data-cond="Segunda Mano" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Seminuevos Certificados
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="accesorios" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Repuestos y Cuerdas ($5)
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="taller" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Taller de Luthería
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="subastas" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer flex items-center justify-between">
+                                        <span>Subasta en Vivo</span>
+                                        <span class="w-2 h-2 rounded-full bg-[#C9302C] animate-pulse shrink-0"></span>
+                                    </button>
 
-                                    <div class="border-t border-neutral-200 pt-2">
-                                        <p class="px-2.5 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.16em] text-neutral-500">Taller y Subastas</p>
-                                        <div class="space-y-0.5">
-                                            <button type="button" data-action="dots-open" data-view="taller" class="w-full text-left flex items-center gap-3 px-2.5 py-2 hover:bg-neutral-100 text-black transition-colors cursor-pointer">
-                                                <span class="w-8 h-8 bg-neutral-100 border border-neutral-200 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-screwdriver-wrench text-xs"></i></span>
-                                                <div class="min-w-0 flex-1">
-                                                    <span class="block font-display font-semibold text-[12.5px]">Taller de Luthería y Tarifas</span>
-                                                    <span class="text-[11px] text-neutral-500">Calibración, pulido y electrónica</span>
-                                                </div>
-                                            </button>
-                                            <button type="button" data-action="dots-open" data-view="subastas" class="w-full text-left flex items-center gap-3 px-2.5 py-2 bg-neutral-950 hover:bg-neutral-800 text-white transition-colors cursor-pointer">
-                                                <span class="w-8 h-8 bg-[#C9302C] text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-gavel text-xs"></i></span>
-                                                <div class="min-w-0 flex-1">
-                                                    <span class="block font-display font-bold text-[12.5px] text-white">Subasta en Vivo</span>
-                                                    <span class="text-[11px] text-neutral-300">Pujas verificadas • Contrato 15 págs</span>
-                                                </div>
-                                                <span class="w-2 h-2 rounded-full bg-[#C9302C] animate-pulse shrink-0"></span>
-                                            </button>
-                                            <button type="button" data-action="dots-open" data-view="delivery" class="w-full text-left flex items-center gap-3 px-2.5 py-2 hover:bg-neutral-100 text-black transition-colors cursor-pointer">
-                                                <span class="w-8 h-8 bg-neutral-100 border border-neutral-200 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-fast text-xs"></i></span>
-                                                <span class="font-display font-semibold text-[12.5px]">Delivery, Ubicación y Horarios</span>
-                                            </button>
-                                        </div>
-                                    </div>
+                                    <div class="my-2 mx-5 border-t" style="border-color: var(--border);"></div>
 
-                                    <div class="border-t border-neutral-200 pt-2">
-                                        <p class="px-2.5 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.16em] text-neutral-500">Cuenta y Respaldo Legal</p>
-                                        <div class="space-y-0.5">
-                                            <button type="button" data-action="dots-open" data-view="actividad" class="w-full text-left flex items-center gap-3 px-2.5 py-1.5 hover:bg-neutral-100 text-black font-medium transition-colors cursor-pointer">
-                                                <i class="fa-solid fa-clock-rotate-left text-black w-5 text-center"></i>
-                                                <span>Mi Actividad y Pedidos</span>
-                                            </button>
-                                            <button type="button" data-action="dots-open" data-view="legal" class="w-full text-left flex items-center gap-3 px-2.5 py-1.5 hover:bg-neutral-100 text-black font-medium transition-colors cursor-pointer">
-                                                <i class="fa-solid fa-scale-balanced text-black w-5 text-center"></i>
-                                                <span>Términos, Privacidad y Seguridad</span>
-                                            </button>
-                                            <div class="grid grid-cols-2 gap-1.5 pt-1.5">
-                                                <button type="button" id="dots-customer-auth-btn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 bg-[#0A0A0A] hover:bg-neutral-800 text-white font-display font-bold uppercase tracking-wider text-[10.5px] transition-colors cursor-pointer">
-                                                    <i class="fa-regular fa-user"></i><span>Mi Cuenta (-10%)</span>
-                                                </button>
-                                                <button type="button" id="dots-install-app-btn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 bg-neutral-100 hover:bg-neutral-200 text-black border border-neutral-300 font-display font-bold uppercase tracking-wider text-[10.5px] transition-colors cursor-pointer">
-                                                    <i class="fa-solid fa-mobile-screen-button"></i><span>App Móvil</span>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <button type="button" data-action="dots-open" data-view="delivery" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Delivery y Ubicación
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="actividad" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Mi Actividad y Pedidos
+                                    </button>
+                                    <button type="button" data-action="dots-open" data-view="legal" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Privacidad y Términos
+                                    </button>
+                                    <button type="button" id="dots-customer-auth-btn" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer flex items-center justify-between">
+                                        <span>Mi Cuenta</span>
+                                        <span class="text-[11px] font-mono" style="color: var(--accent);">-10%</span>
+                                    </button>
+                                    <button type="button" id="dots-install-app-btn" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                        Instalar App Móvil
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -1240,173 +1284,180 @@
              VISTA PRINCIPAL ESTILO MARSHALL & JBL (HERO CON TARJETA FLOTANTE + BANNERS JBL CON ALTO CONTRASTE)
         ====================================================================== -->
         <div id="view-inicio">
-            <!-- HERO ASIMÉTRICO 3D ESTILO GOOGLE AI STUDIO (WARM ALABASTER EN DÍA / OBSIDIAN EN NOCHE + RECOMENDADO $50) -->
-            <section id="hero" class="relative bg-[#F6F4EF] text-[#14120F] border-b border-neutral-300 overflow-hidden transition-colors duration-300">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    <!-- Columna Izquierda: Copy Editorial AI Studio + Paquete Recomendado $50 + Accesos Directos -->
-                    <div class="lg:col-span-6 space-y-4 z-10">
-                        <p class="text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[#8F651D]">
+            <!-- HERO ASIMÉTRICO MINIMALISTA 3D (ESTILO VIDEO REFERENCIA + WARM ALABASTER / OBSIDIAN) -->
+            <section id="hero" class="relative min-h-[calc(100dvh-96px)] flex items-center border-b overflow-hidden transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
+                <canvas id="hero-webgl-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-55"></canvas>
+                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Columna Izquierda: Tipografía limpia + 2 botones píldora estilo video -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <p class="text-xs font-display font-medium tracking-[0.04em]" style="color: var(--text-secondary);">
                             Taller y Tienda Oficial · Ciudad de Panamá · José Arcia
                         </p>
-                        <h1 class="marshall-headline text-4xl sm:text-5xl lg:text-[58px] font-bold text-black leading-[0.96]">
-                            Sonido calibrado al milímetro.
+                        <h1 class="marshall-headline text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.035em] leading-[0.98]" style="color: var(--text-primary);">
+                            Sonido calibrado<br>al milímetro.
                         </h1>
-                        <p class="text-xs sm:text-sm text-neutral-600 max-w-xl leading-relaxed">
-                            Luthería de precisión, <strong class="text-black">mantenimiento integral 360° ($50)</strong>, venta de guitarras nuevas y seminuevas certificadas, repuestos desde $5 y subastas verificadas listas para el escenario. Delivery gratis en Ciudad de Panamá desde $15.
+                        <p class="text-sm sm:text-base max-w-md leading-relaxed" style="color: var(--text-secondary);">
+                            Luthería de precisión, mantenimiento integral 360° ($50) y venta de guitarras certificadas listas para el escenario. Delivery gratis en Ciudad de Panamá desde $15.
                         </p>
 
-                        <!-- Tarjeta Destacada: Recomendado Principal $50 -->
-                        <div class="rounded-2xl bg-white border-2 border-[#D4AF37] p-4 shadow-sm space-y-2.5 max-w-xl">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="bg-[#D4AF37] text-[#0A0A0A] text-[9.5px] font-display font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">★ Recomendado Principal</span>
-                                    <span class="text-xs font-display font-extrabold uppercase tracking-wide text-black">Mantenimiento Integral 360°</span>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-[11px] text-neutral-400 line-through mr-1">$65</span>
-                                    <span class="font-display text-lg font-extrabold text-[#8F651D]">$50.00</span>
-                                </div>
-                            </div>
-                            <p class="text-[11.5px] text-neutral-600 leading-snug">
-                                Calibración completa de alma, altura, quintaje, limpieza electrónica sin ruidos, pulido e hidratación + <strong>Delivery gratis</strong>.
-                            </p>
-                            <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                                <button type="button" data-action="quick-add-service" data-service-id="paquete-completo-50" class="bg-[#8F651D] hover:bg-[#745114] text-white font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2 rounded-lg transition-colors cursor-pointer">
-                                    <i class="fa-solid fa-cart-plus mr-1"></i>Añadir Recomendado ($50)
-                                </button>
-                                <button type="button" data-action="open-service-detail" data-service-dom="srv-paquete-completo-50" class="text-[11px] font-bold text-black hover:underline cursor-pointer">
-                                    Ver detalles técnicos
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                            <button type="button" data-action="nav-view" data-view="taller" class="bg-[#0A0A0A] hover:bg-neutral-800 text-white font-display font-extrabold uppercase tracking-[0.12em] text-xs px-5 py-3 rounded-lg transition-colors cursor-pointer">
-                                Explorar el Taller
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button type="button" onclick="document.getElementById('home-order-configurator')?.scrollIntoView({behavior:'smooth'})" class="web2-accent-btn font-display font-semibold text-sm px-7 py-3.5 rounded-full shadow-sm cursor-pointer">
+                                Configurar Pedido
                             </button>
-                            <button type="button" data-action="nav-view" data-view="instrumentos" class="bg-white hover:bg-neutral-100 text-black border border-neutral-300 font-display font-extrabold uppercase tracking-[0.12em] text-xs px-5 py-3 rounded-lg transition-colors cursor-pointer">
-                                Guitarras y Ventas
-                            </button>
-                            <button type="button" data-action="nav-view" data-view="accesorios" class="bg-white hover:bg-neutral-100 text-black border border-neutral-300 font-display font-extrabold uppercase tracking-[0.12em] text-xs px-4 py-3 rounded-lg transition-colors cursor-pointer">
-                                Repuestos ($5+)
-                            </button>
-                            <button type="button" data-action="nav-view" data-view="subastas" class="bg-[#C9302C] hover:bg-[#a92320] text-white font-display font-extrabold uppercase tracking-[0.12em] text-xs px-4 py-3 rounded-lg transition-colors cursor-pointer">
-                                Subastas en Vivo
+                            <button type="button" onclick="document.getElementById('home-ai-showcase')?.scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-2 font-display font-semibold text-sm px-7 py-3.5 rounded-full border transition-colors cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary); background-color: transparent;">
+                                <span>Explorar</span>
+                                <span aria-hidden="true">↘</span>
                             </button>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-neutral-500 pt-1">
-                            <span>Calibración desde $15</span>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs pt-2" style="color: var(--text-secondary);">
+                            <button type="button" data-action="quick-add-service" data-service-id="paquete-completo-50" class="font-semibold hover:underline cursor-pointer" style="color: var(--accent);">★ Recomendado 360° ($50)</button>
                             <span aria-hidden="true">·</span>
-                            <span>Paquete 360° $50</span>
+                            <button type="button" data-action="nav-view" data-view="instrumentos" class="hover:underline cursor-pointer" style="color: var(--text-primary);">Guitarras</button>
                             <span aria-hidden="true">·</span>
-                            <span>Yappy, Tarjeta y Efectivo</span>
+                            <button type="button" data-action="nav-view" data-view="accesorios" class="hover:underline cursor-pointer" style="color: var(--text-primary);">Repuestos ($5+)</button>
+                            <span aria-hidden="true">·</span>
+                            <button type="button" data-action="nav-view" data-view="subastas" class="hover:underline cursor-pointer" style="color: var(--text-primary);">Subastas en Vivo</button>
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Escenario 3D AI Studio (WebGL2 + Guitarra Inclinada + Acabados) -->
-                    <div id="hero-3d-stage" class="lg:col-span-6 relative flex flex-col items-center justify-center py-4 hero-3d-stage">
-                        <canvas id="hero-webgl-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-55"></canvas>
-                        <canvas id="workshop-wireframe-canvas" aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-4 w-44 h-44 opacity-35"></canvas>
+                    <!-- Columna Derecha: Guitarra vertical 3D limpia + barra única de acabados -->
+                    <div id="hero-3d-stage" class="lg:col-span-6 relative flex flex-col items-center justify-center py-2 hero-3d-stage">
+                        <canvas id="workshop-wireframe-canvas" aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-4 w-40 h-40 opacity-25"></canvas>
 
-                        <div id="hero-3d-tilt-wrap" class="hero-3d-tilt relative z-10 w-full max-w-lg rounded-2xl overflow-hidden bg-[#ECE8DF] border border-neutral-300 shadow-[0_28px_64px_rgba(20,16,10,0.18)] aspect-[4/3]">
-                            <img id="home-hero-guitar-img" src="img/luthier_hero_guitar.jpg"
+                        <div id="hero-3d-tilt-wrap" class="hero-3d-tilt relative z-10 w-full max-w-[340px] sm:max-w-[375px] rounded-2xl overflow-hidden shadow-[0_28px_64px_rgba(20,16,10,0.2)] aspect-[3/4]" style="background-color: var(--surface);">
+                            <img id="home-hero-guitar-img" src="img/luthier_hero_calibracion.jpg"
                                  fetchpriority="high"
-                                 data-finish="sunburst"
-                                 onerror="this.onerror=null; this.src='img/paquete_completo.jpg';"
-                                 alt="Guitarra eléctrica Sunburst calibrada en el taller Luthier Arcia en Ciudad de Panamá"
-                                 class="w-full h-full object-cover object-center transition-all duration-500">
-                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/10"></div>
-                            <span class="absolute top-3 left-3 bg-black/80 backdrop-blur-sm border border-white/20 text-[10px] font-mono uppercase tracking-wider text-[#D4AF37] px-2.5 py-1 rounded">Luthier Arcia · 3D Studio</span>
+                                 data-finish="calibracion"
+                                 onerror="this.onerror=null; this.src='img/luthier_hero_guitar.jpg';"
+                                 alt="José Arcia calibrando una guitarra eléctrica en su taller de Ciudad de Panamá"
+                                 style="transform-origin: 54% 66%;"
+                                 class="w-full h-full object-cover object-center scale-[1.24] transition-all duration-500 ease-out will-change-transform">
+                            <img id="home-hero-guitar-img-next" src="" alt="" aria-hidden="true"
+                                 style="transform-origin: 54% 66%;"
+                                 class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-[1.28] transition-all duration-500 ease-out will-change-transform">
                         </div>
-                        <div id="hero-3d-shadow" aria-hidden="true" class="w-3/4 h-5 mt-3 rounded-full bg-black/25 blur-md"></div>
+                        <div id="hero-3d-shadow" aria-hidden="true" class="w-2/3 h-5 mt-3 rounded-full bg-black/20 blur-md"></div>
 
-                        <!-- Selector de Acabado 3D (Google AI Studio) -->
-                        <div id="home-finish-swatches" class="relative z-10 flex flex-wrap items-center justify-center gap-2 pt-3" role="radiogroup" aria-label="Seleccionar acabado visual de guitarra">
-                            <button type="button" data-finish-btn="sunburst" aria-checked="true" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-black border border-neutral-300 shadow-sm text-[11px] font-display font-bold transition-all cursor-pointer">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#9B5624] border border-black/20"></span><span>Sunburst Clásico</span>
+                        <!-- Barra única redondeada de servicios del taller -->
+                        <div id="home-finish-swatches" class="relative z-10 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full border shadow-sm mt-3" style="background-color: var(--surface); border-color: var(--border);" role="radiogroup" aria-label="Seleccionar trabajo del taller">
+                            <button type="button" data-finish-btn="calibracion" aria-checked="true" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-display font-semibold transition-all cursor-pointer" style="background-color: var(--bg); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                                <span class="w-2 h-2 rounded-full bg-[#C59B43]"></span><span>Calibración</span>
                             </button>
-                            <button type="button" data-finish-btn="ebony" aria-checked="false" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 hover:bg-white text-neutral-700 border border-neutral-300 text-[11px] font-display font-bold transition-all cursor-pointer">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#1F1E1C] border border-black/20"></span><span>Ébano Nocturno</span>
+                            <button type="button" data-finish-btn="reentraste" aria-checked="false" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-display font-semibold transition-all cursor-pointer" style="background-color: transparent; color: var(--text-secondary);">
+                                <span class="w-2 h-2 rounded-full bg-[#78716C]"></span><span>Reentraste</span>
                             </button>
-                            <button type="button" data-finish-btn="natural" aria-checked="false" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 hover:bg-white text-neutral-700 border border-neutral-300 text-[11px] font-display font-bold transition-all cursor-pointer">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#D1B184] border border-black/20"></span><span>Abeto Natural</span>
+                            <button type="button" data-finish-btn="pintura" aria-checked="false" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-display font-semibold transition-all cursor-pointer" style="background-color: transparent; color: var(--text-secondary);">
+                                <span class="w-2 h-2 rounded-full bg-[#9B5624]"></span><span>Pintura</span>
                             </button>
                         </div>
                     </div>
                 </div>
             </section>
             <!-- =====================================================================
-                 SECCIÓN AI STUDIO 1: ESCAPARATE DEL TALLER EN 4 CAPÍTULOS
+                 SECCIÓN AI STUDIO 1: ESCAPARATE DEL TALLER EN 4 CAPÍTULOS (STICKY SCROLL BAJAR/SUBIR)
             ====================================================================== -->
-            <section id="home-ai-showcase" class="w-full bg-[#0A0A0A] text-white border-b border-neutral-800">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-6">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                        <div>
-                            <span class="inline-block text-[10.5px] font-display font-extrabold uppercase tracking-[0.22em] text-[#D4AF37]">Experiencia de Taller • 4 Capítulos</span>
-                            <h2 class="marshall-headline text-3xl sm:text-4xl font-bold text-white mt-1">PRECISIÓN QUE SE SIENTE EN CADA TRASTE</h2>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Capítulos del taller">
-                            <button type="button" data-stage-btn="0" class="ai-stage-tab px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider bg-[#D4AF37] text-[#0A0A0A] transition-colors cursor-pointer">01 · Calibración</button>
-                            <button type="button" data-stage-btn="1" class="ai-stage-tab px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider bg-white/10 text-neutral-200 hover:bg-white/20 transition-colors cursor-pointer">02 · Pulido Espejo</button>
-                            <button type="button" data-stage-btn="2" class="ai-stage-tab px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider bg-white/10 text-neutral-200 hover:bg-white/20 transition-colors cursor-pointer">03 · Electrónica</button>
-                            <button type="button" data-stage-btn="3" class="ai-stage-tab px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider bg-white/10 text-neutral-200 hover:bg-white/20 transition-colors cursor-pointer">04 · Diapasón</button>
-                        </div>
-                    </div>
+            <section id="home-ai-showcase" class="relative w-full" style="height: 360vh; background-color: #0F0E0C;">
+                <div class="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#0F0E0C] text-white">
+                    <!-- 4 capas apiladas con clip-path animado por scroll -->
+                    <figure class="ai-sc-frame absolute inset-0 w-full h-full m-0" data-sc-idx="0" style="z-index: 1; clip-path: inset(0 0 0 0%);">
+                        <img src="img/jose_arcia_bench_calibration.jpg" alt="José Arcia calibrando la curvatura del mástil en su banco de luthería" decoding="async" fetchpriority="high" class="w-full h-full object-cover object-center">
+                    </figure>
+                    <figure class="ai-sc-frame absolute inset-0 w-full h-full m-0" data-sc-idx="1" style="z-index: 2; clip-path: inset(0 0 0 100%);">
+                        <img src="img/luthier_mirror_polish.jpg" alt="José Arcia aplicando pulido espejo y cera de carnaúba en guitarra Sunburst" decoding="async" class="w-full h-full object-cover object-center">
+                    </figure>
+                    <figure class="ai-sc-frame absolute inset-0 w-full h-full m-0" data-sc-idx="2" style="z-index: 3; clip-path: inset(0 0 0 100%);">
+                        <img src="img/luthier_electronics_craft.jpg" alt="José Arcia soldando electrónica y blindaje de cobre en guitarra eléctrica" decoding="async" class="w-full h-full object-cover object-center">
+                    </figure>
+                    <figure class="ai-sc-frame absolute inset-0 w-full h-full m-0" data-sc-idx="3" style="z-index: 4; clip-path: inset(0 0 0 100%);">
+                        <img src="img/jose_arcia_guitar_tuning.jpg" alt="José Arcia afinando y verificando octavación final de guitarra calibrada" decoding="async" class="w-full h-full object-cover object-center">
+                    </figure>
 
-                    <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#141414] h-[340px] sm:h-[440px]">
-                        <img id="ai-showcase-img" src="img/jose_arcia_bench_calibration.jpg" alt="José Arcia calibrando la curvatura del mástil en su banco de luthería" class="w-full h-full object-cover transition-opacity duration-300">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-10">
-                            <div class="space-y-1.5 max-w-xl">
-                                <span id="ai-showcase-chapter" class="block text-[10.5px] font-display font-extrabold uppercase tracking-[0.2em] text-[#D4AF37]">01 · Banco de Luthería</span>
-                                <h3 id="ai-showcase-title" class="marshall-headline text-2xl sm:text-4xl font-bold text-white">Calibración al milímetro</h3>
-                                <p id="ai-showcase-sub" class="text-xs sm:text-sm text-neutral-200 leading-relaxed">Ajuste de alma, acción cómoda sin trasteos y octavación exacta en cada cuerda.</p>
-                            </div>
-                            <button type="button" id="ai-showcase-cta" data-action="nav-view" data-view="taller" class="shrink-0 inline-flex items-center gap-2 bg-white hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-xs px-5 py-3 transition-colors cursor-pointer">
+                    <!-- Degradado inferior limpio para legibilidad estilo video -->
+                    <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/82 via-black/15 to-transparent"></div>
+
+                    <!-- HUD Inferior limpio estilo video: texto izquierda + 4 barras horizontales derecha -->
+                    <div class="absolute bottom-0 inset-x-0 z-20 max-w-7xl mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                        <div class="space-y-2 max-w-xl">
+                            <span id="ai-showcase-chapter" class="block text-[11px] font-mono uppercase tracking-[0.18em] text-[#C59B43]">01 · Banco de Luthería</span>
+                            <h2 id="ai-showcase-title" class="marshall-headline text-3xl sm:text-5xl font-bold text-white transition-all duration-300">Calibración al milímetro</h2>
+                            <p id="ai-showcase-sub" class="text-xs sm:text-base text-neutral-200 leading-relaxed transition-all duration-300">Ajuste de alma, acción cómoda sin trasteos y octavación exacta en cada cuerda.</p>
+                            <button type="button" id="ai-showcase-cta" data-action="nav-view" data-view="taller" class="mt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-display font-semibold text-[#F4F0E8] hover:text-[#C59B43] underline underline-offset-4 transition-colors cursor-pointer">
                                 <span id="ai-showcase-cta-label">Ir al Taller</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </button>
                         </div>
+                        <div class="flex items-center gap-2 bg-black/45 backdrop-blur-sm border border-white/15 px-3 py-2 rounded-full shrink-0" role="tablist" aria-label="Progreso de capítulos del taller">
+                            <button type="button" data-stage-dot="0" aria-label="Capítulo 1: Calibración" class="ai-stage-dot h-1 rounded-full bg-white w-8 transition-all cursor-pointer"></button>
+                            <button type="button" data-stage-dot="1" aria-label="Capítulo 2: Pulido Espejo" class="ai-stage-dot h-1 rounded-full bg-white/35 w-4 transition-all cursor-pointer"></button>
+                            <button type="button" data-stage-dot="2" aria-label="Capítulo 3: Electrónica" class="ai-stage-dot h-1 rounded-full bg-white/35 w-4 transition-all cursor-pointer"></button>
+                            <button type="button" data-stage-dot="3" aria-label="Capítulo 4: Diapasón" class="ai-stage-dot h-1 rounded-full bg-white/35 w-4 transition-all cursor-pointer"></button>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- =====================================================================
-                 SECCIÓN AI STUDIO 2: COMPARADOR INTERACTIVO ANTES / DESPUÉS
+                 SECCIÓN AI STUDIO 2: COMPARADOR INTERACTIVO ANTES / DESPUÉS (ESTILO Luthier_arcia-web2)
             ====================================================================== -->
-            <section id="home-restauracion" class="w-full bg-[#F4F4F3] border-b border-neutral-300 py-10 sm:py-14">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-5 space-y-4">
-                        <span class="inline-block text-[10.5px] font-display font-extrabold uppercase tracking-[0.22em] text-[#B91C1C]">Restauración Real • Antes y Después</span>
-                        <h2 class="marshall-headline text-3xl sm:text-4xl font-bold text-black leading-tight">DEVUÉLVELE LA VIDA A TU DIAPASÓN Y TRASTES</h2>
-                        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                            Desliza la barra sobre la fotografía real para comparar un diapasón reseco y oxidado frente al acabado hidratado, con trastes coronados y pulidos en nuestro taller de Ciudad de Panamá.
-                        </p>
-                        <div class="flex flex-wrap gap-2.5 pt-1">
-                            <button type="button" data-action="nav-view" data-view="taller" class="bg-[#0A0A0A] hover:bg-neutral-800 text-white font-display font-extrabold uppercase tracking-wider text-xs px-5 py-3 transition-colors cursor-pointer">
-                                Reservar Calibración ($15) →
-                            </button>
-                            <button type="button" data-action="nav-view" data-view="accesorios" class="bg-white hover:bg-neutral-100 text-black border border-neutral-300 font-display font-extrabold uppercase tracking-wider text-xs px-5 py-3 transition-colors cursor-pointer">
-                                Ver Cuerdas y Repuestos
-                            </button>
-                        </div>
-                    </div>
-
+            <section id="home-restauracion" class="w-full border-b py-14 sm:py-20 transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Izquierda: Comparador visual -->
                     <div class="lg:col-span-7">
-                        <div id="ba-slider-box" class="relative rounded-2xl overflow-hidden border-2 border-neutral-300 shadow-xl aspect-[16/10] bg-black select-none cursor-ew-resize">
+                        <div id="ba-slider-box" class="relative rounded-2xl overflow-hidden border shadow-2xl aspect-[16/10] bg-[#14120F] select-none cursor-ew-resize" style="border-color: var(--border);">
                             <img src="img/luthier_fretboard_after.jpg" alt="Diapasón restaurado y trastes pulidos" class="w-full h-full object-cover pointer-events-none">
                             <div id="ba-before-wrap" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
                                 <img src="img/luthier_fretboard_before.jpg" alt="Diapasón antes de la calibración" class="w-full h-full object-cover">
                             </div>
-                            <span class="absolute top-3 left-3 bg-black/80 text-white text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1 pointer-events-none">Antes</span>
-                            <span class="absolute top-3 right-3 bg-[#D4AF37] text-black text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1 pointer-events-none">Después • Luthier Arcia</span>
-                            <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.9)] pointer-events-none" style="left: 50%;">
-                                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#D4AF37] text-black border-2 border-white flex items-center justify-center shadow-lg">
-                                    <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                            <span class="absolute bottom-3.5 left-3.5 bg-black/75 backdrop-blur-sm text-white text-[11px] font-display font-semibold px-3 py-1 rounded-full pointer-events-none">Antes del taller</span>
+                            <span class="absolute bottom-3.5 right-3.5 bg-black/75 backdrop-blur-sm text-white text-[11px] font-display font-semibold px-3 py-1 rounded-full pointer-events-none">Después · 360°</span>
+                            <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-white/95 shadow-[0_0_10px_rgba(0,0,0,0.45)] pointer-events-none" style="left: 50%;">
+                                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#14120F] text-white border border-white/80 flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid fa-right-left text-xs"></i>
                                 </div>
                             </div>
                             <input id="ba-range-input" type="range" min="5" max="95" value="50" aria-label="Comparar antes y después del diapasón" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
+                        </div>
+                    </div>
+
+                    <!-- Derecha: Copy exacto web2 + píldoras rápidas + métricas + botones de Calibración y Repuestos -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <p class="text-[12.5px] font-display font-medium" style="color: var(--text-secondary);">Antes y Después · Mantenimiento Integral 360°</p>
+                        <h2 class="marshall-headline text-4xl sm:text-5xl font-bold leading-[1.03]" style="color: var(--text-primary);">De trastes opacos a tacto de escenario.</h2>
+                        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                            Desliza el comparador para ver el cambio real de nuestro paquete insignia de $50: hidratación profunda de diapasón, pulido espejo de trastes, electrónica sin ruidos y calibración al milímetro.
+                        </p>
+
+                        <!-- Píldoras rápidas Antes / Después -->
+                        <div class="inline-flex items-center p-1 rounded-xl border" style="background-color: var(--surface); border-color: var(--border);">
+                            <button type="button" id="ba-quick-before" class="px-4 py-2 rounded-lg text-xs font-display font-semibold transition-colors cursor-pointer" style="color: var(--text-secondary);">Antes del Taller</button>
+                            <button type="button" id="ba-quick-after" class="px-4 py-2 rounded-lg text-xs font-display font-semibold transition-colors cursor-pointer" style="background-color: var(--bg); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Después 360°</button>
+                        </div>
+
+                        <!-- 3 Métricas -->
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t" style="border-color: var(--border);">
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">24–48 h</div>
+                                <div class="text-[11.5px]" style="color: var(--text-secondary);">Entrega en taller</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">7 días</div>
+                                <div class="text-[11.5px]" style="color: var(--text-secondary);">Garantía directa</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">4.8 <i class="fa-solid fa-star text-xs" style="color: var(--accent);"></i></div>
+                                <div class="text-[11.5px]" style="color: var(--text-secondary);">Músicos en Panamá</div>
+                            </div>
+                        </div>
+
+                        <!-- CTAs adicionales solicitados -->
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <button type="button" data-action="nav-view" data-view="taller" class="web2-accent-btn font-display font-bold text-xs px-5 py-3 rounded-lg cursor-pointer">
+                                Reservar Calibración ($15) →
+                            </button>
+                            <button type="button" data-action="nav-view" data-view="accesorios" class="font-display font-bold text-xs px-5 py-3 rounded-lg border cursor-pointer transition-colors" style="border-color: var(--border-strong); color: var(--text-primary); background-color: transparent;">
+                                Ver Cuerdas y Repuestos
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1460,9 +1511,9 @@
                             <div class="rounded-2xl bg-[#0A0A0A] text-white p-5 border border-neutral-800 flex flex-col justify-between gap-4 shadow-md">
                                 <div class="flex items-start justify-between gap-3">
                                     <div>
-                                        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4AF37]">Panamá • Banco Oficial</span>
-                                        <h3 class="marshall-headline text-3xl font-bold text-white mt-0.5">±0.1 mm TOLERANCIA</h3>
-                                        <p class="text-xs text-neutral-300 mt-1">Acción, quintaje, repuestos originales y subastas verificadas bajo contrato legal.</p>
+                                        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4AF37]">Panamá • Garantía de Taller</span>
+                                        <h3 class="marshall-headline text-3xl font-bold text-white mt-0.5">CALIBRACIÓN EXACTA DE FÁBRICA</h3>
+                                        <p class="text-xs text-neutral-300 mt-1">Cuerdas suaves sin trasteos, afinación perfecta en todo el mástil, repuestos originales y subastas bajo contrato legal.</p>
                                     </div>
                                     <i class="fa-solid fa-shield-halved text-2xl text-[#D4AF37] shrink-0"></i>
                                 </div>
@@ -1483,202 +1534,101 @@
                 </div>
             </section>
 
-            <!-- CINTA TIPOGRÁFICA ESTILO MARSHALL ("BAJO LOS FOCOS") -->
-            <div class="marshall-ticker-wrap bg-[#0A0A0A] text-white border-b border-neutral-800 py-3 overflow-hidden select-none">
-                <div class="marshall-ticker-track items-center">
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">BAJO LOS FOCOS</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">LUTHERÍA DE PRECISIÓN</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">10 % DTO. EN TU PRIMERA COMPRA</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">SUBASTAS EN VIVO VERIFICADAS</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">BAJO LOS FOCOS</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">LUTHERÍA DE PRECISIÓN</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">10 % DTO. EN TU PRIMERA COMPRA</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                    <span class="marshall-headline text-2xl sm:text-3xl font-bold tracking-[0.06em] px-4">SUBASTAS EN VIVO VERIFICADAS</span>
-                    <span class="text-[#D4AF37] text-lg px-2">⊗</span>
-                </div>
-            </div>
+            <!-- =====================================================================
+                 CONFIGURADOR INTERACTIVO SINCRONIZADO EN VIVO (ESTILO Luthier_arcia-web2)
+            ====================================================================== -->
+            <section id="home-order-configurator" class="w-full border-b transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Vista previa izquierda -->
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="relative rounded-2xl overflow-hidden border shadow-xl aspect-[4/3]" style="background-color: var(--surface); border-color: var(--border);">
+                            <img id="cfg-preview-img" src="img/jose_arcia_bench_calibration.jpg" alt="Vista previa del servicio o instrumento" class="w-full h-full object-cover transition-all duration-300">
+                            <span id="cfg-preview-badge" class="absolute top-3 left-3 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#14120F]/85 text-[#C59B43]">T03 · Recomendado</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-mono" style="color: var(--text-secondary);">
+                            <span id="cfg-preview-code">Inventario sincronizado con Google Sheets</span>
+                            <button type="button" id="cfg-open-catalog-btn" data-action="nav-view" data-view="taller" class="font-bold hover:underline cursor-pointer" style="color: var(--accent);">Abrir catálogo completo →</button>
+                        </div>
+                    </div>
 
-            <!-- VITRINA DE 3 COLUMNAS OSCURAS ESTILO MARSHALL CATEGORY STAGE (PANTALLA COMPLETA + TRANSICIÓN) -->
-            <section class="w-full bg-[#111111] text-white border-b border-black">
-                <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-0.5 bg-neutral-900">
-                    <!-- Columna 1: Guitarras Nuevas y Seminuevas -->
-                    <article data-action="nav-view" data-view="instrumentos" class="reveal-on-scroll reveal-delay-1 group relative h-[370px] sm:h-[410px] overflow-hidden cursor-pointer bg-[#232323] transition-all duration-500 ease-out">
-                        <img src="img/strat_nueva.jpg" alt="Guitarras Nuevas y Seminuevas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 jbl-photo-scrim"></div>
-                        <div id="home-instruments-mosaic" class="hidden"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                            <span class="bg-black/80 backdrop-blur-sm text-white border border-white/20 text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-2.5 py-1">01 • Instrumentos</span>
-                            <span data-instruments-summary-badge class="bg-white text-black text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1">En stock</span>
+                    <!-- Panel selector derecha -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Categorías sincronizadas de Luthier Arcia">
+                            <button type="button" data-cfg-cat="taller" class="cfg-cat-tab px-4 py-2 rounded-lg text-xs font-display font-bold border transition-colors cursor-pointer" style="background-color: var(--text-primary); color: var(--bg); border-color: var(--text-primary);">Taller Luthería</button>
+                            <button type="button" data-cfg-cat="guitarras" class="cfg-cat-tab px-4 py-2 rounded-lg text-xs font-display font-bold border transition-colors cursor-pointer" style="background-color: var(--surface); color: var(--text-primary); border-color: var(--border);">Guitarras y Bajos</button>
+                            <button type="button" data-cfg-cat="repuestos" class="cfg-cat-tab px-4 py-2 rounded-lg text-xs font-display font-bold border transition-colors cursor-pointer" style="background-color: var(--surface); color: var(--text-primary); border-color: var(--border);">Repuestos ($5+)</button>
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
-                            <h2 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">GUITARRAS Y BAJOS CALIBRADOS</h2>
-                            <p class="text-xs text-neutral-200 leading-relaxed jbl-text-shadow">
-                                Eléctricas, electroacústicas y bajos nuevos de paquete y seminuevos certificados en banco de luthería, listos para tocar hoy.
-                            </p>
-                            <div class="pt-2">
-                                <span class="inline-flex items-center gap-2 bg-white group-hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
-                                    <span>Ver Más Detalles</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </article>
 
-                    <!-- Columna 2: Taller de Luthería -->
-                    <article data-action="nav-view" data-view="taller" class="reveal-on-scroll reveal-delay-2 group relative h-[370px] sm:h-[410px] overflow-hidden cursor-pointer bg-[#232323] transition-all duration-500 ease-out">
-                        <img src="img/calibracion.jpg" alt="Taller de Luthería y Reparación" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 jbl-photo-scrim"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                            <span class="bg-black/80 backdrop-blur-sm text-white border border-white/20 text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-2.5 py-1">02 • Taller Oficial</span>
-                            <span class="bg-[#D4AF37] text-black text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1">Desde $15</span>
-                        </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
-                            <h2 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">TALLER DE LUTHERÍA Y REPARACIÓN</h2>
-                            <p class="text-xs text-neutral-200 leading-relaxed jbl-text-shadow">
-                                Calibración milimétrica ($15), pulido espejo ($35–$75), blindaje electrónico, nivelado de trastes y restauración estructural.
-                            </p>
-                            <div class="pt-2">
-                                <span class="inline-flex items-center gap-2 bg-white group-hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
-                                    <span>Ver Más Detalles</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </span>
+                        <div class="space-y-1.5">
+                            <h2 id="cfg-item-title" class="marshall-headline text-3xl sm:text-4xl font-bold" style="color: var(--text-primary);">Mantenimiento Integral 360°</h2>
+                            <div class="flex items-baseline gap-2.5 flex-wrap">
+                                <span id="cfg-item-price" class="font-display text-3xl font-bold" style="color: var(--accent);">$50</span>
+                                <span id="cfg-item-compare" class="text-sm line-through" style="color: var(--text-secondary);">$65</span>
+                                <span id="cfg-item-turnaround" class="text-xs font-mono" style="color: var(--text-secondary);">· 24–48 horas hábiles</span>
                             </div>
+                            <p id="cfg-item-summary" class="text-xs sm:text-sm leading-relaxed pt-1" style="color: var(--text-secondary);">Calibración completa de alma, altura de cuerdas y quintaje exacto + limpieza electrónica sin ruidos + pulido e hidratación de diapasón.</p>
                         </div>
-                    </article>
 
-                    <!-- Columna 3: Repuestos y Cuerdas -->
-                    <article data-action="nav-view" data-view="accesorios" class="reveal-on-scroll reveal-delay-3 group relative h-[370px] sm:h-[410px] overflow-hidden cursor-pointer bg-[#232323] transition-all duration-500 ease-out">
-                        <img src="img/potenciometros.jpg" alt="Accesorios, Cuerdas y Repuestos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 jbl-photo-scrim"></div>
-                        <div id="home-accessories-mosaic" class="hidden"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                            <span class="bg-black/80 backdrop-blur-sm text-white border border-white/20 text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-2.5 py-1">03 • Componentes</span>
-                            <span data-accessories-summary-badge class="bg-white text-black text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1">Desde $5</span>
+                        <div class="space-y-2">
+                            <span class="block text-[11px] font-display font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Elige un servicio o producto disponible</span>
+                            <div id="cfg-items-row" class="flex flex-wrap gap-2"></div>
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
-                            <h2 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">CUERDAS, REPUESTOS Y ELECTRÓNICA</h2>
-                            <p class="text-xs text-neutral-200 leading-relaxed jbl-text-shadow">
-                                Potenciómetros 250k/500k, clavijas selladas, herrajes inoxidables y encordados nuevos desde $5 con delivery gratis desde $15.
-                            </p>
-                            <div class="pt-2">
-                                <span class="inline-flex items-center gap-2 bg-white group-hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
-                                    <span>Ver Más Detalles</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </span>
-                            </div>
+
+                        <div class="rounded-xl border p-3.5 text-xs space-y-1.5" style="background-color: var(--surface); border-color: var(--border);">
+                            <div class="flex items-center justify-between"><span style="color: var(--text-secondary);">Garantía y respaldo</span><span id="cfg-item-warranty" class="font-semibold">7 días de taller oficial</span></div>
+                            <div class="flex items-center justify-between"><span style="color: var(--text-secondary);">Medios de pago</span><span class="font-semibold">Yappy · Tarjeta · Efectivo</span></div>
+                            <div class="flex items-center justify-between"><span style="color: var(--text-secondary);">Delivery Ciudad de Panamá</span><span class="font-semibold" style="color: var(--accent);">Gratis desde $15</span></div>
                         </div>
-                    </article>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" id="cfg-add-to-cart-btn" class="web2-accent-btn flex-1 min-w-[210px] font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-lg shadow-sm cursor-pointer">
+                                Añadir al Carrito — $50
+                            </button>
+                            <button type="button" id="cfg-go-section-btn" data-action="nav-view" data-view="taller" class="px-5 py-3.5 rounded-lg border text-xs sm:text-sm font-display font-bold cursor-pointer transition-colors" style="border-color: var(--border-strong); color: var(--text-primary); background-color: transparent;">
+                                Ver Sección Completa
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <!-- BANNERS EDITORIALES PANTALLA COMPLETA ESTILO JBL (3 COLUMNAS FULL-BLEED) -->
-            <section class="w-full bg-[#111111] border-b border-neutral-800">
-                <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-0.5 bg-neutral-900">
-                    <!-- Banner 1: Subastas en Vivo -->
-                    <article data-action="nav-view" data-view="subastas" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
-                        <img src="img/lespaul_usada.jpg" alt="Subastas en Vivo de Instrumentos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 jbl-hero-scrim"></div>
-                        <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
-                            <span class="bg-[#C9302C] text-white text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-3 py-1">
-                                <i class="fa-solid fa-gavel mr-1"></i>Subasta en Vivo • KYC
-                            </span>
-                            <div class="bg-black/85 backdrop-blur-sm border border-white/25 px-3 py-1 text-right">
-                                <span id="home-auction-urgent-pill" class="hidden"></span>
-                                <span class="block text-[9px] uppercase tracking-widest text-[#D4AF37] font-bold">Próximo cierre</span>
-                                <span id="home-next-auction-timer" class="font-mono text-xs font-extrabold text-white tabular-nums">--d --h --m --s</span>
+            <!-- =====================================================================
+                 BLOQUE SUBASTAS BLINDADAS (ESTILO LiveAuctionsSection de Luthier_arcia-web2)
+            ====================================================================== -->
+            <section id="home-subastas-preview" class="w-full border-b transition-colors duration-300" style="background-color: var(--surface); color: var(--text-primary); border-color: var(--border);">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-2xl overflow-hidden border shadow-lg aspect-[4/3]" style="border-color: var(--border); background-color: #14120F;">
+                            <img src="img/subasta_instrumentos.jpg" onerror="this.onerror=null; this.src='img/strat_nueva.jpg';" alt="Instrumento certificado en subasta en vivo Luthier Arcia" class="w-full h-full object-cover">
+                            <div class="absolute bottom-3 left-3 right-3 bg-[#14120F]/85 backdrop-blur-sm text-[#F4F0E8] px-3 py-2 rounded-lg text-[11px] font-mono flex items-center justify-between">
+                                <span>Lote Certificado · Subasta en Vivo</span>
+                                <span style="color: #C59B43;">Panamá</span>
                             </div>
-                        </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
-                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">
-                                SUBASTAS EN VIVO BLINDADAS
-                            </h3>
-                            <p class="text-xs text-neutral-100 leading-relaxed jbl-text-shadow">
-                                Puja o consigna tu guitarra con verificación biométrica, protocolo antifraude y contrato legal firmado. <span data-active-auctions-count class="font-bold text-[#D4AF37]">Subastas activas hoy</span>.
-                            </p>
-                            <div class="pt-2">
-                                <span class="inline-flex items-center gap-2 bg-white group-hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
-                                    <span>Ver Más Detalles</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Banner 2: Beneficio 10% Primera Compra al Iniciar Sesión -->
-                    <article id="home-first-purchase-banner" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
-                        <img src="img/acustica_nueva.jpg" alt="10% de descuento en tu primera compra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 jbl-hero-scrim"></div>
-                        <div class="absolute top-4 left-4 z-10">
-                            <span class="bg-[#D4AF37] text-black text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-3 py-1">
-                                Beneficio Membresía • Primera Fila
-                            </span>
-                        </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
-                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">
-                                ESCUCHA LA DIFERENCIA • 10 % OFF
-                            </h3>
-                            <p class="text-xs text-neutral-100 leading-relaxed jbl-text-shadow">
-                                Inicia sesión o crea tu cuenta gratis y recibe automáticamente un <strong>10 % de descuento en tu primera compra</strong> de instrumentos, repuestos o servicios de taller.
-                            </p>
-                            <div class="pt-2">
-                                <span class="inline-flex items-center gap-2 bg-[#C9302C] group-hover:bg-[#a92320] text-white font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
-                                    <span>Activar mi 10 % Ahora</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Banner 3 (Nueva Sección): Diagnóstico IA y Delivery Express -->
-                    <article onclick="document.getElementById('wa-avatar-trigger-btn')?.click()" class="group relative h-[370px] sm:h-[410px] overflow-hidden bg-black cursor-pointer">
-                        <img src="img/paquete_completo.jpg" alt="Diagnóstico IA y Delivery Express en Panamá" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 jbl-hero-scrim"></div>
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
-                            <span class="bg-black/80 backdrop-blur-sm text-white border border-white/20 text-[10px] font-display font-extrabold uppercase tracking-[0.16em] px-2.5 py-1">
-                                <i class="fa-brands fa-whatsapp text-[#25D366] mr-1"></i>Asistente IA • 24/7
-                            </span>
-                            <span class="bg-[#D4AF37] text-black text-[10px] font-display font-extrabold uppercase tracking-wider px-2.5 py-1">
-                                Delivery Gratis ≥ $15
-                            </span>
-                        </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 z-10 space-y-2">
-                            <h3 class="marshall-headline text-2xl sm:text-3xl font-bold text-white jbl-text-shadow">
-                                DIAGNÓSTICO IA Y DELIVERY EXPRESS
-                            </h3>
-                            <p class="text-xs text-neutral-100 leading-relaxed jbl-text-shadow">
-                                ¿Tu guitarra trastea, desafina o mete ruido? Cotiza al instante con nuestro luthier virtual o agenda entrega a domicilio en Ciudad de Panamá.
-                            </p>
-                            <div class="pt-2">
-                                <span class="inline-flex items-center gap-2 bg-white group-hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 transition-colors">
-                                    <span>Diagnosticar Ahora</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Banda sobria de marcas atendidas a pantalla completa -->
-                <div class="w-full bg-white border-t border-neutral-300 px-4 sm:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-2.5">
-                    <span class="text-[10.5px] font-display font-extrabold uppercase tracking-[0.2em] text-black shrink-0">Calibramos y trabajamos todas las marcas</span>
-                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 font-serifLogo text-xs font-bold text-neutral-600 tracking-widest">
-                            <span>FENDER</span>
-                            <span>GIBSON</span>
-                            <span>MARSHALL</span>
-                            <span>IBANEZ</span>
-                            <span>YAMAHA</span>
-                            <span>TAYLOR</span>
-                            <span>EPIPHONE</span>
-                            <span>PRS</span>
                         </div>
                     </div>
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <p class="text-[11px] font-display font-bold uppercase tracking-[0.16em]" style="color: var(--accent);">Subastas Verificadas · Consignación y Protocolo Antifraude</p>
+                            <h2 class="marshall-headline text-3xl sm:text-4xl font-bold mt-1" style="color: var(--text-primary);">Subastas blindadas y trato directo.</h2>
+                            <p class="text-xs sm:text-sm leading-relaxed mt-2" style="color: var(--text-secondary);">
+                                Cada instrumento pasa por revisión en banco de luthería, verificación biométrica facial en vivo (Google MediaPipe 478 pts), OCR de cédula y contrato jurídico inmutable de 15 páginas bajo leyes de Panamá.
+                            </p>
+                        </div>
+
+                                                <div class="flex items-center justify-between text-xs font-mono" style="color: var(--text-secondary);"><span>Próximo cierre en vivo:</span><span id="home-next-auction-timer" class="font-bold" style="color: var(--accent);">--d --h --m --s</span></div>
+<div id="home-auctions-live-list" class="divide-y rounded-xl border overflow-hidden" style="background-color: var(--bg); border-color: var(--border);"></div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" data-action="nav-view" data-view="subastas" class="web2-accent-btn font-display font-bold text-xs sm:text-sm px-6 py-3 rounded-lg cursor-pointer">
+                                Entrar a Subastas en Vivo →
+                            </button>
+                            <button type="button" data-action="nav-view" data-view="legal" class="px-5 py-3 rounded-lg border text-xs font-display font-bold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">
+                                Contratos, Privacidad y Cookies
+                            </button>
+                            <span class="text-xs" style="color: var(--text-secondary);">Código 1.ª compra: <strong class="font-mono" style="color: var(--accent);">ARCIA-10</strong> (-10 %)</span>
+                        </div>
+                    </div>
+                </div>
             </section>
 
         </div>
@@ -2008,7 +1958,7 @@
                                         <div id="auc-bio-oval" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
                                             <svg viewBox="0 0 220 260" class="w-40 h-48 drop-shadow-lg">
                                                 <ellipse cx="110" cy="130" rx="76" ry="102" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"/>
-                                                <ellipse id="bio-ring-progress" cx="110" cy="130" rx="76" ry="102" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 110 130)" style="transition: stroke-dashoffset 0.12s linear;"/>
+                                                <ellipse id="bio-ring-progress" cx="110" cy="130" rx="76" ry="102" fill="none" stroke="#C59B43" stroke-width="6" stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 110 130)" style="transition: stroke-dashoffset 0.12s linear;"/>
                                             </svg>
                                         </div>
                                     </div>
@@ -2023,7 +1973,7 @@
                                             <p id="auc-bio-telemetry" class="text-[10px] font-mono text-neutral-300"></p>
                                         </div>
 
-                                        <button type="button" id="auc-start-bio-camera-btn" class="w-full inline-flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#e5c158] text-[#0A0A0A] font-display font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
+                                        <button type="button" id="auc-start-bio-camera-btn" class="w-full inline-flex items-center justify-center gap-2 bg-[#C59B43] hover:bg-[#D4AD5A] text-[#12100D] font-display font-bold text-xs py-2.5 px-3 rounded-lg transition-colors cursor-pointer">
                                             <i class="fa-solid fa-fingerprint"></i><span>Iniciar Verificación Biométrica</span>
                                         </button>
 
@@ -2191,10 +2141,12 @@
                         </label>
 
                         <div class="inline-flex flex-wrap gap-1 bg-[#FCFBF9] p-1 rounded-xl border border-luthierBorder" role="tablist">
-                            <button type="button" data-service-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-luthierSlate text-white transition-colors cursor-pointer">Todos (8)</button>
+                            <button type="button" data-service-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-luthierSlate text-white transition-colors cursor-pointer">Todos (10)</button>
                             <button type="button" data-service-filter="calibracion" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#4A525D] hover:text-luthierBlack transition-colors cursor-pointer">Calibración</button>
                             <button type="button" data-service-filter="pulido" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#4A525D] hover:text-luthierBlack transition-colors cursor-pointer">Pulido</button>
-                            <button type="button" data-service-filter="reparacion" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#4A525D] hover:text-luthierBlack transition-colors cursor-pointer">Reparación y Mods</button>
+                            <button type="button" data-service-filter="reentrastado" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#4A525D] hover:text-luthierBlack transition-colors cursor-pointer">Reentrastado</button>
+                            <button type="button" data-service-filter="reparacion" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#4A525D] hover:text-luthierBlack transition-colors cursor-pointer">Madera y Pintura</button>
+                            <button type="button" data-service-filter="electronica" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#4A525D] hover:text-luthierBlack transition-colors cursor-pointer">Electrónica</button>
                         </div>
                     </div>
                 </div>
@@ -2963,32 +2915,9 @@
         </section>
 
         <!-- =====================================================================
-             CINTILLO SIN FIN GRANDE ESTILO VITRINA MARSHALL/JBL (ANTES DE LAS OPINIONES)
+             SECCIÓN DE OPINIONES COMPACTA Y EJECUTIVA (LIMPIA EN TEMA web2)
         ====================================================================== -->
-        <section id="infinite-products-belt" aria-label="Vitrinas de productos en movimiento" class="py-7 sm:py-9 bg-[#0A0A0A] border-t border-b border-neutral-800 overflow-hidden relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-4 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 bg-[#C9A24D] inline-block"></span>
-                        <span class="font-display text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#C9A24D]">Vitrina Continua • Stock Real y Taller</span>
-                    </div>
-                    <h2 class="marshall-headline text-2xl sm:text-3xl text-white mt-1">INSTRUMENTOS, REPUESTOS Y SERVICIOS EN MOVIMIENTO</h2>
-                </div>
-                <button type="button" data-action="nav-view" data-view="seguir-comprando" class="bg-white hover:bg-[#C9A24D] text-black font-display font-bold uppercase tracking-[0.12em] text-[11px] px-4 py-2.5 inline-flex items-center gap-2 transition-colors cursor-pointer">
-                    <span>Explorar Todo el Catálogo</span>
-                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </button>
-            </div>
-
-            <div class="luthier-marquee-mask w-full overflow-hidden">
-                <div id="infinite-products-track" class="luthier-marquee-track gap-4 px-2"></div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECCIÓN DE OPINIONES COMPACTA Y EJECUTIVA (SOLO 2 DESTACADAS + CLIC PARA ESCRIBIR O VER MÁS)
-        ====================================================================== -->
-        <section id="opiniones" class="reveal-on-scroll py-6 sm:py-7 bg-[#F4F4F3] border-b border-neutral-300">
+        <section id="opiniones" class="reveal-on-scroll py-10 sm:py-12 border-b transition-colors duration-300" style="background-color: var(--bg); color: var(--text-primary); border-color: var(--border);">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
                 <!-- Cabecera compacta en 1 sola franja con Resumen 5.0 + Botón "Escribir opinión" -->
                 <div class="bg-white border border-neutral-300 px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
@@ -3262,19 +3191,19 @@
     ====================================================================== -->
     <div id="cart-backdrop" class="hidden fixed inset-0 bg-[#122640]/50 backdrop-blur-sm z-50"></div>
     <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#FCFBF9] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="px-5 py-4 border-b border-[#C9A24D]/35 flex items-center justify-between bg-[#0A0A0A] text-white">
+        <div class="web2-cart-header px-5 py-4 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 bg-[#C9A24D] text-[#0A0A0A] flex items-center justify-center font-extrabold text-sm">
-                    <i class="fa-solid fa-cart-shopping"></i>
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm" style="background-color: var(--accent); color: var(--accent-text);">
+                    <i class="fa-solid fa-bag-shopping"></i>
                 </span>
                 <div>
-                    <h2 id="cart-drawer-title" class="font-display text-sm sm:text-base font-extrabold leading-none">Tu Carrito Luthier Arcia</h2>
-                    <p class="text-[11px] text-[#F3D98B] mt-1"><i class="fa-solid fa-shield-halved mr-1"></i>Garantía directa por José Arcia</p>
+                    <h2 id="cart-drawer-title" class="font-display text-sm sm:text-base font-bold leading-none" style="color: var(--text-primary);">Tu Carrito Luthier Arcia</h2>
+                    <p class="text-[11px] mt-1" style="color: var(--text-secondary);"><i class="fa-solid fa-shield-halved mr-1" style="color: var(--accent);"></i>Garantía directa por José Arcia</p>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
-                <button type="button" id="clear-cart-btn" class="hidden text-xs font-semibold text-red-400 hover:text-red-300 hover:underline cursor-pointer">Vaciar</button>
-                <button type="button" id="close-cart-btn" aria-label="Cerrar carrito" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+                <button type="button" id="clear-cart-btn" class="hidden text-xs font-semibold text-[#A62E2E] hover:underline cursor-pointer">Vaciar</button>
+                <button type="button" id="close-cart-btn" aria-label="Cerrar carrito" class="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors" style="border-color: var(--border); color: var(--text-primary); background-color: transparent;">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -3317,8 +3246,9 @@
                 </label>
                 <div class="flex items-center gap-1.5">
                     <input type="text" id="cart-coupon-input" maxlength="20" placeholder="Ej.: ARCIA-10" class="flex-1 bg-luthierSoftBg border border-luthierBorder rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:border-luthierSlate">
-                    <button type="button" id="apply-cart-coupon-btn" class="px-3.5 py-2 rounded-xl bg-luthierSlate hover:bg-luthierSlateDark text-white font-display font-bold text-xs cursor-pointer shrink-0">Aplicar</button>
+                    <button type="button" id="apply-cart-coupon-btn" class="web2-accent-btn px-3.5 py-2 rounded-xl font-display font-bold text-xs cursor-pointer shrink-0">Aplicar</button>
                 </div>
+                <button type="button" onclick="const inp=document.getElementById('cart-coupon-input'); if(inp){inp.value='ARCIA-10'; document.getElementById('apply-cart-coupon-btn')?.click();}" class="text-[11px] font-semibold underline cursor-pointer" style="color: var(--accent);">Usar ARCIA-10 (-10 % exclusivo con sesión iniciada)</button>
                 <div id="cart-coupon-feedback" class="hidden text-[11px] font-semibold"></div>
             </div>
 
@@ -4717,17 +4647,43 @@
         ====================================================================== */
         const DEFAULT_WORKSHOP_SERVICES = [
             {
+                id: 'cambio-cuerdas-12',
+                domId: 'srv-cambio-cuerdas-12',
+                category: 'calibracion',
+                name: 'Cambio de Cuerdas e Hidratación',
+                price: 12,
+                isEvaluation: false,
+                turnaround: 'Desde $12 (cuerdas aparte)',
+                popular: false,
+                photo: 'img/jose_arcia_guitar_tuning.jpg',
+                fallback: 'img/calibracion.jpg',
+                description: 'Encordado limpio en clavijas, hidratación profunda de diapasón y limpieza general del instrumento.'
+            },
+            {
                 id: 'calibracion-15',
                 domId: 'srv-calibracion-15',
                 category: 'calibracion',
-                name: 'Calibración de Bajo y Guitarra',
+                name: 'Calibración de Guitarra y Bajo',
                 price: 15,
                 isEvaluation: false,
-                turnaround: 'Entrega 24–48 h',
+                turnaround: 'Panamá $15–$35 • 24–48 h',
                 popular: false,
                 photo: 'img/calibracion.jpg',
                 fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Calibraci%C3%B3n+$15',
-                description: 'Ajuste con regla milimétrica de altura de cuerdas (acción cómoda), octavación / quintaje, ajuste del alma y afinación estable sin trasteos.'
+                description: 'Ajuste de alma (truss rod), altura de cuerdas (acción cómoda), octavación/quintaje y afinación estable sin trasteos.'
+            },
+            {
+                id: 'electronica-basica-15',
+                domId: 'srv-electronica-basica-15',
+                category: 'electronica',
+                name: 'Reparación Básica de Electrónica',
+                price: 15,
+                isEvaluation: false,
+                turnaround: 'Desde $15 • Panamá $15–$35',
+                popular: false,
+                photo: 'img/luthier_electronics_craft.jpg',
+                fallback: 'img/calibracion.jpg',
+                description: 'Soldadura limpia, cambio o reparación de jack de salida, potenciómetros y selectores sin ruidos ni falsos contactos.'
             },
             {
                 id: 'pulido-basico-35',
@@ -4736,24 +4692,24 @@
                 name: 'Pulido Básico y Limpieza',
                 price: 35,
                 isEvaluation: false,
-                turnaround: 'Entrega 24–48 h',
+                turnaround: 'Panamá $20–$40 • 24–48 h',
                 popular: false,
                 photo: 'img/pulido.jpg',
                 fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Pulido+B%C3%A1sico+$35',
-                description: 'Pulido manual con paño de microfibra y compuesto renovador que elimina marcas leves y devuelve el brillo limpio a tu guitarra o bajo.'
+                description: 'Limpieza de superficie y pulido renovador para eliminar marcas leves de uso y devolver el brillo natural.'
             },
             {
                 id: 'paquete-completo-50',
                 domId: 'srv-paquete-completo-50',
                 category: 'calibracion',
-                name: 'Paquete Completo: Pulido + Electrónica + Limpieza + Calibración',
+                name: 'Paquete Integral: Pulido + Electrónica + Limpieza + Calibración',
                 price: 50,
                 isEvaluation: false,
                 turnaround: 'Más Pedido • Delivery Gratis',
                 popular: true,
                 photo: 'img/paquete_completo.jpg',
-                fallback: 'https://placehold.co/600x360/16355B/FCFBF9?text=Paquete+Completo+$50',
-                description: 'Puesta a punto integral en banco: pulido básico, revisión de potenciómetros, selector y jack sin ruidos, limpieza profunda y calibración.'
+                fallback: 'https://placehold.co/600x360/16355B/FCFBF9?text=Paquete+Integral+$50',
+                description: 'Puesta a punto completa con diagnóstico y limpieza de potenciómetros, selectores y jack sin ruidos, pulido básico y calibración.'
             },
             {
                 id: 'pulido-profundo-75',
@@ -4762,24 +4718,24 @@
                 name: 'Pulido Completo Profundo + Calibración + Encerado',
                 price: 75,
                 isEvaluation: false,
-                turnaround: 'Acabado Espejo',
+                turnaround: 'Panamá $60–$90 • Espejo',
                 popular: false,
                 photo: 'img/pulido_espejo.jpg',
                 fallback: 'img/pulido.jpg',
-                description: 'Restauración estética con pulido espejo, hidratación profunda de diapasón, calibración completa y sellado con cera de carnaúba.'
+                description: 'Restauración estética superior con acabado espejo, hidratación de diapasón, calibración completa y sellado protector con cera.'
             },
             {
                 id: 'reentrastado-150',
                 domId: 'srv-reentrastado-150',
-                category: 'reparacion',
+                category: 'reentrastado',
                 name: 'Reentrastado Completo',
                 price: 150,
                 isEvaluation: false,
-                turnaround: 'Trabajo de Precisión',
+                turnaround: 'Panamá $120–$200',
                 popular: false,
-                photo: 'https://images.unsplash.com/photo-1556449895-a33c9dba33dd?auto=format&fit=crop&w=800&q=80',
-                fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Reentrastado+$150',
-                description: 'Retiro de trastes gastados, rectificación de diapasón, instalación de trastes nuevos, nivelación, coronado y pulido espejo.'
+                photo: 'img/reentrastado.jpg',
+                fallback: 'img/calibracion.jpg',
+                description: 'Retiro de trastes desgastados, rectificación del diapasón, instalación de trastes nuevos (estándar o acero inoxidable), nivelación, coronado y pulido espejo.'
             },
             {
                 id: 'reparacion-madera',
@@ -4788,37 +4744,37 @@
                 name: 'Reparación Estructural en Madera',
                 price: 0,
                 isEvaluation: true,
-                turnaround: 'Según estado',
+                turnaround: 'Panamá $25–$120+ según daño',
                 popular: false,
                 photo: 'img/reparacion_madera.jpg',
                 fallback: 'img/calibracion.jpg',
-                description: 'Encolado profesional con prensas de luthería para pala rota, puente despegado, fisuras o golpes estructurales en madera.'
-            },
-            {
-                id: 'modificacion-instrumento',
-                domId: 'srv-modificacion-instrumento',
-                category: 'reparacion',
-                name: 'Electrónica, Blindaje y Modificaciones',
-                price: 0,
-                isEvaluation: true,
-                turnaround: 'Según servicio',
-                popular: false,
-                photo: 'https://images.unsplash.com/photo-1649959265391-8a1de884248a?auto=format&fit=crop&w=800&q=80',
-                fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Electr%C3%B3nica+y+Mods',
-                description: 'Soldadura e instalación de pastillas (pickups), blindaje contra interferencias, cambio de cejuela de hueso, puente o clavijeros.'
+                description: 'Restauración estructural de fisuras, golpes, puente despegado o fracturas en pala (headstock) y cuerpo.'
             },
             {
                 id: 'pintura-instrumento',
                 domId: 'srv-pintura-instrumento',
                 category: 'reparacion',
-                name: 'Pintura y Laqueado del Instrumento',
+                name: 'Pintura y Acabados del Instrumento',
                 price: 0,
                 isEvaluation: true,
-                turnaround: 'Según pieza',
+                turnaround: 'Panamá $45–$250+ según pieza',
                 popular: false,
                 photo: 'img/pintura.jpg',
-                fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Pintura+y+Acabado',
-                description: 'Preparación en cabina, sellado de poro, color personalizado o sunburst y laca protectora brillante o satinada.'
+                fallback: 'img/pulido_espejo.jpg',
+                description: 'Preparación de madera, sellado, aplicación de color (sólido, traslúcido, mate o brillante) y laca protectora para pieza puntual, pala, mástil o cuerpo completo.'
+            },
+            {
+                id: 'modificacion-instrumento',
+                domId: 'srv-modificacion-instrumento',
+                category: 'electronica',
+                name: 'Modificación del Instrumento',
+                price: 0,
+                isEvaluation: true,
+                turnaround: 'Panamá $20–$80+ según servicio',
+                popular: false,
+                photo: 'img/luthier_electronics_craft.jpg',
+                fallback: 'img/calibracion.jpg',
+                description: 'Instalación de pastillas (pickups), circuitos activos/pasivos, cambio de puente/clavijas y apantallado anti-ruido.'
             }
         ];
 
@@ -4830,8 +4786,13 @@
                 const raw = localStorage.getItem(STORAGE_KEYS.SERVICES);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        WORKSHOP_SERVICES = parsed;
+                    if (Array.isArray(parsed) && parsed.length >= DEFAULT_WORKSHOP_SERVICES.length) {
+                        WORKSHOP_SERVICES = parsed.map(s => {
+                            const copy = { ...s };
+                            const def = DEFAULT_WORKSHOP_SERVICES.find(d => d.id === copy.id);
+                            if (def && def.photo) copy.photo = def.photo;
+                            return copy;
+                        });
                         renderServicesGrid();
                         return;
                     }
@@ -4856,13 +4817,18 @@
             renderServicesGrid();
             renderContinueShoppingGrid();
             renderAdminServicesEditor();
+            if (typeof window.renderHomeOrderConfigurator === 'function') window.renderHomeOrderConfigurator();
         }
 
         function renderServicesGrid() {
             const grid = document.getElementById('services-grid');
             if (!grid) return;
 
-            grid.innerHTML = WORKSHOP_SERVICES.map(srv => {
+            const sortedServices = [...WORKSHOP_SERVICES].sort((a, b) => {
+                const eq = (a.isEvaluation ? 1 : 0) - (b.isEvaluation ? 1 : 0);
+                return eq !== 0 ? eq : Number(a.price || 0) - Number(b.price || 0);
+            });
+            grid.innerHTML = sortedServices.map(srv => {
                 const isHidden = currentServiceCategory !== 'all' && srv.category !== currentServiceCategory;
                 const cardBorder = srv.popular
                     ? 'border-2 border-[#D4AF37] shadow-[0_18px_40px_rgba(0,0,0,0.28)]'
@@ -5153,15 +5119,16 @@
                             reviews = data.reviews;
                             renderReviews();
                         }
-                        if (Array.isArray(data.services) && data.services.length > 0) {
+                        if (Array.isArray(data.services) && data.services.length >= DEFAULT_WORKSHOP_SERVICES.length) {
                             WORKSHOP_SERVICES = data.services.map(s => {
                                 const copy = { ...s };
-                                if (copy.id === 'pulido-profundo-75' && String(copy.photo || '').includes('1550985616')) copy.photo = 'img/pulido_espejo.jpg';
-                                if (copy.id === 'reparacion-madera' && String(copy.photo || '').includes('1745265538561')) copy.photo = 'img/reparacion_madera.jpg';
+                                const def = DEFAULT_WORKSHOP_SERVICES.find(d => d.id === copy.id);
+                                if (def && def.photo) copy.photo = def.photo;
                                 return copy;
                             });
                             try { localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(WORKSHOP_SERVICES)); } catch (e) {}
                             renderServicesGrid();
+                            if (typeof window.renderHomeOrderConfigurator === 'function') window.renderHomeOrderConfigurator();
                         }
                         if (Array.isArray(data.auctions) && data.auctions.length > 0) {
                             storeAuctions = data.auctions;
@@ -5299,6 +5266,7 @@
             });
 
             renderHomeLiveMosaics();
+            if (typeof window.renderHomeOrderConfigurator === 'function') window.renderHomeOrderConfigurator();
             renderInstrumentsGrid();
             renderAccessoriesGrid();
             renderContinueShoppingGrid();
@@ -8820,6 +8788,7 @@
 
         function renderAuctionsGrid() {
             const grid = document.getElementById('auctions-grid');
+            if (typeof window.renderHomeAuctionsPreview === 'function') window.renderHomeAuctionsPreview();
             if (!grid) return;
 
             let publicAuctions = storeAuctions.filter(a => a.estado !== 'Pendiente de Aprobación' && a.estado !== 'Rechazada');
@@ -11028,6 +10997,9 @@ function buildFullLegalContractPages(info) {
 
         function calculateCartCouponDiscount(subtotal) {
             if (!activeCartCoupon || activeCartCoupon.status !== 'Activo' || subtotal <= 0) return { discount: 0 };
+            if (activeCartCoupon.code && activeCartCoupon.code.toUpperCase() === 'ARCIA-10' && (!buyerProfile || !buyerProfile.loggedIn)) {
+                return { discount: 0 };
+            }
             let eligible = 0;
             cart.forEach(item => {
                 if (item.isEvaluation) return;
@@ -11403,6 +11375,16 @@ function buildFullLegalContractPages(info) {
                     const raw = (document.getElementById('cart-coupon-input')?.value || '').trim().toUpperCase();
                     const fb = document.getElementById('cart-coupon-feedback');
                     if (!raw) return;
+                    if (raw === 'ARCIA-10' && (!buyerProfile || !buyerProfile.loggedIn)) {
+                        if (fb) {
+                            fb.textContent = '🔒 Inicia sesión en tu cuenta para activar el cupón ARCIA-10 (-10 %).';
+                            fb.className = 'text-[11px] font-bold text-amber-700';
+                            fb.classList.remove('hidden');
+                        }
+                        if (typeof showToast === 'function') showToast('🔒 Inicia sesión para liberar el cupón ARCIA-10 (-10 %).');
+                        if (typeof openCustomerAuthModal === 'function') openCustomerAuthModal('login');
+                        return;
+                    }
                     const found = storeCoupons.find(c => c.code.toUpperCase() === raw);
                     if (!found) {
                         if (fb) { fb.textContent = '✕ Código inválido o no existe.'; fb.className = 'text-[11px] font-bold text-luthierPromo'; fb.classList.remove('hidden'); }
@@ -12548,7 +12530,17 @@ function buildFullLegalContractPages(info) {
             resize();
             const t0 = performance.now();
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let glVisible = true;
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => {
+                    const vis = !!entries[0]?.isIntersecting;
+                    const wasVis = glVisible;
+                    glVisible = vis;
+                    if (vis && !wasVis && !reduced) requestAnimationFrame(draw);
+                }, { threshold: 0.01 }).observe(canvas);
+            }
             const draw = (now) => {
+                if (!glVisible) return;
                 resize();
                 mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
                 gl.viewport(0, 0, canvas.width, canvas.height);
@@ -12560,7 +12552,7 @@ function buildFullLegalContractPages(info) {
                 gl.uniform2f(uMouse, mx, my);
                 gl.uniform2f(uRes, canvas.width, canvas.height);
                 gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-                if (!reduced) requestAnimationFrame(draw);
+                if (!reduced && glVisible) requestAnimationFrame(draw);
             };
             requestAnimationFrame(draw);
         }
@@ -12570,7 +12562,7 @@ function buildFullLegalContractPages(info) {
             const ctx = canvas.getContext('2d');
             if (!ctx) return;
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let angle = 0, hoverBoost = 0;
+            let angle = 0, hoverBoost = 0, wfVisible = false;
             const parent = canvas.parentElement;
             parent?.addEventListener('pointerenter', () => { hoverBoost = 0.016; });
             parent?.addEventListener('pointerleave', () => { hoverBoost = 0; });
@@ -12579,6 +12571,7 @@ function buildFullLegalContractPages(info) {
                 { y: -0.05, r: 0.42 }, { y: 0.28, r: 0.50 }, { y: 0.62, r: 0.38 }, { y: 0.88, r: 0.16 }
             ];
             const draw = () => {
+                if (!wfVisible) return;
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
                 if (w > 0 && h > 0 && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; }
@@ -12604,9 +12597,19 @@ function buildFullLegalContractPages(info) {
                     });
                     ctx.stroke();
                 }
-                if (!reduced) requestAnimationFrame(draw);
+                if (!reduced && wfVisible) requestAnimationFrame(draw);
             };
-            requestAnimationFrame(draw);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => {
+                    const vis = !!entries[0]?.isIntersecting;
+                    const wasVis = wfVisible;
+                    wfVisible = vis;
+                    if (vis && !wasVis) requestAnimationFrame(draw);
+                }, { threshold: 0.01 }).observe(canvas);
+            } else {
+                wfVisible = true;
+                requestAnimationFrame(draw);
+            }
         }
 
         function init3DTemplateDynamics() {
@@ -12660,24 +12663,7 @@ function buildFullLegalContractPages(info) {
                 stage.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; startTilt(); });
             }
 
-            // GSAP ScrollTrigger Staggered Reveal (usa scroll nativo de 120Hz del navegador, cero tildes con rueda)
-            if (!reduced && window.gsap && window.ScrollTrigger) {
-                try {
-                    window.gsap.registerPlugin(window.ScrollTrigger);
-                    document.querySelectorAll('#view-inicio section article, .retail-card').forEach((card, idx) => {
-                        window.gsap.from(card, {
-                            y: 26,
-                            scale: 0.96,
-                            opacity: 0,
-                            duration: 0.6,
-                            delay: (idx % 3) * 0.08,
-                            ease: 'power3.out',
-                            clearProps: 'transform,opacity',
-                            scrollTrigger: { trigger: card, start: 'top 88%', once: true }
-                        });
-                    });
-                } catch (e) {}
-            }
+            // Scroll fluido 120Hz sin GSAP ScrollTrigger por tarjeta (evita tirones al girar la rueda del mouse)
         }
 
         function initThemeModeToggle() {
@@ -12721,86 +12707,341 @@ function buildFullLegalContractPages(info) {
         function initAIStudio3DSections() {
             // 1. Selector de Acabado 3D en el Hero
             const heroImg = document.getElementById('home-hero-guitar-img');
+            const heroImgNext = document.getElementById('home-hero-guitar-img-next');
             const finishBtns = document.querySelectorAll('[data-finish-btn]');
-            const finishFilters = {
-                sunburst: 'none',
-                ebony: 'grayscale(0.75) contrast(1.18) brightness(0.84)',
-                natural: 'sepia(0.28) saturate(1.15) brightness(1.06)'
+            const heroServiceImages = {
+                calibracion: { src: 'img/luthier_hero_calibracion.jpg', alt: 'José Arcia calibrando una guitarra eléctrica en su taller de Ciudad de Panamá' },
+                reentraste: { src: 'img/luthier_hero_reentraste.jpg', alt: 'José Arcia realizando reentraste y nivelación de trastes en su taller' },
+                pintura: { src: 'img/luthier_hero_pintura.jpg', alt: 'José Arcia aplicando pintura y acabado profesional a una guitarra en su taller' }
             };
+            Object.values(heroServiceImages).forEach(({ src }) => {
+                const pre = new Image();
+                pre.src = src;
+                if (typeof pre.decode === 'function') pre.decode().catch(() => {});
+            });
+            let heroSwapTimer = 0;
             finishBtns.forEach(btn => {
                 if (btn.__boundFinish) return;
                 btn.__boundFinish = true;
                 btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-finish-btn') || 'sunburst';
-                    if (heroImg) {
+                    const id = btn.getAttribute('data-finish-btn') || 'calibracion';
+                    const info = heroServiceImages[id] || heroServiceImages.calibracion;
+                    if (heroImg && heroImg.getAttribute('data-finish') !== id) {
                         heroImg.setAttribute('data-finish', id);
-                        heroImg.style.filter = finishFilters[id] || 'none';
+                        if (heroImgNext) {
+                            clearTimeout(heroSwapTimer);
+                            heroImgNext.classList.remove('opacity-100', 'scale-100');
+                            heroImgNext.classList.add('opacity-0', 'scale-105');
+                            heroImgNext.src = info.src;
+                            requestAnimationFrame(() => {
+                                requestAnimationFrame(() => {
+                                    heroImg.classList.add('opacity-0', 'scale-[0.97]', 'blur-[2px]');
+                                    heroImgNext.classList.remove('opacity-0', 'scale-105');
+                                    heroImgNext.classList.add('opacity-100', 'scale-100');
+                                });
+                            });
+                            heroSwapTimer = setTimeout(() => {
+                                heroImg.src = info.src;
+                                heroImg.alt = info.alt;
+                                heroImg.classList.remove('opacity-0', 'scale-[0.97]', 'blur-[2px]');
+                                heroImgNext.classList.remove('opacity-100', 'scale-100');
+                                heroImgNext.classList.add('opacity-0', 'scale-105');
+                            }, 460);
+                        } else {
+                            heroImg.src = info.src;
+                            heroImg.alt = info.alt;
+                        }
                     }
                     finishBtns.forEach(b => {
                         const active = b === btn;
                         b.setAttribute('aria-checked', String(active));
-                        b.className = active
-                            ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-black border border-white text-[11px] font-display font-bold transition-all cursor-pointer'
-                            : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 hover:bg-black text-neutral-200 border border-white/30 text-[11px] font-display font-bold transition-all cursor-pointer';
+                        b.style.backgroundColor = active ? 'var(--bg)' : 'transparent';
+                        b.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
+                        b.style.boxShadow = active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none';
                     });
                 });
             });
 
-            // 2. Escaparate del Taller en 4 Capítulos
+            // 2. Escaparate del Taller en 4 Capítulos controlado por Scroll (bajar y subir)
             const stages = [
-                { src: 'img/jose_arcia_bench_calibration.jpg', chapter: '01 · Banco de Luthería', title: 'Calibración al milímetro', sub: 'Ajuste de alma, acción cómoda sin trasteos y octavación exacta en cada cuerda.', view: 'taller', cta: 'Ir al Taller' },
-                { src: 'img/luthier_mirror_polish.jpg', chapter: '02 · Restauración Estética', title: 'Pulido espejo y carnaúba', sub: 'Eliminación de marcas superficiales, brillo profundo y sellado manual protector.', view: 'taller', cta: 'Ver Tarifas de Pulido' },
-                { src: 'img/luthier_electronics_craft.jpg', chapter: '03 · Electrónica y Blindaje', title: 'Señal limpia sin ruidos', sub: 'Blindaje en cobre, limpieza de selectores y potenciómetros 250k/500k de estudio.', view: 'accesorios', cta: 'Ver Repuestos ($5+)' },
-                { src: 'img/luthier_fretboard_after.jpg', chapter: '04 · Trastes y Diapasón', title: 'Tacto suave de escenario', sub: 'Hidratación profunda de palisandro y coronado de trastes para máxima comodidad.', view: 'instrumentos', cta: 'Ver Guitarras' }
+                { chapter: '01 · Banco de Luthería', title: 'Calibración al milímetro', sub: 'Ajuste de alma, acción cómoda sin trasteos y octavación exacta en cada cuerda.', view: 'taller', cta: 'Ir al Taller' },
+                { chapter: '02 · Restauración Estética', title: 'Pulido espejo y carnaúba', sub: 'Eliminación de marcas superficiales, brillo profundo y sellado manual protector.', view: 'taller', cta: 'Ver Tarifas de Pulido' },
+                { chapter: '03 · Electrónica y Blindaje', title: 'Señal limpia sin ruidos', sub: 'Blindaje en cobre, limpieza de selectores y potenciómetros 250k/500k de estudio.', view: 'accesorios', cta: 'Ver Repuestos ($5+)' },
+                { chapter: '04 · Trastes y Diapasón', title: 'Tacto suave de escenario', sub: 'Hidratación profunda de palisandro y coronado de trastes para máxima comodidad.', view: 'instrumentos', cta: 'Ver Guitarras' }
             ];
-            const stageBtns = document.querySelectorAll('[data-stage-btn]');
-            const scImg = document.getElementById('ai-showcase-img');
+            const showcaseEl = document.getElementById('home-ai-showcase');
+            const frames = Array.from(document.querySelectorAll('.ai-sc-frame'));
+            const stageBtns = Array.from(document.querySelectorAll('[data-stage-btn]'));
+            const stageDots = Array.from(document.querySelectorAll('[data-stage-dot]'));
             const scChap = document.getElementById('ai-showcase-chapter');
             const scTitle = document.getElementById('ai-showcase-title');
             const scSub = document.getElementById('ai-showcase-sub');
             const scCta = document.getElementById('ai-showcase-cta');
             const scCtaLbl = document.getElementById('ai-showcase-cta-label');
+            let currentStageIdx = -1;
+
+            const setActiveStageHUD = (idx) => {
+                if (idx === currentStageIdx) return;
+                currentStageIdx = idx;
+                const st = stages[idx] || stages[0];
+                if (scChap) scChap.textContent = st.chapter;
+                if (scTitle) scTitle.textContent = st.title;
+                if (scSub) scSub.textContent = st.sub;
+                if (scCta) scCta.setAttribute('data-view', st.view);
+                if (scCtaLbl) scCtaLbl.textContent = st.cta;
+                stageBtns.forEach((b, i) => {
+                    const active = i === idx;
+                    b.className = active
+                        ? 'ai-stage-tab px-3 py-1.5 rounded-lg text-[11px] font-display font-bold bg-[#C59B43] text-[#12100D] transition-colors cursor-pointer'
+                        : 'ai-stage-tab px-3 py-1.5 rounded-lg text-[11px] font-display font-bold bg-black/55 backdrop-blur-sm text-neutral-100 border border-white/20 hover:bg-white/20 transition-colors cursor-pointer';
+                });
+                stageDots.forEach((d, i) => {
+                    const active = i === idx;
+                    d.className = active
+                        ? 'ai-stage-dot h-1 rounded-full bg-white w-8 transition-all cursor-pointer'
+                        : 'ai-stage-dot h-1 rounded-full bg-white/35 w-4 transition-all cursor-pointer';
+                });
+            };
+
+            // Pre-decodificar imágenes del showcase para evitar tirones durante el scroll
+            frames.forEach(f => {
+                const im = f.querySelector('img');
+                if (im && typeof im.decode === 'function') im.decode().catch(() => {});
+            });
+
+            const clamp01 = (v) => Math.max(0, Math.min(1, v));
+            let showcaseRaf = 0;
+            const updateShowcaseByScroll = () => {
+                showcaseRaf = 0;
+                if (!showcaseEl || frames.length < 4) return;
+                const rect = showcaseEl.getBoundingClientRect();
+                if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+                const scrollable = Math.max(1, rect.height - window.innerHeight);
+                const progress = clamp01(-rect.top / scrollable);
+
+                const p1 = clamp01((progress - 0.05) / 0.30);
+                const p2 = clamp01((progress - 0.35) / 0.30);
+                const p3 = clamp01((progress - 0.65) / 0.30);
+                frames[0].style.clipPath = 'inset(0 0 0 0%)';
+                frames[1].style.clipPath = `inset(0 0 0 ${(1 - p1) * 100}%)`;
+                frames[2].style.clipPath = `inset(0 0 0 ${(1 - p2) * 100}%)`;
+                frames[3].style.clipPath = `inset(0 0 0 ${(1 - p3) * 100}%)`;
+
+                const activeIdx = progress >= 0.80 ? 3 : (progress >= 0.50 ? 2 : (progress >= 0.20 ? 1 : 0));
+                setActiveStageHUD(activeIdx);
+            };
+            const scheduleShowcaseUpdate = () => {
+                if (!showcaseRaf) showcaseRaf = requestAnimationFrame(updateShowcaseByScroll);
+            };
+
+            const scrollToStage = (idx) => {
+                if (!showcaseEl) return;
+                const rect = showcaseEl.getBoundingClientRect();
+                const topAbs = rect.top + window.scrollY;
+                const scrollable = Math.max(1, rect.height - window.innerHeight);
+                const targetRatios = [0, 0.35, 0.65, 0.96];
+                window.scrollTo({ top: topAbs + scrollable * (targetRatios[idx] || 0), behavior: 'smooth' });
+            };
+
+            setActiveStageHUD(0);
+            if (!window.__aiShowcaseScrollBound) {
+                window.__aiShowcaseScrollBound = true;
+                window.addEventListener('scroll', scheduleShowcaseUpdate, { passive: true });
+                window.addEventListener('resize', scheduleShowcaseUpdate, { passive: true });
+            }
+            updateShowcaseByScroll();
 
             stageBtns.forEach(btn => {
                 if (btn.__boundStage) return;
                 btn.__boundStage = true;
-                btn.addEventListener('click', () => {
-                    const idx = Number(btn.getAttribute('data-stage-btn')) || 0;
-                    const st = stages[idx] || stages[0];
-                    if (scImg) {
-                        scImg.style.opacity = '0.35';
-                        setTimeout(() => {
-                            scImg.src = st.src;
-                            scImg.style.opacity = '1';
-                        }, 130);
-                    }
-                    if (scChap) scChap.textContent = st.chapter;
-                    if (scTitle) scTitle.textContent = st.title;
-                    if (scSub) scSub.textContent = st.sub;
-                    if (scCta) scCta.setAttribute('data-view', st.view);
-                    if (scCtaLbl) scCtaLbl.textContent = st.cta;
-                    stageBtns.forEach(b => {
-                        const active = b === btn;
-                        b.className = active
-                            ? 'ai-stage-tab px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider bg-[#D4AF37] text-[#0A0A0A] transition-colors cursor-pointer'
-                            : 'ai-stage-tab px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-wider bg-white/10 text-neutral-200 hover:bg-white/20 transition-colors cursor-pointer';
-                    });
-                });
+                btn.addEventListener('click', () => scrollToStage(Number(btn.getAttribute('data-stage-btn')) || 0));
+            });
+            stageDots.forEach(dot => {
+                if (dot.__boundDot) return;
+                dot.__boundDot = true;
+                dot.addEventListener('click', () => scrollToStage(Number(dot.getAttribute('data-stage-dot')) || 0));
             });
 
-            // 3. Comparador Antes / Después de Diapasón
+            // 3. Comparador Antes / Después de Diapasón + Píldoras rápidas
             const range = document.getElementById('ba-range-input');
             const beforeWrap = document.getElementById('ba-before-wrap');
             const divider = document.getElementById('ba-divider');
+            const quickBefore = document.getElementById('ba-quick-before');
+            const quickAfter = document.getElementById('ba-quick-after');
             if (range && beforeWrap && divider && !range.__boundBa) {
                 range.__boundBa = true;
                 const updatePos = (pct) => {
                     const val = Math.max(5, Math.min(95, Number(pct) || 50));
+                    range.value = String(val);
                     beforeWrap.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
                     divider.style.left = `${val}%`;
+                    if (quickBefore && quickAfter) {
+                        const isBefore = val >= 50;
+                        quickBefore.style.backgroundColor = isBefore ? 'var(--bg)' : 'transparent';
+                        quickBefore.style.color = isBefore ? 'var(--text-primary)' : 'var(--text-secondary)';
+                        quickAfter.style.backgroundColor = !isBefore ? 'var(--bg)' : 'transparent';
+                        quickAfter.style.color = !isBefore ? 'var(--text-primary)' : 'var(--text-secondary)';
+                    }
                 };
                 range.addEventListener('input', (e) => updatePos(e.target.value));
+                if (quickBefore) quickBefore.addEventListener('click', () => updatePos(82));
+                if (quickAfter) quickAfter.addEventListener('click', () => updatePos(18));
+                updatePos(50);
             }
+        }
+
+        function initLiveWeb2ConfiguratorAndAuctions() {
+            let activeCat = 'taller';
+            let activeKey = 'paquete-completo-50';
+
+            const getItemsForCat = (cat) => {
+                if (cat === 'taller') {
+                    return [...(typeof WORKSHOP_SERVICES !== 'undefined' ? WORKSHOP_SERVICES : [])]
+                        .sort((a, b) => ((a.isEvaluation ? 1 : 0) - (b.isEvaluation ? 1 : 0)) || (Number(a.price || 0) - Number(b.price || 0)))
+                        .map(s => ({
+                        kind: 'service',
+                        id: s.id,
+                        code: s.popular ? 'T03 · Recomendado' : 'Taller',
+                        short: s.popular ? 'Integral 360°' : (s.name || '').split(':')[0].slice(0, 22),
+                        title: s.name,
+                        price: s.isEvaluation ? 0 : Number(s.price || 0),
+                        compare: s.id === 'paquete-completo-50' ? 65 : null,
+                        turnaround: s.turnaround || '24–48 h',
+                        summary: s.description || '',
+                        warranty: '7 días de taller oficial',
+                        photo: s.id === 'paquete-completo-50' ? 'img/jose_arcia_bench_calibration.jpg' : (s.photo || 'img/calibracion.jpg'),
+                        view: 'taller',
+                        isQuote: Boolean(s.isEvaluation)
+                    }));
+                }
+                const list = cat === 'guitarras'
+                    ? (typeof getInstrumentsList === 'function' ? getInstrumentsList() : [])
+                    : (typeof getAccessoriesList === 'function' ? getAccessoriesList() : []);
+                return list.map(p => ({
+                    kind: 'product',
+                    id: p.id,
+                    code: `${p.condicion || 'Stock'} · ${Number(p.stock) > 0 ? p.stock + ' disp.' : 'Consultar'}`,
+                    short: p.corto || (p.titulo || '').slice(0, 20),
+                    title: p.titulo,
+                    price: Number(p.precio || 0),
+                    compare: p.precioAnterior ? Number(p.precioAnterior) : null,
+                    turnaround: Number(p.stock) > 0 ? 'Entrega inmediata en Panamá' : 'Bajo pedido',
+                    summary: p.descripcion || '',
+                    warranty: 'Revisado en banco por José Arcia',
+                    photo: (p.photos && p.photos[0]) || (cat === 'guitarras' ? 'img/luthier_hero_guitar.jpg' : 'img/luthier_electronics_craft.jpg'),
+                    view: cat === 'guitarras' ? 'instrumentos' : 'accesorios',
+                    isQuote: false
+                }));
+            };
+
+            const renderCfg = () => {
+                const items = getItemsForCat(activeCat);
+                if (!items.length) return;
+                const sel = items.find(i => i.id === activeKey) || items.find(i => i.id === 'paquete-completo-50') || items[0];
+                activeKey = sel.id;
+
+                const imgEl = document.getElementById('cfg-preview-img');
+                const badgeEl = document.getElementById('cfg-preview-badge');
+                const titleEl = document.getElementById('cfg-item-title');
+                const priceEl = document.getElementById('cfg-item-price');
+                const compEl = document.getElementById('cfg-item-compare');
+                const turnEl = document.getElementById('cfg-item-turnaround');
+                const sumEl = document.getElementById('cfg-item-summary');
+                const warEl = document.getElementById('cfg-item-warranty');
+                const addBtn = document.getElementById('cfg-add-to-cart-btn');
+                const goBtn = document.getElementById('cfg-go-section-btn');
+                const openCatBtn = document.getElementById('cfg-open-catalog-btn');
+                const rowEl = document.getElementById('cfg-items-row');
+
+                if (imgEl) imgEl.src = sel.photo;
+                if (badgeEl) badgeEl.textContent = sel.code;
+                if (titleEl) titleEl.textContent = sel.title;
+                if (priceEl) priceEl.textContent = sel.isQuote ? 'Cotizar' : `$${sel.price}`;
+                if (compEl) {
+                    compEl.textContent = sel.compare ? `$${sel.compare}` : '';
+                    compEl.classList.toggle('hidden', !sel.compare);
+                }
+                if (turnEl) turnEl.textContent = `· ${sel.turnaround}`;
+                if (sumEl) sumEl.textContent = sel.summary;
+                if (warEl) warEl.textContent = sel.warranty;
+                if (goBtn) goBtn.setAttribute('data-view', sel.view);
+                if (openCatBtn) openCatBtn.setAttribute('data-view', sel.view);
+
+                if (addBtn) {
+                    addBtn.textContent = sel.isQuote ? 'Cotizar en Taller / WhatsApp' : `Añadir al Carrito — $${sel.price}`;
+                    addBtn.onclick = () => {
+                        if (sel.isQuote) {
+                            if (typeof openWaChatWindow === 'function') openWaChatWindow();
+                        } else if (sel.kind === 'service' && typeof addServiceById === 'function') {
+                            addServiceById(sel.id);
+                        } else if (sel.kind === 'product' && typeof addStoreProductById === 'function') {
+                            addStoreProductById(sel.id);
+                        }
+                    };
+                }
+
+                if (rowEl) {
+                    rowEl.innerHTML = items.map(it => {
+                        const isActive = it.id === sel.id;
+                        const style = isActive
+                            ? 'background-color: var(--text-primary); color: var(--bg); border-color: var(--text-primary);'
+                            : 'background-color: var(--surface); color: var(--text-primary); border-color: var(--border);';
+                        return `<button type="button" data-cfg-item="${escapeHTML(it.id)}" class="px-3 py-2 rounded-lg border text-xs font-display font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors" style="${style}"><span>${escapeHTML(it.short)}</span><span class="font-mono text-[11px] opacity-80">${it.isQuote ? 'Cot.' : '$' + it.price}</span></button>`;
+                    }).join('');
+                    rowEl.querySelectorAll('[data-cfg-item]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            activeKey = btn.getAttribute('data-cfg-item') || '';
+                            renderCfg();
+                        });
+                    });
+                }
+
+                document.querySelectorAll('[data-cfg-cat]').forEach(tab => {
+                    const active = tab.getAttribute('data-cfg-cat') === activeCat;
+                    tab.style.backgroundColor = active ? 'var(--text-primary)' : 'var(--surface)';
+                    tab.style.color = active ? 'var(--bg)' : 'var(--text-primary)';
+                    tab.style.borderColor = active ? 'var(--text-primary)' : 'var(--border)';
+                });
+            };
+
+            document.querySelectorAll('[data-cfg-cat]').forEach(tab => {
+                if (tab.__boundCfgTab) return;
+                tab.__boundCfgTab = true;
+                tab.addEventListener('click', () => {
+                    activeCat = tab.getAttribute('data-cfg-cat') || 'taller';
+                    activeKey = activeCat === 'taller' ? 'paquete-completo-50' : '';
+                    renderCfg();
+                });
+            });
+
+            window.renderHomeOrderConfigurator = renderCfg;
+
+            window.renderHomeAuctionsPreview = () => {
+                const listEl = document.getElementById('home-auctions-live-list');
+                if (!listEl) return;
+                const pub = (typeof storeAuctions !== 'undefined' ? storeAuctions : [])
+                    .filter(a => a.estado !== 'Pendiente de Aprobación' && a.estado !== 'Rechazada')
+                    .slice(0, 4);
+                if (!pub.length) {
+                    listEl.innerHTML = `<div class="p-4 text-xs flex items-center justify-between gap-3" style="color: var(--text-secondary);"><span>Actualmente preparando próximas subastas verificadas. ¿Quieres consignar tu instrumento?</span><button type="button" data-action="nav-view" data-view="subastas" class="font-bold shrink-0 cursor-pointer" style="color: var(--accent);">Abrir Sala →</button></div>`;
+                    return;
+                }
+                listEl.innerHTML = pub.map(a => `
+                    <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <h3 class="text-sm font-display font-bold truncate" style="color: var(--text-primary);">${escapeHTML(a.titulo || 'Instrumento en Subasta')}</h3>
+                            <p class="text-[11.5px]" style="color: var(--text-secondary);">${escapeHTML(a.condicion || 'Verificado')} · ${escapeHTML(a.provincia || 'Panamá')} · ${Number(a.cantidadPujas || 0)} pujas</p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="font-mono text-xs font-bold" style="color: var(--accent);">Desde $${Number(a.pujaActual || a.precioInicial || 0)}</span>
+                            <button type="button" data-action="nav-view" data-view="subastas" class="text-xs font-display font-bold hover:underline cursor-pointer" style="color: var(--text-primary);">Pujar →</button>
+                        </div>
+                    </div>
+                `).join('');
+            };
+
+            renderCfg();
+            window.renderHomeAuctionsPreview();
         }
 
         /* TRANSICIONES SUAVES AL BAJAR EN LA PÁGINA PRINCIPAL */
@@ -12812,6 +13053,7 @@ function buildFullLegalContractPages(info) {
             initSmartHeaderAndGuitarBackdrop();
             init3DTemplateDynamics();
             initAIStudio3DSections();
+            initLiveWeb2ConfiguratorAndAuctions();
             const nodes = document.querySelectorAll('.reveal-on-scroll');
             if (!('IntersectionObserver' in window)) {
                 nodes.forEach(n => n.classList.add('is-visible'));
