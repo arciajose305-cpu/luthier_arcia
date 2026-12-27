@@ -3243,11 +3243,43 @@
                                 </button>
                             </div>
 
-                            <form id="sell-addr-form" class="hidden rounded-2xl border p-4 space-y-3" style="background-color: var(--bg); border-color: var(--border);">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <form id="sell-addr-form" class="hidden rounded-2xl border p-5 sm:p-6 space-y-4 shadow-lg" style="background-color: var(--bg); border-color: var(--border);">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="marshall-headline text-lg font-bold" style="color: var(--text-primary);">Nueva Dirección</h3>
+                                    <button type="button" id="sell-addr-close-x" aria-label="Cerrar nueva dirección" class="w-8 h-8 rounded-full flex items-center justify-center border text-xs cursor-pointer" style="border-color: var(--border); color: var(--text-secondary);">✕</button>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="sell-addr-search" class="block text-xs font-semibold" style="color: var(--text-primary);">Ingresa tu dirección</label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-50"></i>
+                                        <input type="text" id="sell-addr-search" autocomplete="off" maxlength="160" placeholder="Ej: Oceanía, Torre 1000, Costa del Este, Brisas del Golf..." class="w-full rounded-xl border pl-9 pr-3 py-2.5 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                    </div>
+                                    <p id="sell-addr-geo-hint" class="text-[11.5px]" style="color: var(--text-secondary);">Escribe tu calle, barriada o edificio en Panamá, o usa tu ubicación GPS automática.</p>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <span class="block text-xs font-semibold" style="color: var(--text-primary);">Selecciona una sugerencia</span>
+                                    <div id="sell-addr-suggestions" class="rounded-xl border min-h-[128px] max-h-56 overflow-y-auto flex flex-col justify-center" style="background-color: var(--surface); border-color: var(--border);">
+                                        <div class="p-5 text-center space-y-1.5">
+                                            <i class="fa-solid fa-location-dot text-2xl opacity-40"></i>
+                                            <p class="text-xs" style="color: var(--text-secondary);">
+                                                Ingresa tu dirección u<br>
+                                                <button type="button" id="sell-addr-get-gps-btn" class="font-bold underline cursor-pointer" style="color: var(--accent);">obtener mi ubicación</button>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="sell-addr-selected-banner" class="hidden rounded-xl border px-3.5 py-2.5 text-xs flex items-center justify-between gap-2" style="background-color: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.4);">
+                                    <span class="truncate font-semibold text-emerald-500"><i class="fa-solid fa-circle-check mr-1.5"></i><span id="sell-addr-selected-text"></span></span>
+                                    <button type="button" id="sell-addr-clear-sel-btn" class="text-[11px] underline shrink-0 cursor-pointer" style="color: var(--text-secondary);">Cambiar</button>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                     <div>
                                         <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Alias *</label>
-                                        <input type="text" id="sell-addr-alias" required maxlength="40" placeholder="Casa, Estudio u Oficina" class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                        <input type="text" id="sell-addr-alias" required maxlength="40" value="Casa" placeholder="Casa, Estudio u Oficina" class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Provincia *</label>
@@ -3265,10 +3297,12 @@
                                         </select>
                                     </div>
                                     <div class="sm:col-span-2">
-                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Dirección Exacta y Punto de Referencia *</label>
-                                        <input type="text" id="sell-addr-line" required maxlength="160" placeholder="Corregimiento, barriada, calle, edificio / casa" class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
+                                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Dirección Exacta / Apto / Casa / Referencia *</label>
+                                        <input type="text" id="sell-addr-line" required maxlength="180" placeholder="Se completa al elegir una sugerencia o escribe Torre, Apto / Casa" class="w-full rounded-xl border px-3 py-2 text-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
                                     </div>
                                 </div>
+                                <input type="hidden" id="sell-addr-lat" value="">
+                                <input type="hidden" id="sell-addr-lng" value="">
                                 <div class="flex justify-end gap-2">
                                     <button type="button" id="sell-addr-cancel-btn" class="px-4 py-2 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);">Cancelar</button>
                                     <button type="submit" class="web2-accent-btn px-5 py-2 rounded-xl text-xs font-bold cursor-pointer">Guardar Dirección</button>
@@ -14445,21 +14479,198 @@ function buildFullLegalContractPages(info) {
             });
 
             const addrForm = document.getElementById('sell-addr-form');
-            document.getElementById('sell-add-addr-toggle-btn')?.addEventListener('click', () => addrForm?.classList.toggle('hidden'));
-            document.getElementById('sell-addr-cancel-btn')?.addEventListener('click', () => addrForm?.classList.add('hidden'));
+            const addrSearchInp = document.getElementById('sell-addr-search');
+            const addrSugBox = document.getElementById('sell-addr-suggestions');
+            const addrGeoHint = document.getElementById('sell-addr-geo-hint');
+            const addrSelBanner = document.getElementById('sell-addr-selected-banner');
+            const addrSelText = document.getElementById('sell-addr-selected-text');
+            const addrLineInp = document.getElementById('sell-addr-line');
+            const addrProvSel = document.getElementById('sell-addr-prov');
+            const addrLatInp = document.getElementById('sell-addr-lat');
+            const addrLngInp = document.getElementById('sell-addr-lng');
+            let addrSearchTimer = null;
+
+            const detectPanamaProvince = (text) => {
+                const t = String(text || '').toLowerCase();
+                const map = [
+                    ['panamá oeste', 'Panamá Oeste'], ['arraiján', 'Panamá Oeste'], ['chorrera', 'Panamá Oeste'], ['capira', 'Panamá Oeste'], ['chame', 'Panamá Oeste'], ['san carlos', 'Panamá Oeste'],
+                    ['chiriquí', 'Chiriquí'], ['david', 'Chiriquí'], ['boquete', 'Chiriquí'],
+                    ['colón', 'Colón'],
+                    ['coclé', 'Coclé'], ['penonomé', 'Coclé'], ['aguadulce', 'Coclé'],
+                    ['veraguas', 'Veraguas'], ['santiago', 'Veraguas'],
+                    ['herrera', 'Herrera'], ['chitré', 'Herrera'],
+                    ['los santos', 'Los Santos'], ['las tablas', 'Los Santos'],
+                    ['bocas del toro', 'Bocas del Toro'],
+                    ['darién', 'Darién']
+                ];
+                for (const [k, v] of map) if (t.includes(k)) return v;
+                return 'Panamá';
+            };
+
+            const applySelectedAddressSuggestion = (fullText, lat = '', lng = '') => {
+                const clean = String(fullText || '').trim();
+                if (addrLineInp) addrLineInp.value = clean;
+                if (addrSearchInp) addrSearchInp.value = clean;
+                if (addrProvSel) addrProvSel.value = detectPanamaProvince(clean);
+                if (addrLatInp) addrLatInp.value = lat ? String(Number(lat).toFixed(5)) : '';
+                if (addrLngInp) addrLngInp.value = lng ? String(Number(lng).toFixed(5)) : '';
+                if (addrSelText) addrSelText.textContent = clean;
+                addrSelBanner?.classList.remove('hidden');
+                if (addrGeoHint && lat && lng) {
+                    addrGeoHint.textContent = `✓ Coordenadas detectadas: ${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}. Puedes añadir torre/apto o casa abajo.`;
+                }
+            };
+
+            const renderAddrEmptySuggestions = () => {
+                if (!addrSugBox) return;
+                addrSugBox.className = 'rounded-xl border min-h-[128px] max-h-56 overflow-y-auto flex flex-col justify-center';
+                addrSugBox.innerHTML = `
+                    <div class="p-5 text-center space-y-1.5">
+                        <i class="fa-solid fa-location-dot text-2xl opacity-40"></i>
+                        <p class="text-xs" style="color: var(--text-secondary);">
+                            Ingresa tu dirección u<br>
+                            <button type="button" id="sell-addr-get-gps-btn" class="font-bold underline cursor-pointer" style="color: var(--accent);">obtener mi ubicación</button>
+                        </p>
+                    </div>
+                `;
+                document.getElementById('sell-addr-get-gps-btn')?.addEventListener('click', triggerSellerGpsLookup);
+            };
+
+            const triggerSellerGpsLookup = () => {
+                if (!navigator.geolocation) {
+                    if (addrGeoHint) addrGeoHint.textContent = 'Tu navegador no soporta ubicación GPS. Escribe tu dirección arriba.';
+                    return;
+                }
+                if (addrGeoHint) addrGeoHint.textContent = 'Obteniendo tu ubicación actual en Panamá...';
+                navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                        const lt = pos.coords.latitude;
+                        const ln = pos.coords.longitude;
+                        try {
+                            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lt}&lon=${ln}&accept-language=es&addressdetails=1`);
+                            const data = await res.json();
+                            const shortAddr = (data && data.display_name)
+                                ? data.display_name.split(',').slice(0, 4).join(', ').trim()
+                                : `Panamá (${lt.toFixed(5)}, ${ln.toFixed(5)})`;
+                            applySelectedAddressSuggestion(shortAddr, lt, ln);
+                            if (addrSugBox) {
+                                addrSugBox.className = 'rounded-xl border max-h-56 overflow-y-auto divide-y';
+                                addrSugBox.innerHTML = `
+                                    <button type="button" class="w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 hover:bg-black/5 cursor-pointer">
+                                        <i class="fa-solid fa-location-crosshairs mt-0.5 text-xs" style="color: var(--accent);"></i>
+                                        <span class="min-w-0">
+                                            <span class="block text-xs font-bold truncate" style="color: var(--text-primary);">Ubicación GPS actual detectada</span>
+                                            <span class="block text-[11px] truncate" style="color: var(--text-secondary);">${escapeHTML(shortAddr)}</span>
+                                        </span>
+                                    </button>
+                                `;
+                            }
+                            showToast('✓ Ubicación detectada automáticamente.');
+                        } catch (err) {
+                            applySelectedAddressSuggestion(`Panamá (${lt.toFixed(5)}, ${ln.toFixed(5)})`, lt, ln);
+                        }
+                    },
+                    () => {
+                        if (addrGeoHint) addrGeoHint.textContent = 'No tienes permisos de ubicación. Actívalos en la configuración de tu navegador o escribe tu dirección arriba.';
+                        showToast('Activa los permisos de ubicación o escribe tu calle/barriada.');
+                    },
+                    { enableHighAccuracy: true, timeout: 10000 }
+                );
+            };
+
+            document.getElementById('sell-addr-get-gps-btn')?.addEventListener('click', triggerSellerGpsLookup);
+            document.getElementById('sell-addr-clear-sel-btn')?.addEventListener('click', () => {
+                addrSelBanner?.classList.add('hidden');
+                if (addrSearchInp) { addrSearchInp.value = ''; addrSearchInp.focus(); }
+                if (addrLineInp) addrLineInp.value = '';
+                renderAddrEmptySuggestions();
+            });
+
+            addrSearchInp?.addEventListener('input', () => {
+                const q = addrSearchInp.value.trim();
+                clearTimeout(addrSearchTimer);
+                if (q.length < 3) {
+                    renderAddrEmptySuggestions();
+                    return;
+                }
+                if (addrSugBox) {
+                    addrSugBox.className = 'rounded-xl border min-h-[96px] flex items-center justify-center';
+                    addrSugBox.innerHTML = `<p class="text-xs py-4" style="color: var(--text-secondary);"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Buscando direcciones en Panamá...</p>`;
+                }
+                addrSearchTimer = setTimeout(async () => {
+                    try {
+                        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=pa&addressdetails=1&limit=6&accept-language=es&q=${encodeURIComponent(q)}`);
+                        const items = await res.json();
+                        if (!Array.isArray(items) || !items.length) {
+                            if (addrSugBox) {
+                                addrSugBox.className = 'rounded-xl border min-h-[96px] flex items-center justify-center p-4 text-center';
+                                addrSugBox.innerHTML = `<p class="text-xs" style="color: var(--text-secondary);">Sin coincidencias exactas. Puedes usar <button type="button" id="sell-addr-use-typed-btn" class="font-bold underline cursor-pointer" style="color: var(--accent);">«${escapeHTML(q)}»</button> o <button type="button" id="sell-addr-get-gps-btn" class="font-bold underline cursor-pointer" style="color: var(--accent);">obtener mi ubicación</button>.</p>`;
+                                document.getElementById('sell-addr-use-typed-btn')?.addEventListener('click', () => applySelectedAddressSuggestion(q));
+                                document.getElementById('sell-addr-get-gps-btn')?.addEventListener('click', triggerSellerGpsLookup);
+                            }
+                            return;
+                        }
+                        if (addrSugBox) {
+                            addrSugBox.className = 'rounded-xl border max-h-56 overflow-y-auto divide-y';
+                            addrSugBox.innerHTML = items.map((it, idx) => {
+                                const parts = String(it.display_name || '').split(',').map(s => s.trim()).filter(Boolean);
+                                const title = parts[0] || q;
+                                const sub = parts.slice(1, 4).join(', ');
+                                return `
+                                    <button type="button" data-addr-sug-idx="${idx}" class="w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 hover:bg-black/5 transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-location-dot mt-0.5 text-xs shrink-0" style="color: var(--accent);"></i>
+                                        <span class="min-w-0 flex-1">
+                                            <span class="block text-xs font-bold truncate" style="color: var(--text-primary);">${escapeHTML(title)}</span>
+                                            <span class="block text-[11px] truncate" style="color: var(--text-secondary);">${escapeHTML(sub)}</span>
+                                        </span>
+                                    </button>
+                                `;
+                            }).join('');
+                            addrSugBox.querySelectorAll('[data-addr-sug-idx]').forEach(btn => {
+                                btn.addEventListener('click', () => {
+                                    const item = items[Number(btn.getAttribute('data-addr-sug-idx'))];
+                                    if (!item) return;
+                                    const shortText = String(item.display_name || '').split(',').slice(0, 4).join(', ').trim();
+                                    applySelectedAddressSuggestion(shortText, item.lat, item.lon);
+                                    addrLineInp?.focus();
+                                });
+                            });
+                        }
+                    } catch (err) {
+                        renderAddrEmptySuggestions();
+                    }
+                }, 320);
+            });
+
+            const closeSellerAddrForm = () => {
+                addrForm?.classList.add('hidden');
+            };
+            document.getElementById('sell-add-addr-toggle-btn')?.addEventListener('click', () => {
+                addrForm?.classList.toggle('hidden');
+                if (addrForm && !addrForm.classList.contains('hidden')) {
+                    renderAddrEmptySuggestions();
+                    setTimeout(() => addrSearchInp?.focus(), 60);
+                }
+            });
+            document.getElementById('sell-addr-cancel-btn')?.addEventListener('click', closeSellerAddrForm);
+            document.getElementById('sell-addr-close-x')?.addEventListener('click', closeSellerAddrForm);
             addrForm?.addEventListener('submit', (e) => {
                 e.preventDefault();
                 state.addresses.push({
-                    alias: document.getElementById('sell-addr-alias').value.trim(),
+                    alias: document.getElementById('sell-addr-alias').value.trim() || 'Casa',
                     prov: document.getElementById('sell-addr-prov').value,
-                    line: document.getElementById('sell-addr-line').value.trim()
+                    line: document.getElementById('sell-addr-line').value.trim(),
+                    lat: addrLatInp?.value || '',
+                    lng: addrLngInp?.value || ''
                 });
                 addrForm.reset();
+                addrSelBanner?.classList.add('hidden');
+                renderAddrEmptySuggestions();
                 addrForm.classList.add('hidden');
                 state.verified = false;
                 saveState();
                 renderSellerDashboard();
-                showToast('✓ Dirección de recolección agregada.');
+                showToast('✓ Dirección de recolección guardada.');
                 switchSellerTab('sellapply');
             });
 
