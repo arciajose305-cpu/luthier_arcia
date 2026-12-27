@@ -6960,7 +6960,7 @@
             if (notes) message += `📝 *Notas:* ${notes}\n`;
             recordUserActivity('order', `Orden ${orderId} por $${finalTotal % 1 === 0 ? finalTotal : finalTotal.toFixed(2)} (${cart.length} artículo${cart.length === 1 ? '' : 's'})`);
 
-            window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+            window.open(`https://api.whatsapp.com/send?phone=${CONFIG.WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
         }
 
         /* =====================================================================
