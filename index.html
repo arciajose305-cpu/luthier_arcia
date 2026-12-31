@@ -1033,7 +1033,7 @@
                 </div>
                 <div class="flex items-center gap-4 lg:gap-5 tracking-[0.09em] uppercase font-display font-semibold">
                     <button type="button" data-action="nav-view" data-view="delivery" class="hover:text-white transition-colors cursor-pointer">Ubicación y Taller</button>
-                    <button type="button" data-action="nav-view" data-view="actividad" class="hover:text-white transition-colors cursor-pointer">Mi Actividad</button>
+                    <button type="button" data-action="nav-view" data-view="actividad" class="hidden admin-only-btn hover:text-white transition-colors cursor-pointer">Mi Actividad</button>
                     <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20consultar%20sobre%20Luthier%20Arcia." target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-[#25D366] mr-1"></i>+507 6453-7911</a>
                     <a href="https://www.instagram.com/Luthier_arcia/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram text-[#D4AF37] mr-1"></i>@Luthier_arcia</a>
                     <span class="text-neutral-400 border-l border-white/15 pl-3.5"><i class="fa-solid fa-globe mr-1 text-[10px]"></i>PA | ES</span>
@@ -1158,7 +1158,7 @@
                                     <span class="font-mono text-[10px] bg-white/15 px-1.5 py-0.5">AUTOMÁTICO</span>
                                 </div>
                                 <div class="space-y-1 text-xs font-semibold">
-                                    <button type="button" id="cust-menu-activity-btn" class="w-full text-left flex items-center gap-2 px-3 py-2 hover:bg-neutral-100 text-black cursor-pointer">
+                                    <button type="button" id="cust-menu-activity-btn" class="hidden admin-only-btn w-full text-left flex items-center gap-2 px-3 py-2 hover:bg-neutral-100 text-black cursor-pointer">
                                         <i class="fa-solid fa-clock-rotate-left w-4"></i><span>Mi Actividad y Pedidos</span>
                                     </button>
                                     <button type="button" id="cust-menu-profile-btn" class="w-full text-left flex items-center gap-2 px-3 py-2 hover:bg-neutral-100 text-black cursor-pointer">
@@ -1224,7 +1224,7 @@
                                     <button type="button" data-action="dots-open" data-view="delivery" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
                                         Delivery y Ubicación
                                     </button>
-                                    <button type="button" data-action="dots-open" data-view="actividad" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
+                                    <button type="button" data-action="dots-open" data-view="actividad" class="hidden admin-only-btn w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
                                         Mi Actividad y Pedidos
                                     </button>
                                     <button type="button" data-action="dots-open" data-view="legal" class="w-full text-left px-5 py-2.5 transition-colors hover:opacity-70 cursor-pointer block">
@@ -2374,63 +2374,91 @@
         <!-- =====================================================================
              VISTA DELIVERY, UBICACIÓN Y HORARIOS
         ====================================================================== -->
-        <section id="view-delivery" class="hidden py-7 sm:py-9 bg-[#FCFBF9] border-b border-luthierBorder animate-slide-up">
+        <section id="view-delivery" class="hidden py-10 sm:py-14 border-b animate-slide-up" style="background-color: var(--bg); border-color: var(--border); color: var(--text-primary);">
             <div class="w-full px-5 sm:px-10 lg:px-16 xl:px-20">
-                <div class="mb-8">
-                    <span class="text-xs font-display font-bold uppercase tracking-widest text-luthierSlate">Logística y Atención</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-luthierBlack mt-1">Delivery, Horarios y Recepción en Taller</h2>
+                <div class="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b" style="border-color: var(--border);">
+                    <div>
+                        <span class="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.2em]" style="color: var(--accent);">
+                            <span class="w-2 h-2 rounded-full bg-[#D4AF37]"></span>Logística Oficial • Panamá
+                        </span>
+                        <h2 class="marshall-headline text-2xl sm:text-4xl font-extrabold uppercase tracking-tight mt-1.5" style="color: var(--text-primary);">Delivery, Horarios y Recepción en Taller</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm max-w-md" style="color: var(--text-secondary);">
+                        Coordinación directa con José Arcia para retiro a domicilio, recepción presencial previa cita y envíos asegurados al interior.
+                    </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="p-6 rounded-2xl bg-[#122640] text-[#F5F4F0] flex flex-col justify-between shadow-sm">
+                    <!-- 01. CIUDAD DE PANAMÁ (TARJETA INSIGNIA OSCURA ESTILO MARSHALL) -->
+                    <article class="relative bg-[#0A0A0A] text-white border border-neutral-800 p-6 sm:p-7 flex flex-col justify-between shadow-[0_20px_45px_rgba(0,0,0,0.22)]">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-lg"><i class="fa-solid fa-truck-fast text-emerald-400"></i></span>
-                                <span class="text-xs font-display font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">Gratis desde $15</span>
+                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-white/10">
+                                <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-neutral-400">01 • METROPOLITANA</span>
+                                <span class="text-[10px] font-display font-extrabold uppercase tracking-[0.14em] bg-[#D4AF37] text-black px-2.5 py-1">Gratis desde $15</span>
                             </div>
-                            <h3 class="font-display text-lg font-extrabold mb-2">Ciudad de Panamá</h3>
-                            <p class="text-xs sm:text-sm text-blue-100 leading-relaxed mb-5">
-                                <strong class="text-white">Retiro y entrega incluidos en toda la Ciudad de Panamá</strong> al sumar $15 o más en servicios, instrumentos o repuestos.
+                            <div class="w-11 h-11 border border-[#D4AF37]/40 bg-[#D4AF37]/10 flex items-center justify-center text-lg text-[#D4AF37] mb-4">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <h3 class="marshall-headline text-xl sm:text-2xl font-bold uppercase text-white mb-2.5">Ciudad de Panamá</h3>
+                            <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-6">
+                                <strong class="text-white">Retiro y entrega incluidos en toda la Ciudad de Panamá</strong> al sumar $15 o más en servicios de taller, guitarras o repuestos.
                             </p>
                         </div>
-                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20estoy%20en%20Ciudad%20de%20Panam%C3%A1%20y%20quiero%20coordinar%20el%20delivery%20incluido%20desde%20%2415." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#FCFBF9] text-luthierBlack font-bold text-xs px-4 py-3 rounded-xl hover:bg-white transition-colors">
-                            <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i><span>Coordinar retiro en la ciudad</span>
+                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20estoy%20en%20Ciudad%20de%20Panam%C3%A1%20y%20quiero%20coordinar%20el%20delivery%20incluido%20desde%20%2415." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#D4AF37] text-black font-display font-extrabold uppercase tracking-wider text-xs px-4 py-3.5 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i><span>Coordinar Retiro en la Ciudad</span>
                         </a>
-                    </div>
+                    </article>
 
-                    <div class="p-6 rounded-2xl bg-luthierSoftBg border border-luthierBorder text-luthierBlack flex flex-col justify-between shadow-sm">
+                    <!-- 02. RECEPCIÓN EN TALLER Y HORARIOS -->
+                    <article class="border p-6 sm:p-7 flex flex-col justify-between shadow-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="w-11 h-11 rounded-xl bg-[#FCFBF9] border border-luthierBorder flex items-center justify-center text-lg text-luthierSlate"><i class="fa-solid fa-warehouse"></i></span>
-                                <span class="text-xs font-display font-bold uppercase tracking-wider bg-[#FCFBF9] border border-luthierBorder text-luthierSlate px-3 py-1 rounded-full">Previa Cita</span>
+                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+                                <span class="text-[11px] font-mono uppercase tracking-[0.18em]" style="color: var(--text-secondary);">02 • TALLER OFICIAL</span>
+                                <span class="text-[10px] font-display font-extrabold uppercase tracking-[0.14em] border px-2.5 py-1" style="border-color: var(--border); color: var(--text-primary);">Previa Cita</span>
                             </div>
-                            <h3 class="font-display text-lg font-extrabold mb-2">Recepción Personal y Tiempos</h3>
-                            <ul class="text-xs sm:text-sm text-[#4A525D] space-y-2 mb-5">
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-luthierSlate mt-1"></i><span><strong>Ciudad de Panamá:</strong> entrega personal en taller coordinando ubicación exacta por WhatsApp.</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-clock text-luthierSlate mt-1"></i><span><strong>Horario:</strong> Lunes a sábado de 9:00 a.m. a 6:00 p.m.</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-calendar-check text-luthierSlate mt-1"></i><span><strong>Entrega estimada:</strong> Calibraciones en 24–48 h; reentrastado y pintura según evaluación.</span></li>
+                            <div class="w-11 h-11 border flex items-center justify-center text-lg mb-4" style="border-color: var(--border); color: var(--accent);">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                            <h3 class="marshall-headline text-xl sm:text-2xl font-bold uppercase mb-3">Recepción y Horarios</h3>
+                            <ul class="text-xs sm:text-sm space-y-2.5 mb-6" style="color: var(--text-secondary);">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-location-dot mt-1 text-xs" style="color: var(--accent);"></i>
+                                    <span><strong style="color: var(--text-primary);">Ciudad de Panamá:</strong> entrega personal en taller coordinando ubicación exacta por WhatsApp.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-clock mt-1 text-xs" style="color: var(--accent);"></i>
+                                    <span><strong style="color: var(--text-primary);">Horario:</strong> Lunes a sábado de 9:00 a.m. a 6:00 p.m.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-calendar-check mt-1 text-xs" style="color: var(--accent);"></i>
+                                    <span><strong style="color: var(--text-primary);">Entrega estimada:</strong> Calibraciones en 24–48 h; reentrastado y pintura según evaluación.</span>
+                                </li>
                             </ul>
                         </div>
-                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20agendar%20cita%20para%20llevar%20mi%20instrumento%20personalmente%20al%20taller." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#FCFBF9] hover:bg-luthierBlueBg text-luthierBlack border border-luthierBorder font-bold text-xs px-4 py-3 rounded-xl transition-colors">
-                            <i class="fa-regular fa-calendar-check text-luthierSlate text-sm"></i><span>Agendar cita en taller</span>
+                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20quiero%20agendar%20cita%20para%20llevar%20mi%20instrumento%20personalmente%20al%20taller." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border font-display font-extrabold uppercase tracking-wider text-xs px-4 py-3.5 transition-colors hover:opacity-80" style="border-color: var(--text-primary); color: var(--text-primary);">
+                            <i class="fa-regular fa-calendar-check text-sm"></i><span>Agendar Cita en Taller</span>
                         </a>
-                    </div>
+                    </article>
 
-                    <div class="p-6 rounded-2xl bg-luthierBlueBg border border-luthierBlueBorder text-luthierBlack flex flex-col justify-between shadow-sm">
+                    <!-- 03. INTERIOR DEL PAÍS -->
+                    <article class="border p-6 sm:p-7 flex flex-col justify-between shadow-sm" style="background-color: var(--surface); border-color: var(--border); color: var(--text-primary);">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="w-11 h-11 rounded-xl bg-[#FCFBF9] border border-luthierBlueBorder flex items-center justify-center text-lg text-luthierSlate"><i class="fa-solid fa-map-location-dot"></i></span>
-                                <span class="text-xs font-display font-bold uppercase tracking-wider bg-[#FCFBF9] border border-luthierBlueBorder text-luthierSlate px-3 py-1 rounded-full">Panamá Oeste e Interior</span>
+                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+                                <span class="text-[11px] font-mono uppercase tracking-[0.18em]" style="color: var(--text-secondary);">03 • COBERTURA NACIONAL</span>
+                                <span class="text-[10px] font-display font-extrabold uppercase tracking-[0.14em] border px-2.5 py-1" style="border-color: var(--border); color: var(--accent);">Panamá Oeste e Interior</span>
                             </div>
-                            <h3 class="font-display text-lg font-extrabold mb-2">Interior del País</h3>
-                            <p class="text-xs sm:text-sm text-[#4A525D] leading-relaxed mb-5">
-                                Enviamos guitarras nuevas, seminuevas y accesorios hacia <strong class="text-luthierBlack">Panamá Oeste y provincias del interior</strong> mediante encomienda segura.
+                            <div class="w-11 h-11 border flex items-center justify-center text-lg mb-4" style="border-color: var(--border); color: var(--accent);">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <h3 class="marshall-headline text-xl sm:text-2xl font-bold uppercase mb-2.5">Interior del País</h3>
+                            <p class="text-xs sm:text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
+                                Enviamos guitarras nuevas, seminuevas y accesorios hacia <strong style="color: var(--text-primary);">Panamá Oeste y provincias del interior</strong> mediante encomienda protegida y seguimiento directo.
                             </p>
                         </div>
-                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20estoy%20en%20el%20interior%20del%20pa%C3%ADs%20y%20quiero%20consultar%20la%20tarifa%20de%20env%C3%ADo." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-luthierSlate text-white font-bold text-xs px-4 py-3 rounded-xl hover:bg-luthierSlateDark transition-colors">
-                            <i class="fa-brands fa-whatsapp text-sm"></i><span>Cotizar envío por provincia</span>
+                        <a href="https://wa.me/50764537911?text=Hola%20Jos%C3%A9%20Arcia,%20estoy%20en%20el%20interior%20del%20pa%C3%ADs%20y%20quiero%20consultar%20la%20tarifa%20de%20env%C3%ADo." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 font-display font-extrabold uppercase tracking-wider text-xs px-4 py-3.5 transition-opacity hover:opacity-90" style="background-color: var(--text-primary); color: var(--bg);">
+                            <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i><span>Cotizar Envío por Provincia</span>
                         </a>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -3401,7 +3429,7 @@
                         <div data-seller-panel="compras" class="seller-tab-panel hidden rounded-2xl border p-5 sm:p-8 shadow-sm space-y-4" style="background-color: var(--surface); border-color: var(--border);">
                             <div class="flex items-center justify-between gap-2">
                                 <h2 class="marshall-headline text-xl font-bold" style="color: var(--text-primary);">Historial de Compras</h2>
-                                <button type="button" data-action="nav-view" data-view="actividad" class="text-xs font-bold underline cursor-pointer" style="color: var(--accent);">Ver Actividad Completa →</button>
+                                <button type="button" data-action="nav-view" data-view="actividad" class="hidden admin-only-btn text-xs font-bold underline cursor-pointer" style="color: var(--accent);">Ver Actividad Completa →</button>
                             </div>
                             <p class="text-xs" style="color: var(--text-secondary);">Tus pedidos del taller, guitarras y repuestos se sincronizan con tu cuenta en tiempo real.</p>
                         </div>
@@ -3785,7 +3813,7 @@
                     <h3 class="font-display text-[11px] font-extrabold uppercase tracking-[0.18em] text-neutral-400">MI CUENTA</h3>
                     <ul class="space-y-2.5 text-neutral-200">
                         <li><button type="button" id="footer-login-register-btn" class="hover:text-white hover:underline cursor-pointer text-left">Iniciar sesión / Registrarse (-10 %)</button></li>
-                        <li><button type="button" data-action="nav-view" data-view="actividad" class="hover:text-white hover:underline cursor-pointer text-left">Mi Actividad, Pujas y Pedidos</button></li>
+                        <li class="hidden admin-only-btn"><button type="button" data-action="nav-view" data-view="actividad" class="hover:text-white hover:underline cursor-pointer text-left">Mi Actividad, Pujas y Pedidos</button></li>
                         <li><button type="button" data-action="nav-view" data-view="subastas" class="hover:text-white hover:underline cursor-pointer text-left">Consignar o Subastar tu Equipo</button></li>
                         <li><button type="button" id="footer-cookie-settings-btn" class="hover:text-white hover:underline cursor-pointer text-left">Preferencias de Cookies</button></li>
                         <li><button type="button" id="footer-install-app-btn" class="hover:text-white hover:underline cursor-pointer text-left">Instalar Aplicación Móvil (PWA)</button></li>
@@ -4133,8 +4161,8 @@
             <p class="text-xs text-[#4A525D] mt-1 mb-4">Ingresa con tu correo y contraseña para administrar tus guitarras, fotos, Google Sheets y responder chats en vivo.</p>
             <form id="admin-login-form" class="space-y-3.5">
                 <div>
-                    <label for="admin-email-input" class="block text-xs font-bold text-luthierBlack mb-1">Correo electrónico</label>
-                    <input type="email" id="admin-email-input" required autocomplete="username" placeholder="correo@ejemplo.com" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-luthierSlate focus:bg-white">
+                    <label for="admin-email-input" class="block text-xs font-bold text-luthierBlack mb-1">Usuario o correo electrónico</label>
+                    <input type="text" id="admin-email-input" required autocomplete="username" placeholder="Jarcia o correo@ejemplo.com" class="w-full bg-luthierSoftBg border border-luthierBorder rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-luthierSlate focus:bg-white">
                 </div>
                 <div>
                     <label for="admin-password-input" class="block text-xs font-bold text-luthierBlack mb-1">Contraseña</label>
@@ -4946,7 +4974,8 @@
             VALID_ADMIN_HASHES: [
                 '58a746130ad81288d235758113ef9566f73dc596f0e0d327f4ea068dea425567',
                 'bd2cd7759927f1dd6d6a562da013e28bdfe3bc8f25bdf0978d63fd4b9b6ce4fa',
-                'e6be9589346d5df720ee75de5ead4d9b13c5fb6376d3cc0716604fbc138cfef7'
+                'e6be9589346d5df720ee75de5ead4d9b13c5fb6376d3cc0716604fbc138cfef7',
+                '27f39ae18b6e6ad38765844660d51788380745756a49d4622df91388cd65aa4c'
             ],
             VALID_IT_HASHES: [
                 'e6be9589346d5df720ee75de5ead4d9b13c5fb6376d3cc0716604fbc138cfef7'
@@ -5253,7 +5282,7 @@
         function navigateToView(viewKey, options = {}) {
             const targetView = ALL_VIEW_KEYS.includes(viewKey) ? viewKey : 'inicio';
 
-            if (targetView === 'admin' && !isAdminMode) {
+            if ((targetView === 'admin' || targetView === 'actividad') && !isAdminMode) {
                 openAdminLoginModal();
                 return;
             }
@@ -5374,7 +5403,7 @@
                 name: 'Calibración de Guitarra y Bajo',
                 price: 15,
                 isEvaluation: false,
-                turnaround: 'Panamá $15–$35 • 24–48 h',
+                turnaround: 'Entrega en 24–48 h',
                 popular: false,
                 photo: 'img/calibracion.jpg',
                 fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Calibraci%C3%B3n+$15',
@@ -5387,7 +5416,7 @@
                 name: 'Reparación Básica de Electrónica',
                 price: 15,
                 isEvaluation: false,
-                turnaround: 'Desde $15 • Panamá $15–$35',
+                turnaround: 'Diagnóstico y ajuste en taller',
                 popular: false,
                 photo: 'img/luthier_electronics_craft.jpg',
                 fallback: 'img/calibracion.jpg',
@@ -5400,7 +5429,7 @@
                 name: 'Pulido Básico y Limpieza',
                 price: 35,
                 isEvaluation: false,
-                turnaround: 'Panamá $20–$40 • 24–48 h',
+                turnaround: 'Acabado limpio • 24–48 h',
                 popular: false,
                 photo: 'img/pulido.jpg',
                 fallback: 'https://placehold.co/600x360/DAE6F2/181D23?text=Pulido+B%C3%A1sico+$35',
@@ -5426,7 +5455,7 @@
                 name: 'Pulido Completo Profundo + Calibración + Encerado',
                 price: 75,
                 isEvaluation: false,
-                turnaround: 'Panamá $60–$90 • Espejo',
+                turnaround: 'Acabado tipo espejo',
                 popular: false,
                 photo: 'img/pulido_espejo.jpg',
                 fallback: 'img/pulido.jpg',
@@ -5439,7 +5468,7 @@
                 name: 'Reentrastado Completo',
                 price: 150,
                 isEvaluation: false,
-                turnaround: 'Panamá $120–$200',
+                turnaround: 'Trabajo de precisión en mástil',
                 popular: false,
                 photo: 'img/reentrastado.jpg',
                 fallback: 'img/calibracion.jpg',
@@ -5452,7 +5481,7 @@
                 name: 'Reparación Estructural en Madera',
                 price: 0,
                 isEvaluation: true,
-                turnaround: 'Panamá $25–$120+ según daño',
+                turnaround: 'Evaluación presencial según daño',
                 popular: false,
                 photo: 'img/reparacion_madera.jpg',
                 fallback: 'img/calibracion.jpg',
@@ -5465,7 +5494,7 @@
                 name: 'Pintura y Acabados del Instrumento',
                 price: 0,
                 isEvaluation: true,
-                turnaround: 'Panamá $45–$250+ según pieza',
+                turnaround: 'Evaluación según pieza o cuerpo',
                 popular: false,
                 photo: 'img/pintura.jpg',
                 fallback: 'img/pulido_espejo.jpg',
@@ -5478,7 +5507,7 @@
                 name: 'Modificación del Instrumento',
                 price: 0,
                 isEvaluation: true,
-                turnaround: 'Panamá $20–$80+ según servicio',
+                turnaround: 'Evaluación según modificación',
                 popular: false,
                 photo: 'img/luthier_electronics_craft.jpg',
                 fallback: 'img/calibracion.jpg',
@@ -5499,6 +5528,9 @@
                             const copy = { ...s };
                             const def = DEFAULT_WORKSHOP_SERVICES.find(d => d.id === copy.id);
                             if (def && def.photo) copy.photo = def.photo;
+                            if (def && def.id !== 'cambio-cuerdas-12' && /\$/.test(String(copy.turnaround || ''))) {
+                                copy.turnaround = def.turnaround;
+                            }
                             return copy;
                         });
                         renderServicesGrid();
@@ -5832,6 +5864,9 @@
                                 const copy = { ...s };
                                 const def = DEFAULT_WORKSHOP_SERVICES.find(d => d.id === copy.id);
                                 if (def && def.photo) copy.photo = def.photo;
+                                if (def && def.id !== 'cambio-cuerdas-12' && /\$/.test(String(copy.turnaround || ''))) {
+                                    copy.turnaround = def.turnaround;
+                                }
                                 return copy;
                             });
                             try { localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(WORKSHOP_SERVICES)); } catch (e) {}
@@ -12912,6 +12947,9 @@ function buildFullLegalContractPages(info) {
                                         buyerProfile.customerEmail = info.email.toLowerCase();
                                         buyerProfile.customerPicture = info.picture || '';
                                         saveBuyerProfileLocal();
+                                        if (typeof window.syncSellerDashboardFromCloud === 'function') {
+                                            window.syncSellerDashboardFromCloud(buyerProfile.customerEmail);
+                                        }
                                         // Sincronizar cuenta en Google Sheets (si aún no existe)
                                         fetch(getActiveSheetsUrl(), {
                                             method: 'POST',
@@ -12982,6 +13020,9 @@ function buildFullLegalContractPages(info) {
                         buyerProfile.customerEmail = em;
                         buyerProfile.customerName = buyerProfile.customerName || em.split('@')[0];
                         saveBuyerProfileLocal();
+                        if (typeof window.syncSellerDashboardFromCloud === 'function') {
+                            window.syncSellerDashboardFromCloud(em, data.customer || null);
+                        }
                         authModal?.classList.add('hidden');
                         authModal?.classList.remove('flex');
                         showToast(`✓ Sesión iniciada con ${em}`);
@@ -13055,6 +13096,9 @@ function buildFullLegalContractPages(info) {
                 buyerProfile.customerEmail = match.email || em;
                 buyerProfile.phone = match.phone || '';
                 saveBuyerProfileLocal();
+                if (typeof window.syncSellerDashboardFromCloud === 'function') {
+                    window.syncSellerDashboardFromCloud(buyerProfile.customerEmail, match);
+                }
                 authModal?.classList.add('hidden');
                 authModal?.classList.remove('flex');
                 showToast(`✓ Sesión iniciada • Bienvenido, ${buyerProfile.customerName.split(' ')[0]}`);
@@ -13472,7 +13516,7 @@ function buildFullLegalContractPages(info) {
             document.getElementById('cart-login-for-10-btn')?.addEventListener('click', triggerFirstPurchaseAuth);
             document.getElementById('footer-activate-10-btn')?.addEventListener('click', triggerFirstPurchaseAuth);
             document.getElementById('footer-login-register-btn')?.addEventListener('click', () => {
-                if (isCustomerLoggedIn()) navigateToView('actividad');
+                if (isCustomerLoggedIn()) navigateToView('vender');
                 else openCustomerAuthModal('login');
             });
 
@@ -14097,7 +14141,12 @@ function buildFullLegalContractPages(info) {
         ====================================================================== */
         function initSellerDashboard() {
             const SELL_KEY = 'luthier_arcia_seller_onboarding_v1';
-            let state = {
+            const getActiveEmail = () => {
+                const loggedIn = Boolean(typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn);
+                return loggedIn ? String(buyerProfile.customerEmail || buyerProfile.email || '').trim().toLowerCase() : '';
+            };
+            const getStorageKeyForEmail = (em) => em ? `${SELL_KEY}_${em}` : SELL_KEY;
+            const emptyState = () => ({
                 profile: null,
                 bank: null,
                 addresses: [],
@@ -14106,20 +14155,114 @@ function buildFullLegalContractPages(info) {
                 selfieCard: '',
                 avatar: '',
                 verified: false,
-                verifiedAt: 0
-            };
-            try {
-                const raw = localStorage.getItem(SELL_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && typeof parsed === 'object') {
-                        state = { ...state, ...parsed, addresses: Array.isArray(parsed.addresses) ? parsed.addresses : [] };
+                verifiedAt: 0,
+                updatedAt: 0
+            });
+            let state = emptyState();
+            const loadLocalStateForEmail = (em) => {
+                let loaded = null;
+                try {
+                    const specific = em ? localStorage.getItem(getStorageKeyForEmail(em)) : null;
+                    const fallback = localStorage.getItem(SELL_KEY);
+                    const raw = specific || fallback;
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            // Evitar mezclar datos de otra cuenta si hay email activo
+                            const parsedEmail = String(parsed.accountEmail || parsed.profile?.email || '').trim().toLowerCase();
+                            if (!em || !parsedEmail || parsedEmail === em || specific) {
+                                loaded = { ...emptyState(), ...parsed, addresses: Array.isArray(parsed.addresses) ? parsed.addresses : [] };
+                            }
+                        }
                     }
-                }
-            } catch (e) {}
+                } catch (e) {}
+                return loaded;
+            };
+            const initialLoaded = loadLocalStateForEmail(getActiveEmail());
+            if (initialLoaded) state = initialLoaded;
 
-            const saveState = () => {
-                try { localStorage.setItem(SELL_KEY, JSON.stringify(state)); } catch (e) {}
+            const compressDataUrlForCloud = (dataUrl, maxSide = 320, quality = 0.65) => new Promise((resolve) => {
+                if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+                    resolve(dataUrl || '');
+                    return;
+                }
+                if (dataUrl.length < 22000) { resolve(dataUrl); return; }
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                        const w = Math.max(1, Math.round((img.width || 1) * scale));
+                        const h = Math.max(1, Math.round((img.height || 1) * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    } catch (e) {
+                        resolve(dataUrl);
+                    }
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+
+            let cloudSyncTimer = null;
+            const pushSellerStateToCloud = async (em) => {
+                const targetEmail = String(em || getActiveEmail() || '').trim().toLowerCase();
+                if (!targetEmail) return;
+                const url = typeof getActiveSheetsUrl === 'function' ? getActiveSheetsUrl() : '';
+                if (!url || url.includes('output=csv') || url.endsWith('.csv')) return;
+                try {
+                    const compactSelfieId = await compressDataUrlForCloud(state.selfieId, 320, 0.62);
+                    const compactSelfieCard = await compressDataUrlForCloud(state.selfieCard, 320, 0.62);
+                    const compactAvatar = await compressDataUrlForCloud(state.avatar, 240, 0.65);
+                    const snapshot = {
+                        ...state,
+                        accountEmail: targetEmail,
+                        selfieId: compactSelfieId,
+                        selfieCard: compactSelfieCard,
+                        avatar: compactAvatar,
+                        updatedAt: state.updatedAt || Date.now()
+                    };
+                    await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'saveSellerOnboarding',
+                            email: targetEmail,
+                            nombre: state.profile ? `${state.profile.fname || ''} ${state.profile.lname || ''}`.trim() : '',
+                            docType: state.profile?.docType || '',
+                            docNum: state.profile?.docNum || '',
+                            provincia: state.profile?.province || '',
+                            banco: state.bank?.bankName || '',
+                            tipoCuenta: state.bank?.type || '',
+                            cardBrand: state.card?.brand || '',
+                            cardLast4: state.card?.last4 || '',
+                            addressesJson: JSON.stringify(state.addresses || []),
+                            selfieId: compactSelfieId,
+                            selfieCard: compactSelfieCard,
+                            avatar: compactAvatar,
+                            verified: Boolean(state.verified),
+                            stateJson: JSON.stringify(snapshot),
+                            timestamp: new Date().toISOString()
+                        })
+                    });
+                } catch (e) {}
+            };
+
+            const saveState = (skipCloud = false) => {
+                const em = getActiveEmail();
+                state.updatedAt = Date.now();
+                if (em) state.accountEmail = em;
+                const serialized = JSON.stringify(state);
+                try {
+                    localStorage.setItem(SELL_KEY, serialized);
+                    if (em) localStorage.setItem(getStorageKeyForEmail(em), serialized);
+                } catch (e) {}
+                if (!skipCloud && em) {
+                    clearTimeout(cloudSyncTimer);
+                    cloudSyncTimer = setTimeout(() => { pushSellerStateToCloud(em); }, 450);
+                }
             };
 
             const daySel = document.getElementById('sell-prof-dob-day');
@@ -14201,7 +14344,7 @@ function buildFullLegalContractPages(info) {
                 });
             };
 
-            const renderSellerDashboard = () => {
+            const renderSellerDashboard = (forceFillInputs = false) => {
                 const loggedIn = Boolean(typeof buyerProfile !== 'undefined' && buyerProfile && buyerProfile.loggedIn);
                 const custEmail = (loggedIn && (buyerProfile.customerEmail || buyerProfile.email)) || '';
                 const custName = (loggedIn && (buyerProfile.customerName || buyerProfile.name)) || '';
@@ -14235,18 +14378,18 @@ function buildFullLegalContractPages(info) {
                 const lNameEl = document.getElementById('sell-prof-lname');
                 const emailEl = document.getElementById('sell-prof-email');
                 if (state.profile) {
-                    if (fNameEl && !fNameEl.value) fNameEl.value = state.profile.fname || '';
-                    if (lNameEl && !lNameEl.value) lNameEl.value = state.profile.lname || '';
+                    if (fNameEl && (forceFillInputs || !fNameEl.value)) fNameEl.value = state.profile.fname || '';
+                    if (lNameEl && (forceFillInputs || !lNameEl.value)) lNameEl.value = state.profile.lname || '';
                     const phEl = document.getElementById('sell-prof-phone');
-                    if (phEl && !phEl.value) phEl.value = state.profile.phone || '';
-                    if (emailEl && !emailEl.value) emailEl.value = state.profile.email || '';
-                    if (daySel && !daySel.value) daySel.value = state.profile.dobDay || '';
-                    if (monthSel && !monthSel.value) monthSel.value = state.profile.dobMonth || '';
-                    if (yearSel && !yearSel.value) yearSel.value = state.profile.dobYear || '';
+                    if (phEl && (forceFillInputs || !phEl.value)) phEl.value = state.profile.phone || '';
+                    if (emailEl && (forceFillInputs || !emailEl.value)) emailEl.value = state.profile.email || '';
+                    if (daySel && (forceFillInputs || !daySel.value)) daySel.value = state.profile.dobDay || '';
+                    if (monthSel && (forceFillInputs || !monthSel.value)) monthSel.value = state.profile.dobMonth || '';
+                    if (yearSel && (forceFillInputs || !yearSel.value)) yearSel.value = state.profile.dobYear || '';
                     const dtEl = document.getElementById('sell-prof-doctype');
                     if (dtEl && state.profile.docType) dtEl.value = state.profile.docType;
                     const dnEl = document.getElementById('sell-prof-docnum');
-                    if (dnEl && !dnEl.value) dnEl.value = state.profile.docNum || '';
+                    if (dnEl && (forceFillInputs || !dnEl.value)) dnEl.value = state.profile.docNum || '';
                     const pvEl = document.getElementById('sell-prof-province');
                     if (pvEl && state.profile.province) pvEl.value = state.profile.province;
                     if (state.profile.gender) {
@@ -14280,12 +14423,12 @@ function buildFullLegalContractPages(info) {
                     const bnum = document.getElementById('sell-bank-number');
                     const bdt = document.getElementById('sell-bank-doctype');
                     const bdn = document.getElementById('sell-bank-docnum');
-                    if (bh && !bh.value) bh.value = state.bank.holder || '';
+                    if (bh && (forceFillInputs || !bh.value)) bh.value = state.bank.holder || '';
                     if (bn && state.bank.bankName) bn.value = state.bank.bankName;
                     if (bt && state.bank.type) bt.value = state.bank.type;
-                    if (bnum && !bnum.value) bnum.value = state.bank.number || '';
+                    if (bnum && (forceFillInputs || !bnum.value)) bnum.value = state.bank.number || '';
                     if (bdt && state.bank.docType) bdt.value = state.bank.docType;
-                    if (bdn && !bdn.value) bdn.value = state.bank.docNum || '';
+                    if (bdn && (forceFillInputs || !bdn.value)) bdn.value = state.bank.docNum || '';
                     const wNote = document.getElementById('sell-wallet-bank-note');
                     if (wNote) wNote.innerHTML = `Cuenta vinculada: <strong>${escapeHTML(state.bank.bankName)}</strong> (${escapeHTML(state.bank.type)}) · Titular: ${escapeHTML(state.bank.holder)}.`;
                 }
@@ -14403,8 +14546,10 @@ function buildFullLegalContractPages(info) {
                     const file = inputEl.files && inputEl.files[0];
                     if (!file) return;
                     const reader = new FileReader();
-                    reader.onload = () => {
-                        onDone(String(reader.result || ''));
+                    reader.onload = async () => {
+                        const rawUrl = String(reader.result || '');
+                        const compressed = await compressDataUrlForCloud(rawUrl, 360, 0.7);
+                        onDone(compressed || rawUrl);
                         saveState();
                         renderSellerDashboard();
                     };
@@ -14739,28 +14884,10 @@ function buildFullLegalContractPages(info) {
 
                 state.verified = true;
                 state.verifiedAt = Date.now();
-                saveState();
+                saveState(true);
                 renderSellerDashboard();
                 showToast('✓ ¡Solicitud verificada! Ya puedes publicar tus instrumentos en Luthier Arcia.');
-                try {
-                    fetch(getActiveSheetsUrl(), {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'saveSellerOnboarding',
-                            email: custEmailNow,
-                            nombre: `${state.profile.fname} ${state.profile.lname}`.trim(),
-                            docType: state.profile.docType,
-                            docNum: state.profile.docNum,
-                            provincia: state.profile.province,
-                            banco: state.bank.bankName,
-                            tipoCuenta: state.bank.type,
-                            cardBrand: state.card.brand,
-                            cardLast4: state.card.last4,
-                            timestamp: new Date().toISOString()
-                        })
-                    }).catch(() => {});
-                } catch (e) {}
+                pushSellerStateToCloud(custEmailNow);
             });
 
             document.getElementById('sell-go-publish-btn')?.addEventListener('click', () => {
@@ -14789,9 +14916,75 @@ function buildFullLegalContractPages(info) {
                 setTimeout(renderSellerDashboard, 150);
             });
 
+            const mergeCloudSnapshot = (cloudObj, em) => {
+                if (!cloudObj || typeof cloudObj !== 'object') return false;
+                let parsed = cloudObj;
+                if (typeof cloudObj.stateJson === 'string' && cloudObj.stateJson.trim().startsWith('{')) {
+                    try { parsed = { ...cloudObj, ...JSON.parse(cloudObj.stateJson) }; } catch (e) {}
+                } else if (typeof cloudObj.sellerOnboarding === 'string' && cloudObj.sellerOnboarding.trim().startsWith('{')) {
+                    try { parsed = { ...cloudObj, ...JSON.parse(cloudObj.sellerOnboarding) }; } catch (e) {}
+                } else if (cloudObj.sellerOnboarding && typeof cloudObj.sellerOnboarding === 'object') {
+                    parsed = { ...cloudObj, ...cloudObj.sellerOnboarding };
+                }
+                const hasAnyData = Boolean(
+                    parsed.profile || parsed.bank || (Array.isArray(parsed.addresses) && parsed.addresses.length) ||
+                    parsed.card || parsed.selfieId || parsed.selfieCard || parsed.avatar || parsed.verified
+                );
+                if (!hasAnyData) return false;
+                const localForUser = loadLocalStateForEmail(em);
+                const base = localForUser || emptyState();
+                state = {
+                    ...base,
+                    profile: parsed.profile || base.profile,
+                    bank: parsed.bank || base.bank,
+                    addresses: (Array.isArray(parsed.addresses) && parsed.addresses.length) ? parsed.addresses : base.addresses,
+                    card: parsed.card || base.card,
+                    selfieId: parsed.selfieId || base.selfieId || '',
+                    selfieCard: parsed.selfieCard || base.selfieCard || '',
+                    avatar: parsed.avatar || base.avatar || '',
+                    verified: Boolean(parsed.verified || base.verified),
+                    verifiedAt: parsed.verifiedAt || base.verifiedAt || 0,
+                    updatedAt: Math.max(Number(parsed.updatedAt || 0), Number(base.updatedAt || 0)),
+                    accountEmail: em
+                };
+                saveState(true);
+                renderSellerDashboard(true);
+                return true;
+            };
+
+            window.syncSellerDashboardFromCloud = async (email, customerObj = null) => {
+                const em = String(email || getActiveEmail() || '').trim().toLowerCase();
+                if (!em) return false;
+                const localMatch = loadLocalStateForEmail(em);
+                if (localMatch) {
+                    state = localMatch;
+                    renderSellerDashboard(true);
+                }
+                let merged = mergeCloudSnapshot(customerObj, em);
+                const url = typeof getActiveSheetsUrl === 'function' ? getActiveSheetsUrl() : '';
+                if (url && !url.includes('output=csv') && !url.endsWith('.csv')) {
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({ action: 'getSellerOnboarding', email: em })
+                        });
+                        const data = await res.json();
+                        if (data && data.ok) {
+                            const candidate = data.seller || data.onboarding || data.data || data;
+                            if (mergeCloudSnapshot(candidate, em)) merged = true;
+                        }
+                    } catch (e) {}
+                }
+                return merged;
+            };
+
             window.renderSellerDashboard = renderSellerDashboard;
             switchSellerTab('sellapply');
-            renderSellerDashboard();
+            renderSellerDashboard(true);
+            if (getActiveEmail()) {
+                window.syncSellerDashboardFromCloud(getActiveEmail());
+            }
         }
 
         /* TRANSICIONES SUAVES AL BAJAR EN LA PÁGINA PRINCIPAL */
